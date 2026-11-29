@@ -7583,5 +7583,232 @@ header.vm-header>#openSpinPage:hover{filter:brightness(1.06)!important;transform
 }
 </style>
 
+
+<style id="vm-header-proper-alignment-final-20261129">
+/* VibeMart header alignment: brand remains on the LEFT; no controls are removed. */
+body header.vm-header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;
+  grid-template-areas:"brand tools" "nav spin"!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:8px 22px!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  box-sizing:border-box!important;
+  padding:10px clamp(14px,2.2vw,30px)!important;
+  overflow:visible!important;
+  position:sticky!important;
+  top:0!important;
+  z-index:1100!important;
+  background:#fff!important;
+}
+body header.vm-header>.vm-brand{
+  grid-area:brand!important;
+  justify-self:start!important;
+  align-self:center!important;
+  display:flex!important;
+  flex:initial!important;
+  order:initial!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+}
+body header.vm-header>.vm-brand .logo{white-space:nowrap!important}
+body header.vm-header>.vm-nav{
+  grid-area:nav!important;
+  justify-self:start!important;
+  align-self:center!important;
+  display:flex!important;
+  flex:initial!important;
+  order:initial!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  margin:0!important;
+  padding:2px 0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+}
+body header.vm-header>.vm-nav button{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:max-content!important;
+  min-height:38px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  white-space:nowrap!important;
+  line-height:1.15!important;
+  font-size:12px!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+}
+body header.vm-header>.vm-head-tools{
+  grid-area:tools!important;
+  justify-self:end!important;
+  align-self:center!important;
+  display:flex!important;
+  flex:initial!important;
+  order:initial!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:0!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+}
+body header.vm-header>.vm-head-tools>*{
+  flex:0 0 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+}
+body header.vm-header .vm-head-search{
+  display:flex!important;
+  flex:0 1 205px!important;
+  width:205px!important;
+  min-width:135px!important;
+  max-width:205px!important;
+  align-items:center!important;
+}
+body header.vm-header .vm-head-search input{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+}
+body header.vm-header .vm-cart,
+body header.vm-header .vm-profile{
+  display:inline-flex!important;
+  flex:0 0 42px!important;
+  width:42px!important;
+  min-width:42px!important;
+  height:42px!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+body header.vm-header .vm-dashboard-nav,
+body header.vm-header .vm-track-nav,
+body header.vm-header .vm-logout-nav{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  width:auto!important;
+  min-width:max-content!important;
+  min-height:40px!important;
+  padding:8px 11px!important;
+  white-space:nowrap!important;
+  font-size:12px!important;
+}
+body header.vm-header .vm-dashboard-nav.hidden,
+body header.vm-header .vm-logout-nav.hidden,
+body header.vm-header .hidden{display:none!important}
+body header.vm-header>.vm-header-spin-cta,
+body header.vm-header>#openSpinPage{
+  grid-area:spin!important;
+  justify-self:end!important;
+  align-self:center!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  order:initial!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  box-sizing:border-box!important;
+  width:290px!important;
+  min-width:290px!important;
+  max-width:100%!important;
+  min-height:44px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:10px 16px!important;
+  border:2px solid #f4d16c!important;
+  border-radius:999px!important;
+  background:linear-gradient(105deg,#32114f,#6825c4 58%,#8a43e5)!important;
+  color:#fff!important;
+  font-size:12px!important;
+  font-weight:1000!important;
+  line-height:1.2!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  box-shadow:0 3px 0 #3a155e,0 7px 16px #6421ce24!important;
+  animation:none!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+  z-index:4!important;
+}
+body header.vm-header>#openSpinPage:before,
+body header.vm-header>#openSpinPage:after{content:none!important;display:none!important}
+body header.vm-header>#openSpinPage>span{display:inline!important;white-space:nowrap!important}
+body header.vm-header>.vm-header-spin-cta:hover,
+body header.vm-header>#openSpinPage:hover{filter:brightness(1.07)!important;transform:translateY(-1px)!important}
+/* Medium screens: keep the logo left, tools in their own full row. */
+@media(max-width:1120px){
+ body header.vm-header{
+   grid-template-columns:minmax(0,1fr) auto!important;
+   grid-template-rows:auto auto auto!important;
+   grid-template-areas:"brand spin" "tools tools" "nav nav"!important;
+   gap:7px 12px!important;
+   padding:9px 13px!important;
+ }
+ body header.vm-header>.vm-head-tools{justify-self:start!important;width:100%!important;justify-content:flex-start!important;gap:7px!important}
+ body header.vm-header .vm-head-search{flex:1 1 190px!important;width:auto!important;max-width:260px!important}
+ body header.vm-header>.vm-nav{width:100%!important}
+ body header.vm-header>.vm-header-spin-cta,
+ body header.vm-header>#openSpinPage{width:270px!important;min-width:270px!important;max-width:42vw!important}
+}
+/* Phones: logo, tools, navigation, then a full-width readable Spin button. */
+@media(max-width:680px){
+ body header.vm-header{
+   grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:auto auto auto auto!important;
+   grid-template-areas:"brand" "tools" "nav" "spin"!important;
+   gap:8px!important;
+   padding:9px 10px!important;
+ }
+ body header.vm-header>.vm-brand{justify-self:start!important}
+ body header.vm-header>.vm-head-tools{width:100%!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:6px!important}
+ body header.vm-header .vm-head-search{flex:1 1 auto!important;width:auto!important;min-width:80px!important;max-width:none!important}
+ body header.vm-header .vm-dashboard-nav,
+ body header.vm-header .vm-track-nav,
+ body header.vm-header .vm-logout-nav{padding:7px 8px!important;font-size:10px!important}
+ body header.vm-header>.vm-nav{width:100%!important;gap:5px!important}
+ body header.vm-header>.vm-nav button{padding:7px 10px!important;font-size:11px!important}
+ body header.vm-header>.vm-header-spin-cta,
+ body header.vm-header>#openSpinPage{justify-self:stretch!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:44px!important;padding:10px 12px!important;font-size:12px!important;white-space:nowrap!important}
+}
+</style>
+
 </body>
 </html>
