@@ -2833,6 +2833,64 @@ body.vm-profile-modal-open::after{content:"";position:fixed;inset:0;z-index:1000
 #vmGoogleLoginGate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 15% 10%,#eadcff 0,transparent 35%),linear-gradient(135deg,#f8f4ff,#fff9e9)}
 #vmGoogleLoginGate[hidden]{display:none!important}#authModal{z-index:100001!important}.vm-google-login-card{width:min(100%,440px);padding:30px 26px;border:1px solid #e8d8ff;border-radius:26px;background:#fff;box-shadow:0 24px 80px #32105a26;text-align:center}.vm-google-login-logo{width:66px;height:66px;margin:0 auto 14px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#6d28d9,#9333ea);color:white;font-size:32px}.vm-google-login-card h1{margin:0;color:#32164e;font-size:28px}.vm-google-login-card p{color:#71627f;line-height:1.55;margin:10px 0 20px}#vmGoogleSignInBtn{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #ded6e8;border-radius:14px;background:#fff;color:#30243d;font-weight:800}#vmGoogleSignInBtn svg{width:21px;height:21px;flex:none}#vmGoogleLoginMessage{min-height:22px;margin-top:12px;color:#b42318;font-size:13px}#vmOwnerLoginLink{margin-top:10px;background:transparent;color:#6d28d9;text-decoration:underline;padding:8px;font-size:13px}.vm-google-login-foot{font-size:11px!important;margin:15px 0 0!important;color:#8a8093!important}@media(max-width:480px){.vm-google-login-card{padding:25px 18px}}
 </style>
+
+<style id="vm-google-auth-header-layout-repair-2026">
+/* Header repair after Google auth + relocated Spin CTA: keep every control visible. */
+.vm-header{
+ display:grid!important;
+ grid-template-columns:minmax(220px,260px) minmax(205px,250px) minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ align-items:center!important;
+ column-gap:clamp(8px,1vw,15px)!important;
+ row-gap:4px!important;
+ width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+ padding:9px clamp(12px,2vw,28px)!important;
+ overflow:visible!important;
+}
+.vm-header>.vm-brand{grid-column:1!important;grid-row:1!important;min-width:0!important;width:100%!important;}
+.vm-header>.vm-header-spin-cta{
+ grid-column:2!important;grid-row:1!important;order:initial!important;
+ display:inline-flex!important;justify-self:stretch!important;
+ width:100%!important;min-width:0!important;max-width:250px!important;
+ flex:initial!important;white-space:normal!important;text-align:center!important;
+ padding:9px 10px!important;font-size:clamp(10px,.82vw,12px)!important;
+}
+.vm-header>.vm-nav{
+ grid-column:1/-1!important;grid-row:2!important;order:initial!important;
+ display:flex!important;flex:initial!important;width:100%!important;min-width:0!important;
+ justify-content:flex-start!important;align-items:center!important;gap:6px!important;
+ overflow-x:auto!important;overflow-y:visible!important;white-space:nowrap!important;
+ padding:2px 0 3px!important;scrollbar-width:thin!important;
+}
+.vm-header>.vm-head-tools{
+ grid-column:3!important;grid-row:1!important;order:initial!important;
+ display:flex!important;flex:initial!important;min-width:0!important;width:100%!important;
+ align-items:center!important;justify-content:flex-end!important;gap:7px!important;
+ flex-wrap:nowrap!important;overflow:visible!important;
+}
+.vm-header .vm-head-search{flex:1 1 125px!important;width:auto!important;min-width:95px!important;max-width:190px!important;}
+.vm-header .vm-head-search input{min-width:0!important;width:100%!important;}
+.vm-header .vm-cart,.vm-header .vm-profile{flex:0 0 42px!important;width:42px!important;height:42px!important;}
+.vm-header .vm-dashboard-nav,.vm-header .vm-track-nav,.vm-header .vm-logout-nav{flex:0 1 auto!important;min-width:0!important;padding:9px 10px!important;font-size:11px!important;white-space:nowrap!important;}
+.vm-header .vm-nav button{flex:0 0 auto!important;white-space:nowrap!important;}
+@media(max-width:1100px){
+ .vm-header{grid-template-columns:minmax(180px,230px) minmax(190px,230px) minmax(0,1fr)!important;column-gap:8px!important;padding-left:12px!important;padding-right:12px!important;}
+ .vm-header>.vm-head-tools{gap:5px!important;}
+ .vm-header .vm-head-search{max-width:145px!important;min-width:80px!important;}
+ .vm-header .vm-dashboard-nav,.vm-header .vm-track-nav,.vm-header .vm-logout-nav{padding:8px 7px!important;font-size:10px!important;}
+}
+@media(max-width:760px){
+ .vm-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto!important;gap:7px!important;padding:9px 11px!important;}
+ .vm-header>.vm-brand{grid-column:1!important;grid-row:1!important;min-width:0!important;}
+ .vm-header>.vm-head-tools{grid-column:2!important;grid-row:1!important;width:auto!important;max-width:100%!important;flex-wrap:wrap!important;justify-content:flex-end!important;gap:5px!important;}
+ .vm-header .vm-head-search{flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;}
+ .vm-header .vm-head-search input{display:none!important;}
+ .vm-header .vm-head-search button{width:40px!important;height:40px!important;}
+ .vm-header>.vm-header-spin-cta{grid-column:1/-1!important;grid-row:2!important;width:100%!important;max-width:none!important;min-height:42px!important;}
+ .vm-header>.vm-nav{grid-column:1/-1!important;grid-row:3!important;width:100%!important;justify-content:flex-start!important;overflow-x:auto!important;}
+ .vm-header .vm-dashboard-nav,.vm-header .vm-track-nav,.vm-header .vm-logout-nav{padding:7px 8px!important;font-size:10px!important;}
+}
+</style>
 </head>
 <body class="vm-home-view">
 <div id="vmGoogleLoginGate" role="dialog" aria-modal="true" aria-labelledby="vmGoogleLoginTitle"><div class="vm-google-login-card"><div class="vm-google-login-logo" aria-hidden="true">🛍️</div><h1 id="vmGoogleLoginTitle">Welcome to VibeMart</h1><p>Apni shopping shuru karne ke liye Google account se secure sign in karein.</p><button id="vmGoogleSignInBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.4 37.94 46.98 31.91 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><div id="vmGoogleLoginMessage" role="status" aria-live="polite"></div><button id="vmOwnerLoginLink" type="button">Store owner? Owner login</button><p class="vm-google-login-foot">VibeMart never receives your Google password. Your sign-in stays connected across visits.</p></div></div>
