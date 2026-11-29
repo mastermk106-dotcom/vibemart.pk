@@ -2831,7 +2831,7 @@ body.vm-profile-modal-open::after{content:"";position:fixed;inset:0;z-index:1000
 </style>
 <style id="vm-google-login-gate-styles">
 #vmGoogleLoginGate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 15% 10%,#eadcff 0,transparent 35%),linear-gradient(135deg,#f8f4ff,#fff9e9)}
-#vmGoogleLoginGate[hidden]{display:none!important}.vm-google-login-card{width:min(100%,440px);padding:30px 26px;border:1px solid #e8d8ff;border-radius:26px;background:#fff;box-shadow:0 24px 80px #32105a26;text-align:center}.vm-google-login-logo{width:66px;height:66px;margin:0 auto 14px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#6d28d9,#9333ea);color:white;font-size:32px}.vm-google-login-card h1{margin:0;color:#32164e;font-size:28px}.vm-google-login-card p{color:#71627f;line-height:1.55;margin:10px 0 20px}#vmGoogleSignInBtn{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #ded6e8;border-radius:14px;background:#fff;color:#30243d;font-weight:800}#vmGoogleSignInBtn svg{width:21px;height:21px;flex:none}#vmGoogleLoginMessage{min-height:22px;margin-top:12px;color:#b42318;font-size:13px}#vmOwnerLoginLink{margin-top:10px;background:transparent;color:#6d28d9;text-decoration:underline;padding:8px;font-size:13px}.vm-google-login-foot{font-size:11px!important;margin:15px 0 0!important;color:#8a8093!important}@media(max-width:480px){.vm-google-login-card{padding:25px 18px}}
+#vmGoogleLoginGate[hidden]{display:none!important}#authModal{z-index:100001!important}.vm-google-login-card{width:min(100%,440px);padding:30px 26px;border:1px solid #e8d8ff;border-radius:26px;background:#fff;box-shadow:0 24px 80px #32105a26;text-align:center}.vm-google-login-logo{width:66px;height:66px;margin:0 auto 14px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#6d28d9,#9333ea);color:white;font-size:32px}.vm-google-login-card h1{margin:0;color:#32164e;font-size:28px}.vm-google-login-card p{color:#71627f;line-height:1.55;margin:10px 0 20px}#vmGoogleSignInBtn{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #ded6e8;border-radius:14px;background:#fff;color:#30243d;font-weight:800}#vmGoogleSignInBtn svg{width:21px;height:21px;flex:none}#vmGoogleLoginMessage{min-height:22px;margin-top:12px;color:#b42318;font-size:13px}#vmOwnerLoginLink{margin-top:10px;background:transparent;color:#6d28d9;text-decoration:underline;padding:8px;font-size:13px}.vm-google-login-foot{font-size:11px!important;margin:15px 0 0!important;color:#8a8093!important}@media(max-width:480px){.vm-google-login-card{padding:25px 18px}}
 </style>
 </head>
 <body class="vm-home-view">
@@ -3410,7 +3410,7 @@ $("addSpinRewardToCart").onclick=()=>{
 function message(id,text,error=false){const el=$(id);el.textContent=text;el.style.color=error?"#b91c1c":"#6d28d9"}
 function money(n){return"Rs "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:0})}
 function safeText(v){return String(v??"")}
-function friendlyError(e){const c=e?.code||"";return({"auth/invalid-credential":"Email ya password sahi nahi hai.","auth/invalid-email":"Email address check karo.","auth/too-many-requests":"Bohat attempts ho gaye. Baad mein try karo.","auth/network-request-failed":"Internet check karo."})[c]||("Code: "+(c||"unknown")+" — "+(e?.message||"Dobara try karo."))}
+function friendlyError(e){const c=e?.code||"";return({"auth/invalid-credential":"Email ya password sahi nahi hai.","auth/invalid-email":"Email address check karo.","auth/too-many-requests":"Bohat attempts ho gaye. Baad mein try karo.","auth/network-request-failed":"Internet check karo.","auth/popup-blocked":"Browser ne Google sign-in popup block kar diya. Popups allow karke dobara try karein.","auth/popup-closed-by-user":"Google sign-in window band ho gayi. Dobara try karein.","auth/unauthorized-domain":"Firebase Authentication mein is website domain ko Authorized Domains mein add karein.","auth/operation-not-allowed":"Firebase Console mein Google sign-in provider enable karein."})[c]||("Code: "+(c||"unknown")+" — "+(e?.message||"Dobara try karo."))}
 function setBusy(v){busy=v;$("saveProductBtn").disabled=v;$("signInBtn").disabled=v;$("placeOrderBtn").disabled=v}
 function showAuth(){$("authModal").classList.remove("hidden");message("authMessage","")}
 function closeAuth(){$("authModal").classList.add("hidden")}
@@ -6333,6 +6333,10 @@ body.vm-store-view > main > .vm-store-layout { display:block !important; }
       ? event.target
       : event.target && event.target.parentElement;
     if (!target) return;
+
+    // Authentication gate must receive its own clicks. The Welcome-page
+    // click blocker below is only for the storefront underneath the gate.
+    if (target.closest("#vmGoogleLoginGate") || target.closest("#authModal")) return;
 
     const isWelcome = body.classList.contains("vm-home-view") &&
       !body.classList.contains("vm-store-view");
