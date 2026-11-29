@@ -2829,8 +2829,13 @@ body.vm-profile-modal-open::after{content:"";position:fixed;inset:0;z-index:1000
 @media(max-width:420px){#cartModal .vm-cart-spin-card{padding:11px}#cartModal .vm-cart-spin-form button{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.vm-header-spin-cta{animation:none!important}}
 </style>
+<style id="vm-google-login-gate-styles">
+#vmGoogleLoginGate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 15% 10%,#eadcff 0,transparent 35%),linear-gradient(135deg,#f8f4ff,#fff9e9)}
+#vmGoogleLoginGate[hidden]{display:none!important}.vm-google-login-card{width:min(100%,440px);padding:30px 26px;border:1px solid #e8d8ff;border-radius:26px;background:#fff;box-shadow:0 24px 80px #32105a26;text-align:center}.vm-google-login-logo{width:66px;height:66px;margin:0 auto 14px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#6d28d9,#9333ea);color:white;font-size:32px}.vm-google-login-card h1{margin:0;color:#32164e;font-size:28px}.vm-google-login-card p{color:#71627f;line-height:1.55;margin:10px 0 20px}#vmGoogleSignInBtn{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #ded6e8;border-radius:14px;background:#fff;color:#30243d;font-weight:800}#vmGoogleSignInBtn svg{width:21px;height:21px;flex:none}#vmGoogleLoginMessage{min-height:22px;margin-top:12px;color:#b42318;font-size:13px}#vmOwnerLoginLink{margin-top:10px;background:transparent;color:#6d28d9;text-decoration:underline;padding:8px;font-size:13px}.vm-google-login-foot{font-size:11px!important;margin:15px 0 0!important;color:#8a8093!important}@media(max-width:480px){.vm-google-login-card{padding:25px 18px}}
+</style>
 </head>
 <body class="vm-home-view">
+<div id="vmGoogleLoginGate" role="dialog" aria-modal="true" aria-labelledby="vmGoogleLoginTitle"><div class="vm-google-login-card"><div class="vm-google-login-logo" aria-hidden="true">🛍️</div><h1 id="vmGoogleLoginTitle">Welcome to VibeMart</h1><p>Apni shopping shuru karne ke liye Google account se secure sign in karein.</p><button id="vmGoogleSignInBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.4 37.94 46.98 31.91 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><div id="vmGoogleLoginMessage" role="status" aria-live="polite"></div><button id="vmOwnerLoginLink" type="button">Store owner? Owner login</button><p class="vm-google-login-foot">VibeMart never receives your Google password. Your sign-in stays connected across visits.</p></div></div>
 <div class="announcement-bar"><span class="announce-dot"></span> Smart finds, friendly prices <span class="announce-sep">•</span> Cash on Delivery available <span class="announce-sep">•</span> Shop your vibe</div>
 <header class="vm-header">
  <a class="vm-brand" href="#" aria-label="Vibemart home"><span class="vm-brand-mark">🛍️</span><span><b class="logo">Vibemart.pk</b><small class="tag">Your Vibe, Your Choice!</small></span></a>
@@ -3231,7 +3236,7 @@ body.vm-profile-modal-open::after{content:"";position:fixed;inset:0;z-index:1000
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import{getFirestore,collection,getDocs,addDoc,doc,getDoc,updateDoc,deleteDoc,query,orderBy,serverTimestamp,writeBatch,setDoc,runTransaction}from"https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -3495,6 +3500,11 @@ $("forgotBtn").onclick=async()=>{
 };
 
 
+// Customer access is restricted to Google-authenticated accounts. Owner keeps the existing email/password login.
+const vmGoogleProvider=new GoogleAuthProvider();
+$("vmGoogleSignInBtn").onclick=async()=>{const b=$("vmGoogleSignInBtn"),m=$("vmGoogleLoginMessage");b.disabled=true;m.textContent="Google se secure sign in ho raha hai...";try{vmGoogleProvider.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,vmGoogleProvider);m.textContent="Login successful!";}catch(e){m.textContent=friendlyError(e); }finally{b.disabled=false}};
+$("vmOwnerLoginLink").onclick=()=>showAuth();
+
 /* STORE SETTINGS — saved in Firestore and displayed on the public storefront */
 const DEFAULT_STORE_SETTINGS={
  storeName:"vibemart.pk",
@@ -3586,6 +3596,10 @@ $("resetSettingsBtn").onclick=()=>{fillSettingsForm(DEFAULT_STORE_SETTINGS);mess
 loadStoreSettings();
 onAuthStateChanged(auth,async u=>{
  isOwner=!!u&&u.uid===OWNER_UID;
+ const isGoogleCustomer=!!u&&Array.isArray(u.providerData)&&u.providerData.some(p=>p.providerId==="google.com");
+ if(u&&!isOwner&&!isGoogleCustomer){$("vmGoogleLoginMessage").textContent="VibeMart par customers ke liye Google account se login zaroori hai.";try{await signOut(auth)}catch{}return;}
+ const gateEl=$("vmGoogleLoginGate");if(gateEl)gateEl.hidden=!!(isOwner||isGoogleCustomer);
+ document.body.style.overflow=(isOwner||isGoogleCustomer)?"":"hidden";
  $("loginBtn").classList.toggle("hidden",isOwner);$("dashboardBtn").classList.toggle("hidden",!isOwner);$("logoutBtn").classList.toggle("hidden",!u);
  $("ownerEmail").textContent=isOwner?"Logged in: "+(u.email||""):"";
  if(!isOwner){$("dashboard").classList.add("hidden");$("storeSettings").classList.add("hidden");}
