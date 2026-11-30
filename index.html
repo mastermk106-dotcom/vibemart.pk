@@ -4408,7 +4408,6 @@ function vmCartSpinRender(mode,claim=null){
  if(mode==="unknown"){
   status.textContent="Apne Google account ka aaj ka Spin & Win status check karein.";
   const button=document.createElement("button");button.type="button";button.id="vmCartSpinCheckBtn";button.className="vm-cart-spin-action";button.textContent="CHECK TODAY'S STATUS";
-  button.addEventListener("click",async e=>{e.preventDefault();await vmCartSpinRefresh();});
   host.append(status,button);return;
  }
  if(mode==="eligible"){
@@ -4451,11 +4450,6 @@ async function vmCartSpinRefresh(){
  }
 }
 window.vmRefreshCartSpinStatus=vmCartSpinRefresh;
-// Bind the original cart button directly as well; recreated buttons bind in vmCartSpinRender().
-$("vmCartSpinCheckBtn")?.addEventListener("click",async e=>{
- e.preventDefault();
- await vmCartSpinRefresh();
-});
 
 
 })();
@@ -7796,5 +7790,38 @@ body header.vm-header>#openSpinPage:hover{filter:brightness(1.07)!important;tran
 .vm-cart-spin-action:disabled{opacity:.65;cursor:wait}
 @media(prefers-reduced-motion:reduce){#spinButton.vm-spin-loading:after{animation:none}}
 </style>
+<script id="vm-cart-spin-status-click-fix">
+/* Delegated click bridge: survives cart modal re-rendering and dynamically recreated buttons. */
+(function(){
+ if(window.__vmCartSpinClickBridgeInstalled)return;
+ window.__vmCartSpinClickBridgeInstalled=true;
+ document.addEventListener("click",function(event){
+  const button=event.target && event.target.closest ? event.target.closest("#vmCartSpinCheckBtn") : null;
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  const host=document.getElementById("vmCartSpinContent");
+  const status=host && host.querySelector(".vm-cart-spin-status");
+  button.disabled=true;
+  button.textContent="CHECKING...";
+  if(status)status.textContent="Aapka aaj ka Spin & Win status check ho raha hai...";
+  const check=window.vmRefreshCartSpinStatus;
+  if(typeof check==="function"){
+   Promise.resolve().then(()=>check()).catch(function(error){
+    console.error("Cart spin status click failed:",error);
+    if(status)status.textContent="Status check nahi ho saka: "+(error && error.message ? error.message : "Unknown error");
+    button.disabled=false;
+    button.textContent="CHECK TODAY'S STATUS";
+   });
+  }else{
+   console.error("VibeMart cart spin status function is not available. Firebase module may not have loaded.");
+   if(status)status.textContent="Status checker load nahi hua. Page refresh karein; agar masla rahe to Console error bhejein.";
+   button.disabled=false;
+   button.textContent="CHECK TODAY'S STATUS";
+  }
+ },true);
+})();
+</script>
+
 </body>
 </html>
