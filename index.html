@@ -4408,6 +4408,7 @@ function vmCartSpinRender(mode,claim=null){
  if(mode==="unknown"){
   status.textContent="Apne Google account ka aaj ka Spin & Win status check karein.";
   const button=document.createElement("button");button.type="button";button.id="vmCartSpinCheckBtn";button.className="vm-cart-spin-action";button.textContent="CHECK TODAY'S STATUS";
+  button.addEventListener("click",async e=>{e.preventDefault();await vmCartSpinRefresh();});
   host.append(status,button);return;
  }
  if(mode==="eligible"){
@@ -4450,10 +4451,10 @@ async function vmCartSpinRefresh(){
  }
 }
 window.vmRefreshCartSpinStatus=vmCartSpinRefresh;
-// Delegate the status-check click so it continues working after cart content is re-rendered.
-$("vmCartSpinContent")?.addEventListener("click",e=>{
- const button=e.target.closest("#vmCartSpinCheckBtn");
- if(button){e.preventDefault();vmCartSpinRefresh();}
+// Bind the original cart button directly as well; recreated buttons bind in vmCartSpinRender().
+$("vmCartSpinCheckBtn")?.addEventListener("click",async e=>{
+ e.preventDefault();
+ await vmCartSpinRefresh();
 });
 
 
