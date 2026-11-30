@@ -3358,11 +3358,12 @@ SPIN_PRIZES.forEach((p,i)=>{
  spinWheel.append(el);
 });
 spinWheel.style.background="conic-gradient("+SPIN_PRIZES.map((p,i)=>`${["#6d28d9","#f59e0b","#db2777","#16a34a","#2563eb","#9333ea","#ea580c","#0d9488"][i%8]} ${i*(360/SPIN_PRIZES.length)}deg ${(i+1)*(360/SPIN_PRIZES.length)}deg`).join(",")+")";
-function spinDay(){
+function spinDayParts(){
  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Karachi",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
  const v={};parts.forEach(p=>{if(p.type!=="literal")v[p.type]=p.value});
- return `${v.year}-${v.month}-${v.day}`;
+ return {day:`${v.year}-${v.month}-${v.day}`,year:Number(v.year),month:Number(v.month),dayNumber:Number(v.day)};
 }
+function spinDay(){return spinDayParts().day;}
 function currentSpinUser(){
  const user=auth.currentUser;
  if(!user)throw new Error("Pehle apne Google account se sign in karein.");
@@ -3445,12 +3446,12 @@ $("spinButton").onclick=async()=>{
  btn.disabled=true;btn.classList.add("vm-spin-loading");btn.textContent="Spinning...";
  if(messageEl)messageEl.textContent="Good luck! Aapka reward confirm ho raha hai...";
  try{
-  const day=spinDay(),claimId=dailySpinDocId(user,day),ref=doc(db,"dailySpins",claimId);
+  const dateParts=spinDayParts(),day=dateParts.day,claimId=dailySpinDocId(user,day),ref=doc(db,"dailySpins",claimId);
   const result=await runTransaction(db,async tx=>{
    const existing=await tx.get(ref);
    if(existing.exists())return {claim:existing.data(),created:false};
    const p=SPIN_PRIZES[Math.floor(Math.random()*SPIN_PRIZES.length)];
-   const claim={uid:user.uid,day,prizeLabel:p.label,prizeType:p.type,value:p.value,createdAt:serverTimestamp()};
+   const claim={uid:user.uid,day,year:dateParts.year,month:dateParts.month,dayNumber:dateParts.dayNumber,prizeLabel:p.label,prizeType:p.type,value:p.value,createdAt:serverTimestamp()};
    tx.set(ref,claim);
    return {claim,created:true};
   });
