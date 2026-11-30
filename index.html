@@ -3551,7 +3551,7 @@ $("goOrdersAdmin").onclick=()=>$("orders").scrollIntoView({behavior:"smooth",blo
 $("closeAuth").onclick=closeAuth;
 $("closeCart").onclick=()=>$("cartModal").classList.add("hidden");
 $("closeCartX").onclick=()=>$("cartModal").classList.add("hidden");
-$("cartBtn").onclick=()=>{renderCart();$("cartModal").classList.remove("hidden");vmCartSpinRefresh()};
+$("cartBtn").onclick=()=>{renderCart();$("cartModal").classList.remove("hidden")};
 $("closeSuccessBtn").onclick=()=>$("successModal").classList.add("hidden");
 
 function openDashboard(){if(!isOwner||auth.currentUser?.uid!==OWNER_UID){showAuth();return}$("dashboard").classList.remove("hidden");$("storeSettings").classList.add("hidden");loadCoupons()}
@@ -4408,7 +4408,6 @@ function vmCartSpinRender(mode,claim=null){
  if(mode==="unknown"){
   status.textContent="Apne Google account ka aaj ka Spin & Win status check karein.";
   const button=document.createElement("button");button.type="button";button.id="vmCartSpinCheckBtn";button.className="vm-cart-spin-action";button.textContent="CHECK TODAY'S STATUS";
-  button.addEventListener("click",vmCartSpinRefresh);
   host.append(status,button);return;
  }
  if(mode==="eligible"){
@@ -4451,8 +4450,11 @@ async function vmCartSpinRefresh(){
  }
 }
 window.vmRefreshCartSpinStatus=vmCartSpinRefresh;
-const vmCartSpinInitialButton=$("vmCartSpinCheckBtn");
-if(vmCartSpinInitialButton)vmCartSpinInitialButton.addEventListener("click",vmCartSpinRefresh);
+// Delegate the status-check click so it continues working after cart content is re-rendered.
+$("vmCartSpinContent")?.addEventListener("click",e=>{
+ const button=e.target.closest("#vmCartSpinCheckBtn");
+ if(button){e.preventDefault();vmCartSpinRefresh();}
+});
 
 
 })();
