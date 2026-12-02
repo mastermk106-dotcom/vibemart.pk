@@ -6385,19 +6385,9 @@ body.vm-store-view > main > .vm-store-layout { display:block !important; }
     // click blocker below is only for the storefront underneath the gate.
     if (target.closest("#vmGoogleLoginGate") || target.closest("#authModal")) return;
 
-    const isWelcome = body.classList.contains("vm-home-view") &&
-      !body.classList.contains("vm-store-view");
-
-    if (isWelcome) {
-      const shopNow = target.closest("#exploreBtn");
-      // Stop every Welcome click before any old click handler can navigate.
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-      if (shopNow) showStore();
-      return;
-    }
-
+    // Navigation controls must remain usable on BOTH Welcome and Store.
+    // Handle the main navigation first; never blanket-block the Welcome page,
+    // because that also swallowed Cart, Wishlist, Spin, Search and other clicks.
     const homeButton = target.closest("#vmHomeBtn");
     if (homeButton) {
       event.preventDefault();
@@ -6413,7 +6403,19 @@ body.vm-store-view > main > .vm-store-layout { display:block !important; }
       event.stopPropagation();
       event.stopImmediatePropagation();
       showStore();
+      return;
     }
+
+    const isWelcome = body.classList.contains("vm-home-view") &&
+      !body.classList.contains("vm-store-view");
+    if (isWelcome && target.closest("#exploreBtn")) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      showStore();
+      return;
+    }
+    // All other Welcome controls are allowed to reach their own handlers.
   }
 
   // Set Welcome immediately and intercept clicks in the earliest capture phase.
