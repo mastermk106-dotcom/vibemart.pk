@@ -3547,9 +3547,9 @@ $("dashboardBtn").onclick=openDashboard;
 $("hideDashboard").onclick=()=>{$("dashboard").classList.add("hidden");$("storeSettings").classList.add("hidden")};
 $("openSettingsPage").onclick=()=>{if(!isOwner)return;fillSettingsForm(window.currentStoreSettings||DEFAULT_STORE_SETTINGS);$("storeSettings").classList.remove("hidden")};
 $("closeSettingsPage").onclick=()=>$("storeSettings").classList.add("hidden");
-$("openSpinPage").onclick=()=>{openPage("spin","store")};
+$("openSpinPage").onclick=()=>window.vmOpenSpinPage?.("store");
 $("closeSpinPage").onclick=()=>{$("dailySpinPanel").classList.add("hidden");$("dailySpinPanel").classList.remove("spin-page")};
-$("openSpinFromDashboard").onclick=()=>{openPage("spin","dashboard")};
+$("openSpinFromDashboard").onclick=()=>window.vmOpenSpinPage?.("dashboard");
 $("goProductsAdmin").onclick=()=>{const el=$("productEditor");el.scrollIntoView({behavior:"smooth",block:"start"})};
 $("goOrdersAdmin").onclick=()=>$("orders").scrollIntoView({behavior:"smooth",block:"start"});
 $("closeAuth").onclick=closeAuth;
@@ -4368,6 +4368,12 @@ async function loadOrders(){
   if(which==="orders")loadOrders();
   if(which==="products")renderManageProducts();
  }
+ window.vmOpenSpinPage=function(returnTo){
+  const target=returnTo==="dashboard"?"dashboard":"store";
+  if(!auth.currentUser){showAuth();return;}
+  try{currentSpinUser();}catch(error){message("status",error.message,true);return;}
+  openPage("spin",target);
+ };
  window.VibeMartDashboardNav={
   openPage,
   closeAll,
@@ -4385,16 +4391,24 @@ async function loadOrders(){
  });
  // Any legacy dashboard settings shortcut opens the dedicated settings page.
  const legacySettings=$id("openSettingsPage");if(legacySettings)legacySettings.onclick=()=>openPage("settings");
- $id("closeSettingsPage").onclick=()=>closeDashboardPage();
+ const closeSettingsControl=$id("closeSettingsPage");if(closeSettingsControl)closeSettingsControl.onclick=()=>closeDashboardPage();
  const legacyProducts=$id("goProductsAdmin");if(legacyProducts)legacyProducts.onclick=()=>openPage("products");
  const legacyOrders=$id("goOrdersAdmin");if(legacyOrders)legacyOrders.onclick=()=>openPage("orders");
  // The old #openSpinFromDashboard node is replaced above; the new data-page button handles it.
  const addProductControl=$id("addProductBtn");if(addProductControl)addProductControl.onclick=()=>{if(!isOwner)return;resetProductForm();$id("formTitle").textContent="Add New Product";$id("saveProductBtn").textContent="Save Product";openPage("addProduct");$id("pName").focus({preventScroll:true})};
- $id("hideDashboard").onclick=()=>{dashboard.classList.add("hidden");closeAll()};
- $id("dashboardBtn").onclick=()=>{closeAll();dashboard.classList.remove("hidden")};
- $id("loginBtn").onclick=()=>isOwner?($id("dashboard").classList.remove("hidden")):showAuth();
- $id("openSpinPage").onclick=()=>{$id("dailySpinPanel").dataset.returnTo="store";openPage("spin")};
- $id("closeSpinPage").onclick=(event)=>{
+ const hideDashboardControl=$id("hideDashboard");if(hideDashboardControl)hideDashboardControl.onclick=()=>{dashboard.classList.add("hidden");closeAll()};
+ const dashboardButton=$id("dashboardBtn");if(dashboardButton)dashboardButton.onclick=()=>{closeAll();dashboard.classList.remove("hidden")};
+ const loginButton=$id("loginBtn");if(loginButton)loginButton.onclick=()=>isOwner?($id("dashboard").classList.remove("hidden")):showAuth();
+ const openSpinButton=$id("openSpinPage");if(openSpinButton)openSpinButton.onclick=()=>{
+  if(!auth.currentUser){showAuth();return;}
+  try{currentSpinUser();}catch(error){message("status",error.message,true);return;}
+  openPage("spin","store");
+ };
+ const openSpinDashboardButton=$id("openSpinFromDashboard");if(openSpinDashboardButton)openSpinDashboardButton.onclick=()=>{
+  if(!isOwner||auth.currentUser?.uid!==OWNER_UID){showAuth();return;}
+  openPage("spin","dashboard");
+ };
+ const closeSpinButton=$id("closeSpinPage");if(closeSpinButton)closeSpinButton.onclick=(event)=>{
   event?.preventDefault?.();event?.stopPropagation?.();
   const returnTo=$id("dailySpinPanel").dataset.returnTo;
   closeAll();
@@ -4413,14 +4427,14 @@ async function loadOrders(){
  };
  // After successful save, return to Manage Products; failed saves stay on the form.
  const productForm=$id("productForm");
- productForm.addEventListener("submit",()=>{
+ if(productForm)productForm.addEventListener("submit",()=>{
   setTimeout(()=>{
    const status=$id("status").textContent||"";
    if(status.includes("successfully save"))openPage("products");
   },900);
  });
  // Clear Form acts as a safe way back to the products list.
- $id("cancelEdit").onclick=()=>{resetProductForm();openPage("products")};
+ const cancelEditButton=$id("cancelEdit");if(cancelEditButton)cancelEditButton.onclick=()=>{resetProductForm();openPage("products")};
 
 // Cart daily-spin status: use the signed-in Firebase UID; never ask the customer for an email or phone.
 function vmCartSpinRender(mode,claim=null){
