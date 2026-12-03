@@ -3368,6 +3368,17 @@ function spinDayParts(){
  return {day:`${v.year}-${v.month}-${v.day}`,year:Number(v.year),month:Number(v.month),dayNumber:Number(v.day)};
 }
 function spinDay(){return spinDayParts().day;}
+let vmAuthReadyPromise=null;
+function vmWaitForAuthReady(){
+ if(auth.currentUser)return Promise.resolve(auth.currentUser);
+ if(!vmAuthReadyPromise){
+  vmAuthReadyPromise=new Promise(resolve=>{
+   let unsubscribe=()=>{};
+   unsubscribe=onAuthStateChanged(auth,user=>{unsubscribe();resolve(user||null)});
+  });
+ }
+ return vmAuthReadyPromise;
+}
 function currentSpinUser(){
  const user=auth.currentUser;
  if(!user)throw new Error("Pehle apne Google account se sign in karein.");
@@ -3412,11 +3423,66 @@ function vmPrepareSpinScreen(){
  const b=$("spinGateContinue");if(b){b.disabled=false;b.textContent="CHECK TODAY'S STATUS　→";}
  spinPrize=null;spinClaimId="";
 }
+// Cart daily-spin status: use the signed-in Firebase UID; never ask the customer for an email or phone.
+function vmCartSpinRender(mode,claim=null){
+ const host=$("vmCartSpinContent");if(!host)return;
+ host.replaceChildren();
+ const status=document.createElement("p");status.className="vm-cart-spin-status";
+ if(mode==="unknown"){
+  status.textContent=auth.currentUser?"Apne Google account ka aaj ka Spin & Win status check karein.":"Spin status dekhne ke liye pehle Google se login karein.";
+  const button=document.createElement("button");button.type="button";button.id="vmCartSpinCheckBtn";button.className="vm-cart-spin-action";button.textContent="CHECK TODAY'S STATUS";
+  host.append(status,button);return;
+ }
+ if(mode==="eligible"){
+  status.textContent="Aaj aap ne abhi spin nahi kiya! Aaj ka free spin abhi available hai.";
+  const button=document.createElement("button");button.type="button";button.className="vm-cart-spin-action";button.textContent="🎁 SPIN NOW & GET DISCOUNT";
+  button.addEventListener("click",async()=>{
+   $("cartModal").classList.add("hidden");
+   $("openSpinPage").click();
+   await window.vmCheckTodaySpinStatus?.();
+  });
+  host.append(status,button);return;
+ }
+ if(mode==="claimed"){
+  const won=claim&&claim.prizeType!=="none"&&Number(claim.value)>0;
+  status.textContent="Aaj ka spin ho chuka hai. Dobara kal try karein.";
+  const reward=document.createElement("div");reward.className="vm-cart-spin-reward";reward.textContent="🎉 Your Reward: "+String(claim?.prizeLabel||"Try Again");
+  const note=document.createElement("p");note.className="vm-cart-spin-done";note.textContent=won?"Aapka reward checkout par apply karne ke liye ready hai.":"Aaj ka spin use ho chuka hai. Kal phir try karein.";
+  host.append(status,reward,note);
+ }
+}
+async function vmCartSpinShowClaim(claim,claimId){
+ const won=claim&&claim.prizeType!=="none"&&Number(claim.value)>0;
+ if(won){spinPrize={type:claim.prizeType,value:Number(claim.value),label:claim.prizeLabel};spinClaimId=claimId||"";}
+ else{spinPrize=null;spinClaimId="";}
+ vmCartSpinRender("claimed",claim);
+}
+async function vmCartSpinRefresh(){
+ const button=$("vmCartSpinCheckBtn");
+ if(button){button.disabled=true;button.textContent="CHECKING...";}
+ try{
+  await authPersistenceReady;
+  await vmWaitForAuthReady();
+  const user=currentSpinUser(),claimId=dailySpinDocId(user,spinDay());
+  const snap=await getDoc(doc(db,"dailySpins",claimId));
+  if(snap.exists())await vmCartSpinShowClaim(snap.data(),claimId);
+  else{spinPrize=null;spinClaimId="";vmCartSpinRender("eligible");}
+ }catch(err){
+  console.error("Cart Google UID spin status check failed",err);
+  vmCartSpinRender("unknown");
+  const status=$("vmCartSpinContent")?.querySelector(".vm-cart-spin-status");
+  if(status)status.textContent=(err?.code==="permission-denied"?"Firebase Rules ne daily spin status read block kiya. dailySpins ke get rule aur UID document ID check karein.":(err?.message||"Aaj ka status check nahi ho saka. Dobara try karein."));
+ }
+}
+window.vmRefreshCartSpinStatus=vmCartSpinRefresh;
+
 async function checkTodaySpinStatus(){
  const btn=$("spinGateContinue"),status=$("spinGateMessage");
  if(btn){btn.disabled=true;btn.textContent="CHECKING TODAY'S STATUS...";}
- status.classList.remove("error");status.textContent="Aapka aaj ka status check ho raha hai...";
+ if(status){status.classList.remove("error");status.textContent="Aapka aaj ka status check ho raha hai...";}
  try{
+  await authPersistenceReady;
+  await vmWaitForAuthReady();
   const user=currentSpinUser(),day=spinDay(),claimId=dailySpinDocId(user,day);
   const snap=await getDoc(doc(db,"dailySpins",claimId));
   if(snap.exists()){
@@ -3431,8 +3497,7 @@ async function checkTodaySpinStatus(){
   return {claimed:false};
  }catch(err){
   console.error("Google UID daily status check failed",err);
-  status.textContent=err?.message||"Aaj ka status check nahi ho saka. Dobara try karein.";
-  status.classList.add("error");
+  if(status){status.textContent=err?.message||"Aaj ka status check nahi ho saka. Dobara try karein.";status.classList.add("error");}
   return {error:true};
  }finally{if(btn){btn.disabled=false;btn.textContent="CHECK TODAY'S STATUS　→";}}
 }
@@ -3446,7 +3511,7 @@ $("spinButton").onclick=async()=>{
  const btn=$("spinButton"),messageEl=$("spinMessage");
  if(btn.disabled)return;
  let user;
- try{user=currentSpinUser();}catch(err){if(messageEl)messageEl.textContent=err.message;return;}
+ try{await authPersistenceReady;await vmWaitForAuthReady();user=currentSpinUser();}catch(err){if(messageEl)messageEl.textContent=err.message;return;}
  btn.disabled=true;btn.classList.add("vm-spin-loading");btn.textContent="Spinning...";
  if(messageEl)messageEl.textContent="Good luck! Aapka reward confirm ho raha hai...";
  try{
@@ -3467,7 +3532,7 @@ $("spinButton").onclick=async()=>{
   showSpinOutcome(c,claimId,{already:!result.created});
  }catch(err){
   console.error("Spin transaction failed",err);
-  if(messageEl)messageEl.textContent="Spin save nahi hua: "+friendlyError(err)+". Dobara try karein.";
+  if(messageEl)messageEl.textContent="Spin save nahi hua: "+friendlyError(err)+(err?.code?" ("+err.code+")":"")+". Dobara try karein.";
   $("spinOutcome").classList.add("hidden");
   document.querySelector("#dailySpinPanel .vm-spin2-artboard")?.classList.remove("hidden");
  }finally{btn.disabled=false;btn.classList.remove("vm-spin-loading");btn.textContent="Spin Now";}
@@ -3555,7 +3620,7 @@ $("goOrdersAdmin").onclick=()=>$("orders").scrollIntoView({behavior:"smooth",blo
 $("closeAuth").onclick=closeAuth;
 $("closeCart").onclick=()=>$("cartModal").classList.add("hidden");
 $("closeCartX").onclick=()=>$("cartModal").classList.add("hidden");
-$("cartBtn").onclick=()=>{renderCart();$("cartModal").classList.remove("hidden")};
+$("cartBtn").onclick=()=>{renderCart();$("cartModal").classList.remove("hidden");window.vmRefreshCartSpinStatus?.();};
 $("closeSuccessBtn").onclick=()=>$("successModal").classList.add("hidden");
 
 function openDashboard(){if(!isOwner||auth.currentUser?.uid!==OWNER_UID){showAuth();return}$("dashboard").classList.remove("hidden");$("storeSettings").classList.add("hidden");loadCoupons()}
@@ -3687,7 +3752,7 @@ onAuthStateChanged(auth,async u=>{
  if(u&&!isOwner&&!isGoogleCustomer){$("vmGoogleLoginMessage").textContent="VibeMart par customers ke liye Google account se login zaroori hai.";try{await signOut(auth)}catch{}return;}
  const gateEl=$("vmGoogleLoginGate");if(gateEl)gateEl.hidden=!!(isOwner||isGoogleCustomer);
  document.body.style.overflow=(isOwner||isGoogleCustomer)?"":"hidden";
- if(isOwner||isGoogleCustomer){setTimeout(()=>window.vmRefreshCartSpinStatus?.(),0);}
+ if(isOwner||isGoogleCustomer){setTimeout(()=>window.vmRefreshCartSpinStatus?.(),150);}
  $("loginBtn").classList.remove("hidden");$("dashboardBtn").classList.add("hidden");$("logoutBtn").classList.toggle("hidden",!u);
  $("ownerEmail").textContent=isOwner?"Logged in: "+(u.email||""):"";
  if(!isOwner){$("dashboard").classList.add("hidden");$("storeSettings").classList.add("hidden");}
@@ -4372,6 +4437,8 @@ async function loadOrders(){
   const target=returnTo==="dashboard"?"dashboard":"store";
   if(!auth.currentUser){showAuth();return;}
   try{currentSpinUser();}catch(error){message("status",error.message,true);return;}
+  const panel=document.getElementById("dailySpinPanel");
+  if(!panel){console.error("VibeMart Spin panel #dailySpinPanel is missing.");return;}
   openPage("spin",target);
  };
  window.VibeMartDashboardNav={
@@ -4436,56 +4503,7 @@ async function loadOrders(){
  // Clear Form acts as a safe way back to the products list.
  const cancelEditButton=$id("cancelEdit");if(cancelEditButton)cancelEditButton.onclick=()=>{resetProductForm();openPage("products")};
 
-// Cart daily-spin status: use the signed-in Firebase UID; never ask the customer for an email or phone.
-function vmCartSpinRender(mode,claim=null){
- const host=$("vmCartSpinContent");if(!host)return;
- host.replaceChildren();
- const status=document.createElement("p");status.className="vm-cart-spin-status";
- if(mode==="unknown"){
-  status.textContent="Apne Google account ka aaj ka Spin & Win status check karein.";
-  const button=document.createElement("button");button.type="button";button.id="vmCartSpinCheckBtn";button.className="vm-cart-spin-action";button.textContent="CHECK TODAY'S STATUS";
-  host.append(status,button);return;
- }
- if(mode==="eligible"){
-  status.textContent="Aaj aap ne abhi spin nahi kiya! Aaj ka free spin abhi available hai.";
-  const button=document.createElement("button");button.type="button";button.className="vm-cart-spin-action";button.textContent="🎁 SPIN NOW & GET DISCOUNT";
-  button.addEventListener("click",async()=>{
-   $("cartModal").classList.add("hidden");
-   $("openSpinPage").click();
-   await window.vmCheckTodaySpinStatus?.();
-  });
-  host.append(status,button);return;
- }
- if(mode==="claimed"){
-  const won=claim&&claim.prizeType!=="none"&&Number(claim.value)>0;
-  status.textContent="Aaj ka spin ho chuka hai. Dobara kal try karein.";
-  const reward=document.createElement("div");reward.className="vm-cart-spin-reward";reward.textContent="🎉 Your Reward: "+String(claim?.prizeLabel||"Try Again");
-  const note=document.createElement("p");note.className="vm-cart-spin-done";note.textContent=won?"Aapka reward checkout par apply karne ke liye ready hai.":"Aaj ka spin use ho chuka hai. Kal phir try karein.";
-  host.append(status,reward,note);
- }
-}
-async function vmCartSpinShowClaim(claim,claimId){
- const won=claim&&claim.prizeType!=="none"&&Number(claim.value)>0;
- if(won){spinPrize={type:claim.prizeType,value:Number(claim.value),label:claim.prizeLabel};spinClaimId=claimId||"";}
- else{spinPrize=null;spinClaimId="";}
- vmCartSpinRender("claimed",claim);
-}
-async function vmCartSpinRefresh(){
- const button=$("vmCartSpinCheckBtn");
- if(button){button.disabled=true;button.textContent="CHECKING...";}
- try{
-  const user=currentSpinUser(),claimId=dailySpinDocId(user,spinDay());
-  const snap=await getDoc(doc(db,"dailySpins",claimId));
-  if(snap.exists())await vmCartSpinShowClaim(snap.data(),claimId);
-  else{spinPrize=null;spinClaimId="";vmCartSpinRender("eligible");}
- }catch(err){
-  console.error("Cart Google UID spin status check failed",err);
-  vmCartSpinRender("unknown");
-  const status=$("vmCartSpinContent")?.querySelector(".vm-cart-spin-status");
-  if(status)status.textContent=err?.message||"Aaj ka status check nahi ho saka. Dobara try karein.";
- }
-}
-window.vmRefreshCartSpinStatus=vmCartSpinRefresh;
+
 
 
 })();
