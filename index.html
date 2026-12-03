@@ -2891,6 +2891,17 @@ body.vm-profile-modal-open::after{content:"";position:fixed;inset:0;z-index:1000
  .vm-header .vm-dashboard-nav,.vm-header .vm-track-nav,.vm-header .vm-logout-nav{padding:7px 8px!important;font-size:10px!important;}
 }
 </style>
+
+<style id="vm-hide-in-store-owner-entry-2026">
+/* Hide in-store owner/account shortcuts; Owner Login remains on Google login gate. */
+#loginBtn, #dashboardBtn {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+/* Separate customer profile remains available to signed-in customers. */
+#customerProfileBtn[hidden] { display: none !important; }
+</style>
 </head>
 <body class="vm-home-view">
 <div id="vmGoogleLoginGate" role="dialog" aria-modal="true" aria-labelledby="vmGoogleLoginTitle"><div class="vm-google-login-card"><div class="vm-google-login-logo" aria-hidden="true">🛍️</div><h1 id="vmGoogleLoginTitle">Welcome to VibeMart</h1><p>Apni shopping shuru karne ke liye Google account se secure sign in karein.</p><button id="vmGoogleSignInBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.4 37.94 46.98 31.91 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><div id="vmGoogleLoginMessage" role="status" aria-live="polite"></div><button id="vmOwnerLoginLink" type="button">Store owner? Owner login</button><p class="vm-google-login-foot">VibeMart never receives your Google password. Your sign-in stays connected across visits.</p></div></div>
@@ -3753,10 +3764,10 @@ onAuthStateChanged(auth,async u=>{
  const gateEl=$("vmGoogleLoginGate");if(gateEl)gateEl.hidden=!!(isOwner||isGoogleCustomer);
  document.body.style.overflow=(isOwner||isGoogleCustomer)?"":"hidden";
  if(isOwner||isGoogleCustomer){setTimeout(()=>window.vmRefreshCartSpinStatus?.(),150);}
- $("loginBtn").classList.remove("hidden");$("dashboardBtn").classList.add("hidden");$("logoutBtn").classList.toggle("hidden",!u);
+ $("loginBtn").classList.add("hidden");$("dashboardBtn").classList.add("hidden");$("logoutBtn").classList.toggle("hidden",!u);
  $("ownerEmail").textContent=isOwner?"Logged in: "+(u.email||""):"";
  if(!isOwner){$("dashboard").classList.add("hidden");$("storeSettings").classList.add("hidden");}
- await loadProducts();if(isOwner)await loadCoupons();
+ await loadProducts();if(isOwner){await loadCoupons();openDashboard();}
 });
 $("logoutBtn").onclick=async()=>{try{await signOut(auth);$("dashboard").classList.add("hidden");message("status","Logout successful.")}catch(e){message("status",friendlyError(e),true)}};
 
