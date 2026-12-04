@@ -3426,26 +3426,44 @@ function rotateWheelToPrize(prizeLabel,animate=true){
  spinWheel.style.transform=`rotate(${target}deg)`;
  spinWheelRotation=target;
 }
+
+/* SINGLE-SCREEN SPIN CONTROLLER
+   Exactly one of the status gate, wheel, or prize result can be visible. */
+function vmShowSpinView(view){
+ const panel=$("dailySpinPanel");
+ const gate=$("spinGate");
+ const wheel=panel?.querySelector(".vm-spin2-artboard");
+ const outcome=$("spinOutcome");
+ const views=[
+  {name:"gate",el:gate,display:"block"},
+  {name:"spinner",el:wheel,display:"block"},
+  {name:"outcome",el:outcome,display:"flex"}
+ ];
+ views.forEach(item=>{
+  if(!item.el)return;
+  const active=item.name===view;
+  item.el.classList.toggle("hidden",!active);
+  item.el.style.setProperty("display",active?item.display:"none","important");
+  item.el.setAttribute("aria-hidden",active?"false":"true");
+ });
+ if(panel)panel.dataset.activeSpinView=view;
+}
+
 function showSpinOutcome(claim,claimId,{already=false}={}){
  const won=claim&&claim.prizeType!=="none"&&Number(claim.value)>0;
  if(won){spinPrize={type:claim.prizeType,value:Number(claim.value),label:claim.prizeLabel};spinClaimId=claimId||"";}
  else{spinPrize=null;spinClaimId="";}
- $("spinGate").classList.add("hidden");
- document.querySelector("#dailySpinPanel .vm-spin2-artboard")?.classList.add("hidden");
- $("spinOutcome").classList.remove("hidden");
  $("spinOutcomeTitle").textContent=already?"Aaj ka Spin Ho Chuka Hai!":(won?"Congratulations!":"Better Luck Next Time!");
  $("spinOutcomeSubtitle").textContent=already?"Is Google account ka aaj ka spin use ho chuka hai.":(won?"You have won a VibeMart reward!":"Your spin is complete");
  $("spinOutcomePrize").textContent=claim?.prizeLabel||"Try Again";
  $("spinOutcomeNote").textContent=already?"Aaj ka spin ho chuka hai. Apna reward dekhein — dobara spin kal kar sakte hain.":(won?"Mubarak ho! Apna reward cart mein add kar sakte hain.":"Is dafa reward nahi mila. Kal dobara try karna!");
  $("addSpinRewardToCart").classList.toggle("hidden",!won);
  $("spinOutcome").dataset.already=already?"1":"0";
+ vmShowSpinView("outcome");
  window.vmRefreshCartSpinStatus?.();
 }
 function vmPrepareSpinScreen(){
- $("spinGate").classList.remove("hidden");
- $("spinOutcome").classList.add("hidden");
- document.querySelector("#dailySpinPanel .vm-spin2-artboard")?.classList.add("hidden");
- document.querySelector("#dailySpinPanel .vm-spin2-artboard")?.classList.add("hidden");
+ vmShowSpinView("gate");
  $("spinGateMessage").textContent="Aaj ka status dekhne ke liye button dabayein.";
  $("spinGateMessage").classList.remove("error");
  const b=$("spinGateContinue");if(b){b.disabled=false;b.textContent="CHECK TODAY'S STATUS　→";}
@@ -3518,9 +3536,7 @@ async function checkTodaySpinStatus(){
    return {claimed:true,claim:snap.data()};
   }
   spinPrize=null;spinClaimId="";
-  $("spinGate").classList.add("hidden");
-  $("spinOutcome").classList.add("hidden");
-  document.querySelector("#dailySpinPanel .vm-spin2-artboard")?.classList.remove("hidden");
+  vmShowSpinView("spinner");
   const spinMessage=$("spinMessage");if(spinMessage)spinMessage.textContent="Aaj aap ne abhi spin nahi kiya. Spin Now dabayein!";
   return {claimed:false};
  }catch(err){
@@ -3561,8 +3577,7 @@ $("spinButton").onclick=async()=>{
  }catch(err){
   console.error("Spin transaction failed",err);
   if(messageEl)messageEl.textContent="Spin save nahi hua: "+friendlyError(err)+(err?.code?" ("+err.code+")":"")+". Dobara try karein.";
-  $("spinOutcome").classList.add("hidden");
-  document.querySelector("#dailySpinPanel .vm-spin2-artboard")?.classList.remove("hidden");
+  vmShowSpinView("spinner");
  }finally{btn.disabled=false;btn.classList.remove("vm-spin-loading");btn.textContent="Spin Now";}
 };
 $("addSpinRewardToCart").onclick=()=>{
@@ -7948,6 +7963,17 @@ onAuthStateChanged(auth,u=>{current=u;const b=$("customerProfileBtn");if(b)b.hid
 $("vcpForm").addEventListener("submit",async e=>{e.preventDefault();if(!current)return;const name=$("vcpDisplayName").value.trim(),phone=$("vcpPhone").value.trim(),address=$("vcpAddress").value.trim();if(name.length<2){$("vcpMessage").textContent="Name kam az kam 2 characters ka ho.";return;}try{await setDoc(doc(db,"customerProfiles",current.uid),{uid:current.uid,name,phone,address,email:current.email||"",photoURL:current.photoURL||"",updatedAt:serverTimestamp()},{merge:true});$("vcpName").textContent=name;setEditMode(false);$("vcpMessage").textContent="Profile save ho gaya. Details ab read-only hain. Dobara badalne ke liye Edit Profile dabayein.";}catch(err){$("vcpMessage").textContent="Save nahi hua: "+err.message;}});
 $("vcpFeedbackForm").addEventListener("submit",async e=>{e.preventDefault();if(!current)return;const text=$("vcpIssueText").value.trim(),orderId=$("vcpIssueOrder").value.trim();if(text.length<5){$("vcpFeedbackMessage").textContent="Message thora detail se likhein.";return;}try{await addDoc(collection(db,"customerFeedback"),{uid:current.uid,email:current.email||"",name:current.displayName||"Customer",orderId,message:text,status:"New",createdAt:serverTimestamp()});$("vcpIssueText").value="";$("vcpFeedbackMessage").textContent="Message VibeMart team ko send ho gaya.";}catch(err){$("vcpFeedbackMessage").textContent="Message send nahi hua: "+err.message;}});
 </script>
+
+
+<style id="vm-spin-single-screen-final-guard">
+/* Final guard against competing legacy display rules: one Spin & Win screen at a time. */
+#dailySpinPanel #spinGate[aria-hidden="true"],
+#dailySpinPanel .vm-spin2-artboard[aria-hidden="true"],
+#dailySpinPanel #spinOutcome[aria-hidden="true"]{display:none!important}
+#dailySpinPanel #spinGate[aria-hidden="false"]{display:block!important}
+#dailySpinPanel .vm-spin2-artboard[aria-hidden="false"]{display:block!important}
+#dailySpinPanel #spinOutcome[aria-hidden="false"]{display:flex!important}
+</style>
 
 </body>
 </html>
