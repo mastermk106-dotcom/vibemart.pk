@@ -2894,13 +2894,28 @@ body.vm-profile-modal-open::after{content:"";position:fixed;inset:0;z-index:1000
 
 <style id="vm-hide-in-store-owner-entry-2026">
 /* Hide in-store owner/account shortcuts; Owner Login remains on Google login gate. */
-#loginBtn, #dashboardBtn {
+#loginBtn {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
 /* Separate customer profile remains available to signed-in customers. */
 #customerProfileBtn[hidden] { display: none !important; }
+</style>
+
+<style id="vm-spin-exclusive-panels-and-owner-dashboard-2026">
+/* Only one Spin & Win interface may be visible at a time. */
+#dailySpinPanel #spinGate.hidden,
+#dailySpinPanel #spinOutcome.hidden,
+#dailySpinPanel .vm-spin2-artboard.hidden {
+  display: none !important;
+}
+#dailySpinPanel #spinGate:not(.hidden),
+#dailySpinPanel #spinOutcome:not(.hidden) {
+  display: block !important;
+}
+/* The owner dashboard entry is controlled by the verified Firebase owner state. */
+#dashboardBtn.hidden { display: none !important; }
 </style>
 </head>
 <body class="vm-home-view">
@@ -3416,6 +3431,7 @@ function showSpinOutcome(claim,claimId,{already=false}={}){
  if(won){spinPrize={type:claim.prizeType,value:Number(claim.value),label:claim.prizeLabel};spinClaimId=claimId||"";}
  else{spinPrize=null;spinClaimId="";}
  $("spinGate").classList.add("hidden");
+ document.querySelector("#dailySpinPanel .vm-spin2-artboard")?.classList.add("hidden");
  $("spinOutcome").classList.remove("hidden");
  $("spinOutcomeTitle").textContent=already?"Aaj ka Spin Ho Chuka Hai!":(won?"Congratulations!":"Better Luck Next Time!");
  $("spinOutcomeSubtitle").textContent=already?"Is Google account ka aaj ka spin use ho chuka hai.":(won?"You have won a VibeMart reward!":"Your spin is complete");
@@ -3428,6 +3444,7 @@ function showSpinOutcome(claim,claimId,{already=false}={}){
 function vmPrepareSpinScreen(){
  $("spinGate").classList.remove("hidden");
  $("spinOutcome").classList.add("hidden");
+ document.querySelector("#dailySpinPanel .vm-spin2-artboard")?.classList.add("hidden");
  document.querySelector("#dailySpinPanel .vm-spin2-artboard")?.classList.add("hidden");
  $("spinGateMessage").textContent="Aaj ka status dekhne ke liye button dabayein.";
  $("spinGateMessage").classList.remove("error");
@@ -3764,7 +3781,7 @@ onAuthStateChanged(auth,async u=>{
  const gateEl=$("vmGoogleLoginGate");if(gateEl)gateEl.hidden=!!(isOwner||isGoogleCustomer);
  document.body.style.overflow=(isOwner||isGoogleCustomer)?"":"hidden";
  if(isOwner||isGoogleCustomer){setTimeout(()=>window.vmRefreshCartSpinStatus?.(),150);}
- $("loginBtn").classList.add("hidden");$("dashboardBtn").classList.add("hidden");$("logoutBtn").classList.toggle("hidden",!u);
+ $("loginBtn").classList.add("hidden");$("dashboardBtn").classList.toggle("hidden",!isOwner);$("logoutBtn").classList.toggle("hidden",!u);
  $("ownerEmail").textContent=isOwner?"Logged in: "+(u.email||""):"";
  if(!isOwner){$("dashboard").classList.add("hidden");$("storeSettings").classList.add("hidden");}
  await loadProducts();if(isOwner){await loadCoupons();openDashboard();}
@@ -7846,7 +7863,6 @@ body header.vm-header>#openSpinPage:hover{filter:brightness(1.07)!important;tran
 
 <style id="vm-spin-google-uid-repair-2026">
 /* Google UID-based daily spin: no manually entered email/phone identifiers. */
-#dashboardBtn{display:none!important}
 #spinGateForm{display:block!important;max-width:370px;margin:0 auto;padding:20px;border:2px solid #f2d17b;border-radius:20px;background:linear-gradient(145deg,#fff,#f8efff);box-shadow:0 8px 0 #321064,0 15px 28px #16072d55;text-align:center}
 #spinGateForm .vm-gate-continue{width:100%;min-height:52px;margin:0;padding:14px 12px;border:2px solid #f5d67d;border-radius:13px;background:linear-gradient(110deg,#8c36e9,#5420b5)!important;color:#fff;font-size:15px;font-weight:1000;box-shadow:0 4px 0 #321064}
 #spinGateForm .vm-gate-continue:disabled{opacity:.7;cursor:wait}
