@@ -3238,7 +3238,116 @@ body.vm-home-view .vm-store-banner-search-wrap { display:none !important; }
  .vm-benefits-reference .vm-benefit-reference-card { min-height:68px !important; padding:8px !important; gap:6px !important; }
  .vm-benefits-reference .benefit-icon { flex-basis:30px !important; width:30px !important; height:30px !important; font-size:18px !important; }
 }
-</style></head>
+</style><!-- VIBEMART 12-SCREEN REFERENCE DESIGN SKIN -->
+<style>
+/* ==========================================================
+   VIBEMART — 12-SCREEN REFERENCE DESIGN SKIN
+   Visual-only layer. Existing Firebase/Cloudinary/app logic untouched.
+   The original Welcome hero is deliberately preserved.
+   ========================================================== */
+:root{
+ --vm-ref-purple:#4b0e91;--vm-ref-purple2:#7618d4;--vm-ref-lilac:#f5eaff;
+ --vm-ref-gold:#ffc72e;--vm-ref-ink:#28113f;--vm-ref-line:#cda9ff;
+ --vm-ref-shadow:0 8px 0 rgba(72,18,132,.12),0 16px 34px rgba(57,16,103,.12)
+}
+body{background:radial-gradient(ellipse at 12% 0,#f1dfff 0,transparent 32%),linear-gradient(180deg,#fff9ff,#f4eaff 70%,#fff)!important;color:var(--vm-ref-ink)}
+button{border-radius:12px!important;font-weight:900!important}
+.primary{background:linear-gradient(180deg,#8b27ed,#5100b5)!important;color:#fff!important;border:1px solid #4d0c9a!important;box-shadow:0 4px 0 #35066e,0 8px 15px #5610a52b!important}
+.secondary{background:linear-gradient(#fff,#f5eaff)!important;color:#4b1688!important;border:1px solid #d7baff!important;box-shadow:0 3px 0 #e1d0f4!important}
+.announcement-bar{background:linear-gradient(90deg,#3a0879,#7417c8,#3a0879)!important;color:#fff!important}
+header{background:linear-gradient(180deg,#fff,#fbf4ff)!important;border-bottom:2px solid #d8b7ff!important;box-shadow:0 5px 18px #4c14851b!important}
+.logo{color:#5711a2!important;text-shadow:0 2px 0 #ffd45b!important}
+.vm-nav{border:2px solid #c79cff!important;border-radius:16px!important;background:linear-gradient(#fff,#f8edff)!important;box-shadow:var(--vm-ref-shadow)!important}
+.vm-nav button{font-weight:950!important;color:#451078!important}
+.vm-nav button.vm-nav-active{background:linear-gradient(180deg,#8b27ed,#4f00ac)!important;color:#fff!important;border-radius:11px!important}
+/* The Home/Welcome hero stays exactly as it exists in the supplied file. */
+body.vm-store-view main{max-width:1420px!important}
+.vm-winter-store-banner{border:3px solid #6c22b9!important;border-radius:20px!important;overflow:hidden!important;box-shadow:var(--vm-ref-shadow)!important}
+.vm-winter-store-banner img{display:block;width:100%;height:auto;object-fit:cover}
+.vm-category-row{padding:15px 16px 5px!important;border:2px solid #d3b2ff!important;border-radius:18px!important;background:linear-gradient(145deg,#fff,#f7edff)!important;box-shadow:0 8px 22px #4b16851a!important}
+.vm-category-row-title{color:#4a0d89!important;font-weight:1000!important;text-shadow:0 1px #ffd45b!important}
+.vm-category-row .categories button{border:1px solid #d3b2ff!important;border-radius:999px!important;background:linear-gradient(#fff,#f5eaff)!important;color:#4b1688!important;box-shadow:0 3px 0 #e4d2f6!important}
+.vm-category-row .categories button.active{background:linear-gradient(#8b27ed,#5100b5)!important;color:#fff!important}
+.vm-shop-tools{border:2px solid #d3b2ff!important;border-radius:17px!important;background:linear-gradient(120deg,#fff,#f8efff)!important;box-shadow:0 7px 18px #4b168515!important}
+.vm-shop-tools-copy strong{color:#4b0e91!important;font-size:16px!important}
+.vm-shop-tools-actions input,.vm-shop-tools-actions select{border:1px solid #cda9ff!important;border-radius:11px!important}
+#products{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:14px!important}
+#products .product,#wishlistProducts .product{display:flex!important;flex-direction:column!important;border:2px solid #d5b4ff!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#f8efff)!important;box-shadow:0 5px 0 #dfc7f4,0 10px 20px #4c16851b!important;overflow:hidden!important;min-height:0!important}
+#products .product>img,#wishlistProducts .product>img{width:100%!important;height:180px!important;min-height:180px!important;max-height:180px!important;flex:0 0 180px!important;object-fit:contain!important;padding:10px!important;background:linear-gradient(145deg,#fff,#f0e3ff)!important}
+#products .product>.productbody,#wishlistProducts .product>.productbody{padding:12px!important;gap:7px!important;justify-content:flex-start!important}
+#products .productbody h3,#wishlistProducts .productbody h3{font-size:15px!important;color:#351052!important}
+#products .productbody .price,#wishlistProducts .productbody .price{font-size:19px!important;color:#570fa8!important}
+#products .productbody .productbuttons,#wishlistProducts .productbody .productbuttons{flex-direction:row!important;flex-wrap:wrap!important}
+#products .productbody .productbuttons button,#wishlistProducts .productbody .productbuttons button{flex:1 1 90px!important;font-size:11px!important}
+#productCount{background:#f1e2ff!important;color:#4b0e91!important;border:1px solid #d4b0ff!important}
+/* Search results — framed toy/product tiles like reference panel 3. */
+.vm-search-page{background:linear-gradient(180deg,#fff9ff,#f4e8ff)!important;border:2px solid #d0a8ff!important;border-radius:20px!important;box-shadow:var(--vm-ref-shadow)!important;margin:16px!important}
+.vm-search-page-head{padding:16px!important;border-radius:15px!important;background:linear-gradient(90deg,#f2e1ff,#fff,#f2e1ff)!important;border:1px solid #d8baff!important}
+.vm-search-kicker{color:#7620c3!important;font-weight:1000!important;letter-spacing:2px!important}
+.vm-search-page-head h2{color:#3b0b70!important;font-size:clamp(24px,4vw,34px)!important}
+.vm-search-image-grid{gap:13px!important}
+.vm-search-image-grid>*{border:2px solid #cda5ff!important;border-radius:14px!important;background:linear-gradient(#fff,#f3e7ff)!important;box-shadow:0 5px 0 #e0c9f7!important;overflow:hidden!important}
+.vm-search-image-grid img{object-fit:contain!important;background:#f7efff!important}
+/* Wishlist and customer panels. */
+#wishlistPanel,.panel{border:2px solid #d7b8ff!important;border-radius:19px!important;background:linear-gradient(145deg,#fff,#fbf5ff)!important;box-shadow:var(--vm-ref-shadow)!important}
+.sectionhead h2,.panel h2{color:#431078!important;font-weight:1000!important}
+.vm-dashboard-x,.vm-tracking-close{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;font-size:23px!important;display:grid!important;place-items:center!important}
+/* Product details — large product photo left, details right. */
+.vm-detail-box{border:3px solid #cda5ff!important;border-radius:21px!important;background:linear-gradient(145deg,#fff,#f7edff)!important;box-shadow:0 20px 65px #1f073c66!important}
+.vm-detail-image-wrap{border:2px solid #d5b5ff!important;border-radius:16px!important;background:linear-gradient(#fff,#f0e4ff)!important}
+.vm-detail-info h2{color:#3a0b70!important;font-weight:1000!important}
+.vm-detail-price{color:#5c0eae!important;font-weight:1000!important}
+/* Cart and checkout. */
+#cartModal .modalbox{border:3px solid #cda5ff!important;border-radius:22px!important;background:linear-gradient(145deg,#fff,#f7edff)!important;box-shadow:0 24px 70px #1d073b77!important}
+.vm-winter-cart-hero{border-radius:16px!important;overflow:hidden!important}
+#cartItems{display:grid!important;gap:10px!important}
+#cartItems>*{border:1px solid #ddc5f6!important;border-radius:13px!important;background:#fff!important;box-shadow:0 4px 12px #4c168510!important}
+#cartModal .summaryrow{border-bottom:1px solid #eadcf8!important}
+#cartModal .checkout-close{z-index:10!important;position:absolute!important;top:10px!important;right:12px!important}
+/* Customer dashboard and owner product management. */
+#vmCustomerProfileModal .vm-customer-profile-box,.vm-customer-profile-box{border:2px solid #d0a8ff!important;border-radius:20px!important}
+#dashboard{border:0!important;background:radial-gradient(circle at 95% 0,#ffe7a1,transparent 25%),linear-gradient(145deg,#f4e8ff,#fff 65%)!important}
+#dashboard>.sectionhead{border:2px solid #d5b4ff!important;border-radius:15px!important;padding:13px!important;background:linear-gradient(90deg,#4c0b8d,#7d20cf)!important}
+#dashboard>.sectionhead h2{color:#fff!important}
+#dashboard .dashboard-shortcuts button,.vm-admin-menu button{border:2px solid #d3b0ff!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#f4e8ff)!important;color:#431078!important;box-shadow:0 5px 0 #d9c0f1,0 10px 20px #4b16851a!important}
+.vm-admin-page{background:linear-gradient(145deg,#f6eaff,#fff 70%)!important}
+.vm-admin-head{background:linear-gradient(90deg,#4b0c8d,#8124d1)!important;border-radius:14px!important}
+.vm-admin-head h2{color:#fff!important}
+.vm-admin-content{border:2px solid #d4b1ff!important;border-radius:17px!important;background:#fff!important;box-shadow:0 10px 25px #4b16851a!important}
+#manageProducts .order,#orders .order{border:1px solid #dfc8f5!important;border-radius:12px!important;background:#fff!important}
+#productEditor,#couponForm,#manageCoupons,#orders,#manageProducts{border:2px solid #dfc6f7!important;border-radius:16px!important;background:#fff!important}
+/* Spin & Win — vivid purple/gold. Preserve the working wheel and gate. */
+#dailySpinPanel.spin-page{background:radial-gradient(circle at 50% 0,#ffe6a1 0,transparent 25%),linear-gradient(145deg,#4a087e,#8b25d7 48%,#f4e6ff)!important}
+#dailySpinPanel .spin-page-inner{border:3px solid #f4c94d!important;border-radius:23px!important;background:linear-gradient(145deg,#fff,#fff5d9)!important;box-shadow:0 18px 45px #21053c66!important}
+#dailySpinPanel h2{color:#4a0b80!important;font-weight:1000!important}
+#spinButton{background:linear-gradient(#9b32f1,#4c08a5)!important;border:2px solid #ffd45b!important}
+/* Order tracking — clear form and friendly delivery scene. */
+#trackingPanel{border:3px solid #d0a6ff!important;border-radius:20px!important;background:linear-gradient(145deg,#fff,#f3e5ff)!important;box-shadow:var(--vm-ref-shadow)!important}
+.vm-tracking-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 15px!important;border-radius:14px!important;background:linear-gradient(90deg,#4b0b89,#8123d0)!important}
+.vm-tracking-heading h2{color:#fff!important;margin:0!important}
+.vm-tracking-visual{border:2px solid #d2b0ff!important;border-radius:16px!important;background:linear-gradient(180deg,#e8d6ff,#fff)!important;overflow:hidden!important}
+/* Login and customer reviews. */
+#authModal .modalbox,#reviewsModal .modalbox{border:3px solid #cda5ff!important;border-radius:21px!important;background:linear-gradient(145deg,#fff,#f6eaff)!important;box-shadow:0 22px 65px #1e063d70!important}
+#authModal h2,#reviewsModal h2{color:#4b0b88!important;font-weight:1000!important}
+#reviewsList .reviewItem{border:1px solid #ddc4f7!important;border-radius:13px!important;background:#fff!important;box-shadow:0 4px 12px #4b168510!important}
+#reviewsModal .sectionhead{padding:10px!important;border-radius:13px!important;background:linear-gradient(90deg,#f0ddff,#fff)!important}
+/* Keep close controls visible and usable at all viewport sizes. */
+.modalbox{position:relative!important}
+.vm-detail-close,.checkout-close,.vm-spin-gate-close,.vm-tracking-close{z-index:20!important}
+@media(max-width:700px){
+ #products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #products .product>img,#wishlistProducts .product>img{height:145px!important;min-height:145px!important;max-height:145px!important;flex-basis:145px!important}
+ #products .productbody,#wishlistProducts .productbody{padding:9px!important}
+ #products .productbody h3,#wishlistProducts .productbody h3{font-size:12px!important}
+ .vm-search-page{margin:8px!important;padding:10px!important}
+ .vm-search-image-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #dashboard .dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #dashboard .dashboard-shortcuts button{min-height:74px!important;padding:11px!important;font-size:12px!important}
+}
+@media(max-width:380px){#products{grid-template-columns:1fr!important}.vm-search-image-grid{grid-template-columns:1fr!important}}
+
+</style>
+</head>
 <body class="vm-home-view">
 <div aria-labelledby="vmGoogleLoginTitle" aria-modal="true" hidden="" id="vmGoogleLoginGate" role="dialog"><div class="vm-google-login-card"><div aria-hidden="true" class="vm-google-login-logo">🛍️</div><h1 id="vmGoogleLoginTitle">Welcome to VibeMart</h1><p>Apni shopping shuru karne ke liye Google account se secure sign in karein.</p><button id="vmGoogleSignInBtn" type="button"><svg aria-hidden="true" viewbox="0 0 48 48"><path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" fill="#EA4335"></path><path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.4 37.94 46.98 31.91 46.98 24.55z" fill="#4285F4"></path><path d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z" fill="#FBBC05"></path><path d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" fill="#34A853"></path></svg>Continue with Google</button><div aria-live="polite" id="vmGoogleLoginMessage" role="status"></div><button id="vmOwnerLoginLink" type="button">Store owner? Owner login</button><p class="vm-google-login-foot">VibeMart never receives your Google password. Your sign-in stays connected across visits.</p></div></div>
 <div class="announcement-bar"><span class="announce-dot"></span> Smart finds, friendly prices <span class="announce-sep">•</span> Cash on Delivery available <span class="announce-sep">•</span> Shop your vibe</div>
