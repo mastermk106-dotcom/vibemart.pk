@@ -3172,6 +3172,87 @@ body header.vm-header .vm-logout-nav{
 })();
 </script>
 
+<style id="vibemart-purple-gold-mascot-theme">
+
+/* VIBEMART PURPLE + GOLD MASCOT THEME — visual-only refresh; app logic untouched */
+:root{
+ --p:#6824c8;--dark:#29104b;--bg:#fbf6ff;--muted:#75658b;--border:#eadcfb;
+ --accent:#ffd34f;--gold:#f6b91a;--surface:#fff;--wood1:#f5bd67;--wood2:#c87928;
+ --shadow:0 9px 24px rgba(67,24,125,.13);
+}
+html{scroll-behavior:smooth;background:#fbf6ff}
+body{background:radial-gradient(ellipse at 8% 0%,#f2e5ff 0,transparent 34%),linear-gradient(180deg,#fffaff,#f8f0ff 55%,#fff9ec);color:#291744}
+button{border-radius:14px;font-weight:800;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:not(:disabled):hover{transform:translateY(-2px);filter:saturate(1.08)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e5b83e;outline-offset:2px}
+input,textarea,select{border:1.5px solid #e4d2fa;border-radius:13px;background:#fffdfd;color:#291744;box-shadow:inset 0 1px 2px #4d1b7d08}
+.primary,.vm-header-spin-cta{background:linear-gradient(135deg,#7627d5,#4b139f)!important;color:#fff!important;border:2px solid #f5c64b!important;box-shadow:0 5px 0 #35106e,0 8px 16px #4b139f26!important}
+.secondary{background:linear-gradient(180deg,#fff9e8,#fff0c7)!important;color:#4a237b!important;border:1px solid #efc75b!important}
+.danger{background:#fff0f1!important;color:#a3223b!important;border:1px solid #f6c6ce!important}
+.announcement-bar{background:linear-gradient(90deg,#32105e,#6420b8,#32105e)!important;color:#fff4c9!important;border-bottom:3px solid #f4c24e!important}
+header.vm-header{background:linear-gradient(180deg,#fff,#fff8e9)!important;border-bottom:3px solid #edc24e!important;box-shadow:0 6px 18px #40127418!important}
+.vm-brand-mark{filter:drop-shadow(0 2px 2px #d5a53a66)}
+.vm-brand .logo,.logo{color:#6522b9!important;text-shadow:1px 2px 0 #ffdf79}
+.vm-brand .tag,.tag{color:#7c5b9c!important;font-weight:800}
+.vm-nav button,.vm-head-tools button{border:1px solid #ead8ff!important;background:#fff!important;color:#55218e!important;box-shadow:0 3px 0 #eadcf7!important}
+.vm-nav button.vm-nav-active,.vm-nav button.active{background:linear-gradient(135deg,#752bd2,#4d159f)!important;color:#fff!important;border-color:#f4c64e!important}
+.vm-nav i,.vm-cart i,#wishlistCount{background:#ffd34f!important;color:#40136e!important;border:1px solid #fff!important}
+.vm-header-spin-cta{border-radius:999px!important}
+main{max-width:1320px!important}
+.hero.vm-hero{border:5px solid #f2c45a!important;border-radius:26px!important;box-shadow:0 10px 0 #7b421c,0 16px 30px #4b167b24!important;overflow:hidden}
+.vm-mega-menu,.vm-winter-store-banner,.vm-winter-cart-hero,.vm-spin-gate,.vm-spin-outcome{
+ border:3px solid #e9b94d!important;border-radius:22px!important;box-shadow:0 7px 0 #9b5a25,0 12px 24px #42126d1c!important;overflow:hidden
+}
+.vm-mega-menu,.vm-winter-store-banner{background:linear-gradient(180deg,#fff9e9,#f7dfb0)!important}
+.vm-promo-card,.vm-promo-grid .vm-promo-card{border:2px solid #f0c45b!important;border-radius:20px!important;box-shadow:0 6px 0 #d8a64b,0 10px 20px #4b167b12!important}
+.vm-promo-card h2,.vm-promo-card h3{color:#552080!important}
+.vm-shop-tools{background:linear-gradient(180deg,#fff,#fff6e4)!important;border:2px solid #edc65c!important;border-radius:18px!important;box-shadow:0 5px 0 #e5c178!important;padding:14px!important}
+.vm-shop-tools-actions{gap:9px!important;align-items:center!important}
+.vm-shop-tools-actions .vm-store-banner-search-wrap{width:min(390px,100%)!important}
+.vm-shop-tools-actions .vm-head-search{border:2px solid #d7b4f4!important;background:#fff!important;box-shadow:0 3px 0 #eadcf8!important}
+.vm-shop-tools-actions .vm-store-banner-search-wrap input{font-weight:700!important}
+.vm-shop-tools-actions .vm-store-banner-search-wrap button{background:linear-gradient(135deg,#7c2bd7,#4b159f)!important;border:2px solid #f4c54e!important}
+.categories button,.vm-sidebar button{border:1.5px solid #e7d3fb!important;border-radius:999px!important;background:#fff!important;color:#54217f!important;font-weight:800!important}
+.categories button.active,.vm-sidebar button.active{background:#6824c8!important;color:#fff!important;border-color:#f5c84d!important}
+#shop .sectionhead,.sectionhead{color:#4c1d75}
+#shop .sectionhead h2,.sectionhead h2{color:#56208d}
+.products{gap:17px!important}
+.product{background:linear-gradient(180deg,#fff,#fffaf0)!important;border:2px solid #e5d2fb!important;border-radius:20px!important;box-shadow:0 5px 0 #e7d8f3,0 10px 18px #42126d12!important;transition:transform .2s ease,box-shadow .2s ease}
+.product:hover{transform:translateY(-4px)!important;box-shadow:0 8px 0 #e3c5f5,0 15px 24px #42126d20!important}
+.product img{background:#f7efff!important;object-fit:contain!important}
+.productbody{padding:13px!important}
+.product h3{color:#3c1a61!important}
+.price,.vm-detail-price{color:#6824c8!important}
+.saleBadge{background:#fff0bd!important;color:#8a4b00!important;border:1px solid #f1c65a!important}
+.productbuttons button{border-radius:12px!important}
+.panel,.settings-card,.order,.reviewItem,.couponbox{background:linear-gradient(180deg,#fff,#fffaf2)!important;border:2px solid #e8d7f7!important;border-radius:19px!important;box-shadow:0 5px 0 #e8d9f2!important}
+.panel>h2,.panel>h3,.settings-card>h2{color:#5a208f!important}
+.spin-panel{background:radial-gradient(circle at 50% 0%,#fff4be,#f7eaff 58%,#fff)!important;border:3px solid #efc14b!important;box-shadow:0 7px 0 #a86c2a,0 14px 26px #43136d1c!important}
+.spin-wheel{border:9px solid #fff8dc!important;box-shadow:0 0 0 4px #edbd48,0 8px 20px #32105e35!important}
+.spin-pointer{border-top-color:#f5bd35!important;filter:drop-shadow(0 2px 1px #5b2b14)}
+.spin-result-card{border:3px solid #edc04b!important;background:linear-gradient(180deg,#fffdf4,#f5eaff)!important;box-shadow:0 6px 0 #e3bd65!important}
+.spin-result-value{background:#f0e3ff!important;border-color:#e3c5ff!important;color:#54208b!important}
+.vm-detail-modal,.vm-detail-content,.modalbox{border:3px solid #edc34f!important;border-radius:22px!important;box-shadow:0 12px 35px #25103f45!important}
+.vm-detail-modal{background:linear-gradient(180deg,#fffdf6,#f8efff)!important}
+.vm-detail-modal h2,.vm-detail-modal h3{color:#56208c!important}
+.modal{background:#25103fbd!important;backdrop-filter:blur(5px)}
+.modalbox{background:linear-gradient(180deg,#fffdf7,#fff)!important}
+.vm-google-login-card{border:3px solid #edc34f!important;border-radius:24px!important;box-shadow:0 10px 0 #a66a29,0 18px 35px #32105e30!important;background:linear-gradient(140deg,#fff,#f5eaff)!important}
+#vmGoogleLoginGate{background:radial-gradient(circle at 15% 20%,#f3dfff,#6c24c9 65%,#351064)!important}
+#trackingPanel .order-status{background:#fff0bd!important;color:#6b3b00!important;border:1px solid #e9bf52!important}
+#status{color:#6824c8!important;font-weight:800}
+footer{color:#74588e!important}
+@media(max-width:700px){
+ main{padding:16px 11px 32px!important}
+ .hero.vm-hero{border-width:3px!important;border-radius:18px!important}
+ .vm-shop-tools{padding:10px!important}
+ .vm-shop-tools-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ .vm-shop-tools-actions>*{width:100%!important;max-width:none!important}
+ .products{gap:10px!important}
+ .product{border-radius:15px!important}
+}
+
+</style>
 </head>
 <body class="vm-home-view">
 <div id="vmGoogleLoginGate" hidden role="dialog" aria-modal="true" aria-labelledby="vmGoogleLoginTitle"><div class="vm-google-login-card"><div class="vm-google-login-logo" aria-hidden="true">🛍️</div><h1 id="vmGoogleLoginTitle">Welcome to VibeMart</h1><p>Apni shopping shuru karne ke liye Google account se secure sign in karein.</p><button id="vmGoogleSignInBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.4 37.94 46.98 31.91 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><div id="vmGoogleLoginMessage" role="status" aria-live="polite"></div><button id="vmOwnerLoginLink" type="button">Store owner? Owner login</button><p class="vm-google-login-foot">VibeMart never receives your Google password. Your sign-in stays connected across visits.</p></div></div>
