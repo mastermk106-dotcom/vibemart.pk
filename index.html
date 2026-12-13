@@ -8836,5 +8836,44 @@ body.vm-home-view>main>.vm-benefits-reference,body.vm-store-view>main>.vm-benefi
 })();
 </script>
 
+
+<style id="vm-remove-duplicate-visible-spin-header-button">
+/* The header artwork already contains the visible Spin & Win button.
+   Keep the real button as an invisible click target over that artwork,
+   and remove the extra purple HTML button that was appearing at top-left. */
+body.vm-home-view > header.vm-header {
+  position: relative !important;
+}
+body.vm-home-view > header.vm-header > .vm-header-spin-cta,
+body.vm-home-view > header.vm-header > #openSpinPage {
+  position: absolute !important;
+  left: 25.5% !important;
+  top: 17% !important;
+  width: 22.5% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 62% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: transparent !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  visibility: visible !important;
+  animation: none !important;
+  transform: none !important;
+  z-index: 100 !important;
+  cursor: pointer !important;
+}
+body.vm-home-view > header.vm-header > .vm-header-spin-cta > *,
+body.vm-home-view > header.vm-header > #openSpinPage > * {
+  visibility: hidden !important;
+}
+</style>
+
 </body>
 </html>
