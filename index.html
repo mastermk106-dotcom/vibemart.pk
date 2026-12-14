@@ -8886,5 +8886,102 @@ html body header.vm-header #vmHeaderSpinArtworkHitArea {
 })();
 </script>
 
+
+<style id="vm-winter-search-box-on-wooden-sign">
+/* Put the real, working search control inside the empty wooden sign area. */
+html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay {
+  position: absolute !important;
+  left: 47% !important;
+  top: 65% !important;
+  width: 40% !important;
+  height: 12.5% !important;
+  min-height: 42px !important;
+  max-height: 66px !important;
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 4px !important;
+  overflow: hidden !important;
+  border: 3px solid #8b42df !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  box-shadow: 0 4px 0 rgba(65, 20, 112, .22), 0 5px 16px rgba(58, 14, 104, .18) !important;
+  z-index: 40 !important;
+}
+html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay input#vmWinterHeroSearchInput {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 12px 0 18px !important;
+  border: 0 !important;
+  border-radius: 999px 0 0 999px !important;
+  outline: none !important;
+  background: #fff !important;
+  color: #321052 !important;
+  font-size: clamp(12px, 1.15vw, 17px) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay input#vmWinterHeroSearchInput::placeholder {
+  color: #79688d !important;
+  opacity: 1 !important;
+}
+html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay button#vmWinterHeroSearchGo {
+  display: flex !important;
+  flex: 0 0 27% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 27% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #9b35f0, #5b12bd) !important;
+  color: #fff !important;
+  font-size: clamp(11px, 1vw, 15px) !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 7px rgba(69, 12, 135, .25) !important;
+  cursor: pointer !important;
+}
+html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay button#vmWinterHeroSearchGo:hover {
+  filter: brightness(1.08) !important;
+}
+html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay input#vmWinterHeroSearchInput:focus {
+  background: #fff !important;
+}
+@media (max-width: 760px) {
+  html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay {
+    left: 43% !important;
+    top: 65% !important;
+    width: 46% !important;
+    height: 13% !important;
+    min-height: 32px !important;
+    max-height: 48px !important;
+    padding: 3px !important;
+    border-width: 2px !important;
+  }
+  html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay input#vmWinterHeroSearchInput {
+    padding: 0 5px 0 9px !important;
+    font-size: 10px !important;
+  }
+  html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay button#vmWinterHeroSearchGo {
+    flex-basis: 29% !important;
+    width: 29% !important;
+    padding: 0 3px !important;
+    font-size: 9px !important;
+  }
+}
+</style>
+
 </body>
 </html>
