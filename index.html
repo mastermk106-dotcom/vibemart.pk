@@ -638,6 +638,56 @@ main{max-width:1600px;padding:16px 20px 45px}
 
 /* FIX: Welcome headline is already part of the winter banner artwork; hide the duplicate HTML overlay. Keep the banner image and search overlay unchanged. */
 #vmWinterWelcomeCopy{display:none !important;}
+
+/* Vibemart order-tracking page redesign: scoped only to #trackingPanel */
+#trackingPanel.vm-track-page{position:relative;isolation:isolate;overflow:hidden;margin:18px 2% 28px;padding:28px 30px 26px;border:1.5px solid #d8c0ff;border-radius:28px;background:linear-gradient(145deg,#fff 0%,#fcf9ff 55%,#f8f1ff 100%);box-shadow:0 14px 34px rgba(78,28,145,.09)}
+#trackingPanel .vm-tracking-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+#trackingPanel .vm-tracking-heading h2{display:flex;align-items:center;gap:14px;margin:0;color:#321078;font-size:clamp(25px,3vw,38px);font-weight:950;letter-spacing:-.8px}
+#trackingPanel .vm-track-title-icon{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,#f4eaff,#fff);box-shadow:inset 0 0 0 1px #e4d2ff;font-size:32px}
+#trackingPanel .vm-tracking-close{flex:0 0 46px;width:46px;height:46px;padding:0;border:1px solid #e5d6ff;border-radius:14px;background:#fff;color:#6d28d9;font-size:25px;box-shadow:0 5px 14px #5420a014}
+#trackingPanel .vm-track-notice{display:flex;align-items:center;gap:14px;min-height:62px;margin:0 0 22px;padding:13px 20px;border:1px solid #eadcff;border-radius:20px;background:linear-gradient(100deg,#f0e5ff,#f8f1ff);color:#321078;font-size:clamp(14px,1.5vw,19px);font-weight:750}
+#trackingPanel .vm-track-notice>span:first-child{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#7024df;color:white;font-size:23px;font-weight:900}
+#trackingPanel .vm-track-search{display:flex;align-items:stretch;gap:16px;margin:0 0 22px}
+#trackingPanel .vm-track-search-field{display:flex;align-items:center;gap:14px;flex:1;min-width:0;min-height:72px;padding:0 22px;border:2px solid #d9c2ff;border-radius:22px;background:#fff;box-shadow:0 5px 15px #3510780a}
+#trackingPanel .vm-track-search-field>span{color:#7024df;font-size:38px;line-height:1;font-weight:700}
+#trackingPanel .vm-track-search-field input{width:100%;min-width:0;min-height:60px;padding:10px 0;border:0!important;outline:0;box-shadow:none!important;background:transparent;color:#29134f;font-size:clamp(15px,1.5vw,20px);font-weight:650}
+#trackingPanel .vm-track-search-field input:focus{outline:0;box-shadow:none!important}
+#trackingPanel .vm-track-search-field:focus-within{border-color:#8b3cf0;box-shadow:0 0 0 4px #8b3cf018}
+#trackingPanel .vm-track-submit{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 260px;min-height:72px;padding:12px 22px;border:1px solid #5710c5;border-radius:20px;background:linear-gradient(135deg,#8429ef,#560bd2);color:#fff;font-size:clamp(16px,1.5vw,20px);font-weight:900;box-shadow:0 6px 0 #3f0b8d,0 12px 22px #6720c533;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+#trackingPanel .vm-track-submit>span{font-size:30px;line-height:1}
+#trackingPanel .vm-track-submit:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 8px 0 #3f0b8d,0 15px 24px #6720c533}
+#trackingPanel .vm-track-submit:active{transform:translateY(3px);box-shadow:0 2px 0 #3f0b8d,0 5px 12px #6720c522}
+#trackingPanel .vm-track-journey{display:grid;grid-template-columns:minmax(210px,.95fr) minmax(390px,1.55fr) minmax(190px,1fr);align-items:center;gap:18px;min-height:300px;margin:0;padding:24px 24px 20px;border:1px solid #e5d4ff;border-radius:25px;background:radial-gradient(ellipse at 83% 20%,#e8d7ff 0,transparent 34%),linear-gradient(110deg,#f1e7ff 0%,#fbf8ff 54%,#f0e6ff 100%)}
+#trackingPanel .vm-track-intro{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+#trackingPanel .vm-track-pin{display:grid;place-items:center;width:54px;height:65px;margin-bottom:0;color:#6920d8;font-size:54px;line-height:1;text-shadow:0 5px 0 #cdb3ff;position:relative}
+#trackingPanel .vm-track-pin:after{content:"";position:absolute;top:12px;left:17px;width:20px;height:20px;border:7px solid white;border-radius:50%}
+#trackingPanel .vm-track-intro>strong{color:#321078;font-size:clamp(23px,2.5vw,34px);line-height:1.12;font-weight:1000;letter-spacing:-.7px}
+#trackingPanel .vm-track-intro>span{max-width:310px;color:#4e3b70;font-size:clamp(13px,1.2vw,17px);line-height:1.5;font-weight:650}
+#trackingPanel .vm-track-promise{display:flex;align-items:center;gap:9px;margin-top:5px;padding:12px 17px;border-radius:999px;background:#e6d3ff;color:#48149c;font-size:clamp(12px,1.1vw,16px);font-weight:900;white-space:nowrap}
+#trackingPanel .vm-track-promise span{font-size:22px}
+#trackingPanel .vm-track-steps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:4px;min-width:0;padding-top:18px}
+#trackingPanel .vm-track-steps:before{content:"";position:absolute;z-index:-1;top:49px;left:12%;right:12%;height:5px;border-radius:9px;background:linear-gradient(90deg,#7b2ce7 0%,#7b2ce7 var(--track-progress,0%),#c9c2d8 var(--track-progress,0%),#c9c2d8 100%)}
+#trackingPanel .vm-track-step{display:flex;align-items:center;flex-direction:column;gap:9px;min-width:0;text-align:center;color:#4c3a70}
+#trackingPanel .vm-step-dot{display:grid;place-items:center;width:62px;height:62px;border:4px solid #fff;border-radius:50%;background:#b7afca;color:#fff;font-size:27px;box-shadow:0 3px 10px #30105a20}
+#trackingPanel .vm-track-step strong{min-height:38px;color:#321078;font-size:clamp(12px,1.25vw,17px);font-weight:950;line-height:1.2}
+#trackingPanel .vm-track-step small{color:#75688e;font-size:clamp(10px,.95vw,13px);line-height:1.35}
+#trackingPanel .vm-track-step.is-complete .vm-step-dot,#trackingPanel .vm-track-step.is-current .vm-step-dot{background:linear-gradient(145deg,#842cf0,#570bc9);box-shadow:0 0 0 5px #d9c4ff,0 5px 16px #5d19c544}
+#trackingPanel .vm-track-step.is-current .vm-step-dot{transform:scale(1.12)}
+#trackingPanel .vm-track-step.is-current strong{color:#5b12ca}
+#trackingPanel .vm-track-art{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:210px;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 55% 65%,#fff 0%,#f1e5ff 66%,transparent 70%)}
+#trackingPanel .vm-delivery-truck{width:min(100%,340px);height:auto;max-height:190px;filter:drop-shadow(0 10px 8px #32107820);animation:vmTruckFloat 3.8s ease-in-out infinite}
+#trackingPanel .vm-track-art-spark{position:absolute;color:#f1b91e;font-size:27px;animation:vmSpark 2.4s ease-in-out infinite}
+#trackingPanel .vm-track-art-spark-a{top:10px;right:20px}#trackingPanel .vm-track-art-spark-b{bottom:16px;left:12px;animation-delay:.7s}
+#trackingPanel #trackingResult{margin:0 0 16px;padding:0;color:#4a2877;font-weight:750}
+#trackingPanel #trackingResult:empty{display:none}
+#trackingPanel #trackingResult:not(:empty){padding:13px 16px;border:1px solid #e2d0ff;border-radius:14px;background:#fbf8ff}
+#trackingPanel #trackingResult h3{margin:0 0 6px;color:#321078}
+#trackingPanel #trackingResult .order-status{display:inline-block;margin:3px 0;padding:7px 12px;border-radius:99px;background:#eadcff;color:#4e159e;font-weight:900}
+#trackingPanel.vm-track-page .notice{display:none}
+@media(max-width:1050px){#trackingPanel .vm-track-journey{grid-template-columns:minmax(190px,.8fr) minmax(340px,1.4fr);}.vm-track-art{grid-column:1/-1;min-height:145px!important}#trackingPanel .vm-delivery-truck{width:260px;max-height:140px}}
+@media(max-width:680px){#trackingPanel.vm-track-page{margin:12px 3% 22px;padding:17px 14px;border-radius:20px}#trackingPanel .vm-tracking-heading h2{font-size:24px;gap:9px}#trackingPanel .vm-track-title-icon{width:43px;height:43px;border-radius:13px;font-size:24px}#trackingPanel .vm-tracking-close{width:40px;height:40px;flex-basis:40px}#trackingPanel .vm-track-notice{min-height:52px;margin-bottom:14px;padding:10px 12px;border-radius:14px;font-size:13px}#trackingPanel .vm-track-search{flex-direction:column;gap:11px;margin-bottom:15px}#trackingPanel .vm-track-search-field{min-height:58px;padding:0 14px;border-radius:15px}#trackingPanel .vm-track-search-field input{min-height:50px;font-size:15px}#trackingPanel .vm-track-submit{flex-basis:auto;min-height:56px;border-radius:15px;font-size:16px}#trackingPanel .vm-track-journey{grid-template-columns:1fr;gap:18px;padding:18px 12px;border-radius:18px}#trackingPanel .vm-track-intro{align-items:center;text-align:center}#trackingPanel .vm-track-pin{width:42px;height:46px;font-size:42px}#trackingPanel .vm-track-intro>strong{font-size:26px}#trackingPanel .vm-track-intro>span{max-width:290px}#trackingPanel .vm-track-promise{font-size:12px}#trackingPanel .vm-track-steps{padding-top:5px;gap:0}#trackingPanel .vm-track-steps:before{top:34px;left:12%;right:12%;height:4px}#trackingPanel .vm-step-dot{width:43px;height:43px;border-width:3px;font-size:19px}#trackingPanel .vm-track-step{gap:6px}#trackingPanel .vm-track-step strong{font-size:10px;min-height:26px}#trackingPanel .vm-track-step small{font-size:9px}#trackingPanel .vm-track-art{grid-column:auto;min-height:125px!important}#trackingPanel .vm-delivery-truck{width:245px;max-height:125px}}
+@media(prefers-reduced-motion:reduce){#trackingPanel .vm-delivery-truck,#trackingPanel .vm-track-art-spark{animation:none}}
+
 </style>
 <style id="vm-winter-desktop-design-8">
 /* Windows/laptop Winter Welcome #8. Separate desktop artwork: mobile artwork and layout stay unchanged. */
@@ -4044,17 +4094,32 @@ html body.vm-store-view main .vm-store-hero-banner #vmWinterWelcomeCopy .vm-wint
 <article class="vm-promo-card vm-promo-delivery"><span class="vm-promo-icon">🚚</span><div><small>SHOP WITH EASE</small><strong>Cash on Delivery</strong><span>Shop now, pay when it arrives</span><button class="vm-promo-tag" data-vm-action="track" type="button">LEARN MORE →</button></div></article>
 </section>
 <section aria-label="Mega sale campaign" class="vm-mega-sale"><div><small>LIMITED-TIME VIBEMART OFFER</small><h2>MEGA SALE <b>UP TO 70% OFF</b></h2><p>Great finds. Bigger savings. Explore today's deals.</p></div><div class="vm-sale-clock"><span>SALE ENDS IN</span><div id="vmSaleCountdown">-- : -- : --</div><small>Daily offer countdown</small></div><button id="vmSaleShopBtn" type="button">SHOP DEALS →</button></section>
-<section class="panel" id="trackingPanel">
+<section class="panel vm-track-page" id="trackingPanel">
 <div class="vm-tracking-heading">
-<h2>📦 Track Your Order</h2>
-<button aria-label="Close tracking and return to home" class="vm-tracking-close" id="closeTrackingBtn" title="Back to Home" type="button">✕</button>
+  <h2><span class="vm-track-title-icon" aria-hidden="true">📦</span> Track Your Order</h2>
+  <button aria-label="Close tracking and return to home" class="vm-tracking-close" id="closeTrackingBtn" title="Back to Home" type="button">✕</button>
 </div>
-<p class="notice">Apna Order ID enter karo aur delivery status check karo.</p>
-<div class="searchrow"><input autocomplete="off" id="trackingId" placeholder="Order ID yahan paste karo"/><button class="primary" id="trackOrderBtn">Track Order</button></div>
+<div class="vm-track-notice"><span aria-hidden="true">ⓘ</span><span>Enter your Order ID below to track your order status.</span></div>
+<form class="vm-track-search" id="vmTrackSearchForm" autocomplete="off">
+  <label class="vm-track-search-field" for="trackingId"><span aria-hidden="true">⌕</span><input id="trackingId" autocomplete="off" placeholder="Order ID yahan paste karo" maxlength="128"/></label>
+  <button class="vm-track-submit" id="trackOrderBtn" type="submit"><span aria-hidden="true">⌕</span> Track Order</button>
+</form>
 <div aria-live="polite" id="trackingResult"></div>
-<div aria-label="Vibemart delivery truck illustration" class="vm-tracking-visual">
-<div class="vm-tracking-copy"><strong>Your order is on its way!</strong><span>Track it every step of the journey.</span></div>
-<svg aria-label="Purple Vibemart delivery truck" class="vm-delivery-truck" role="img" viewbox="0 0 360 150">
+<div class="vm-tracking-visual vm-track-journey" aria-label="Order delivery progress">
+  <div class="vm-track-intro">
+    <div class="vm-track-pin" aria-hidden="true">●</div>
+    <strong>Your Order is on<br/>its way!</strong>
+    <span>Track every step of the journey, from our store to your doorstep.</span>
+    <div class="vm-track-promise"><span aria-hidden="true">🚚</span> Fast &amp; Reliable Delivery</div>
+  </div>
+  <div class="vm-track-steps" id="trackingTimeline" aria-label="Order status timeline">
+    <div class="vm-track-step" data-step="0"><span class="vm-step-dot">🛒</span><strong>Order<br/>Placed</strong><small>We received it</small></div>
+    <div class="vm-track-step" data-step="1"><span class="vm-step-dot">📦</span><strong>Processing</strong><small>Getting ready</small></div>
+    <div class="vm-track-step" data-step="2"><span class="vm-step-dot">🚚</span><strong>Out for<br/>Delivery</strong><small>On the way</small></div>
+    <div class="vm-track-step" data-step="3"><span class="vm-step-dot">✓</span><strong>Delivered</strong><small>At your door</small></div>
+  </div>
+  <div class="vm-track-art">
+    <svg aria-label="Purple Vibemart delivery truck" class="vm-delivery-truck" role="img" viewbox="0 0 360 150">
 <defs><lineargradient id="vmTruckBody" x1="0" x2="1"><stop stop-color="#8b42ee"></stop><stop offset="1" stop-color="#5520b5"></stop></lineargradient><lineargradient id="vmTruckCab" x1="0" x2="1"><stop stop-color="#ffd86b"></stop><stop offset="1" stop-color="#f2a900"></stop></lineargradient></defs>
 <ellipse cx="177" cy="132" fill="#29134f" opacity=".13" rx="150" ry="10"></ellipse>
 <path d="M28 39 Q28 29 40 29 H224 Q235 29 235 40 V111 H28Z" fill="url(#vmTruckBody)" stroke="#42118d" stroke-width="3"></path>
@@ -4066,7 +4131,8 @@ html body.vm-store-view main .vm-store-hero-banner #vmWinterWelcomeCopy .vm-wint
 <circle cx="86" cy="113" fill="#28163e" r="20"></circle><circle cx="86" cy="113" fill="#e8e2f1" r="9"></circle><circle cx="282" cy="113" fill="#28163e" r="20"></circle><circle cx="282" cy="113" fill="#e8e2f1" r="9"></circle>
 <path d="M22 118 H338" opacity=".7" stroke="#a78bfa" stroke-linecap="round" stroke-width="3"></path>
 </svg>
-<span class="vm-truck-spark vm-spark-a">✦</span><span class="vm-truck-spark vm-spark-b">✧</span>
+    <span class="vm-track-art-spark vm-track-art-spark-a">✦</span><span class="vm-track-art-spark vm-track-art-spark-b">✧</span>
+  </div>
 </div>
 </section>
 <section aria-label="VibeMart Spin and Win" class="spin-panel hidden" id="dailySpinPanel">
@@ -5220,6 +5286,8 @@ $("trackNewOrderBtn").onclick = () => {
 /* ORDER TRACKING */
 async function trackOrder(){
  const id=$("trackingId").value.trim(),out=$("trackingResult");out.replaceChildren();
+ const timeline=$("trackingTimeline");
+ if(timeline){timeline.style.setProperty("--track-progress","0%");timeline.querySelectorAll(".vm-track-step").forEach(el=>el.classList.remove("is-complete","is-current"));}
  if(!id||id.length>128){out.textContent="Apna valid Order ID enter karo.";return}
  out.textContent="Order status check ho raha hai...";
  try{
@@ -5228,9 +5296,17 @@ async function trackOrder(){
   const t=document.createElement("h3");t.textContent="Order Status";
   const st=document.createElement("div");st.className="order-status";st.textContent=labels[s.data().status]||"Status unavailable";
   const p=document.createElement("p");p.textContent="Order ID: "+id;out.append(t,st,p);
+  const stepMap={Pending:0,Confirmed:0,Processing:1,Shipped:2,Delivered:3};
+  const currentStep=stepMap[s.data().status];
+  document.querySelectorAll("#trackingTimeline .vm-track-step").forEach((el,i)=>{
+   el.classList.toggle("is-complete",Number.isInteger(currentStep)&&i<currentStep);
+   el.classList.toggle("is-current",Number.isInteger(currentStep)&&i===currentStep);
+  });
+  if(timeline&&Number.isInteger(currentStep))timeline.style.setProperty("--track-progress",[0,33,66,100][currentStep]+"%");
  }catch(e){out.replaceChildren();out.textContent="Tracking fail hui: "+friendlyError(e)}
 }
-$("trackOrderBtn").onclick=trackOrder;
+const vmTrackForm=$("vmTrackSearchForm");
+if(vmTrackForm)vmTrackForm.addEventListener("submit",e=>{e.preventDefault();trackOrder()});
 $("trackingId").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();trackOrder()}};
 
 /* PRODUCT IMAGE UPLOAD AND MANAGEMENT */
