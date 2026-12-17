@@ -3987,17 +3987,54 @@ html body.vm-store-view .vm-store-hero-banner #vmWinterWelcomeCopy {
       <div class="vm-tracking-step" data-step="2"><span class="vm-step-icon"><svg viewBox="0 0 24 24"><path d="M2.5 6.5h12v10h-12zM14.5 10h4l3 3v3.5h-7z"/><circle cx="7" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/></svg></span><strong>Out for Delivery</strong><small>On the way</small></div>
       <div class="vm-tracking-step" data-step="3"><span class="vm-step-icon"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19.5 7"/></svg></span><strong>Delivered</strong><small>At your door</small></div>
     </div>
-    <svg aria-label="Purple Vibemart delivery truck" class="vm-delivery-truck" role="img" viewBox="0 0 360 150">
-      <defs><linearGradient id="vmTruckBody" x1="0" x2="1"><stop stop-color="#8b42ee"/><stop offset="1" stop-color="#5520b5"/></linearGradient><linearGradient id="vmTruckCab" x1="0" x2="1"><stop stop-color="#ffd86b"/><stop offset="1" stop-color="#f2a900"/></linearGradient></defs>
-      <ellipse cx="177" cy="132" fill="#29134f" opacity=".13" rx="150" ry="10"/>
-      <path d="M28 39 Q28 29 40 29 H224 Q235 29 235 40 V111 H28Z" fill="url(#vmTruckBody)" stroke="#42118d" stroke-width="3"/>
-      <path d="M235 60 H285 Q294 60 300 70 L327 101 V111 H235Z" fill="url(#vmTruckCab)" stroke="#bd7b00" stroke-width="3"/>
-      <path d="M263 68 H283 Q289 68 293 75 L307 94 H263Z" fill="#e8f6ff" stroke="#fff" stroke-width="3"/>
-      <path d="M41 43 H219 V100 H41Z" fill="#fff" opacity=".10"/>
-      <text fill="#fff" font-size="23" font-weight="900" text-anchor="middle" x="130" y="75">Vibemart</text><text fill="#ffe08a" font-size="9" font-weight="800" letter-spacing="2" text-anchor="middle" x="130" y="91">YOUR VIBE, YOUR CHOICE</text>
-      <path d="M235 111 H330" stroke="#4b2379" stroke-linecap="round" stroke-width="5"/>
-      <circle cx="86" cy="113" fill="#28163e" r="20"/><circle cx="86" cy="113" fill="#e8e2f1" r="9"/><circle cx="282" cy="113" fill="#28163e" r="20"/><circle cx="282" cy="113" fill="#e8e2f1" r="9"/>
-      <path d="M22 118 H338" opacity=".7" stroke="#a78bfa" stroke-linecap="round" stroke-width="3"/>
+    <svg aria-label="Purple Vibemart delivery truck with parcels" class="vm-delivery-truck" role="img" viewBox="0 0 430 250">
+      <defs>
+        <linearGradient id="vmTruckBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b55ff"/><stop offset=".55" stop-color="#7628dc"/><stop offset="1" stop-color="#4c159f"/></linearGradient>
+        <linearGradient id="vmTruckCab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe28a"/><stop offset="1" stop-color="#eea500"/></linearGradient>
+        <linearGradient id="vmBoxGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4a0"/><stop offset="1" stop-color="#d88a28"/></linearGradient>
+        <linearGradient id="vmBoxPurple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b77aff"/><stop offset="1" stop-color="#7022d0"/></linearGradient>
+      </defs>
+      <!-- soft winter city skyline -->
+      <g fill="#d8c6f3" opacity=".62">
+        <path d="M0 194V148h28v-22h25v68zm46 0v-65h18v-18h24v83zm43 0v-43h22v-31h25v74zm46 0v-82h22v-25h26v107zm53 0v-54h25v-34h24v88zm50 0v-70h22v-24h25v94zm49 0v-47h23v-30h23v77zm48 0v-84h24v-20h26v104z"/>
+        <path d="M15 139h8v-8h8v8h-8v8h-8zm58 7h8v-8h8v8h-8v8h-8zm102-40h8v-8h8v8h-8v8h-8zm90 24h8v-8h8v8h-8v8h-8zm102-35h8v-8h8v8h-8v8h-8z" fill="#fff"/>
+      </g>
+      <g fill="#fff" opacity=".7">
+        <path d="M35 54c-1-12 17-17 25-8 7-13 29-8 29 7 13 2 14 20 0 22H43c-13 0-18-14-8-21z"/>
+        <path d="M290 35c0-10 15-15 22-7 8-11 25-6 25 7 11 1 12 16 0 18h-39c-11 0-16-12-8-18z"/>
+      </g>
+      <!-- road and ground -->
+      <ellipse cx="231" cy="222" rx="184" ry="13" fill="#6b4c91" opacity=".16"/>
+      <path d="M8 211H420" stroke="#bca4df" stroke-width="5" stroke-linecap="round"/>
+      <path d="M22 211h36m20 0h36m20 0h36m20 0h36m20 0h36m20 0h36m20 0h36" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <!-- parcel stack behind truck -->
+      <g stroke="#9b5c16" stroke-width="2">
+        <path d="M338 145h53v48h-53z" fill="url(#vmBoxGold)"/>
+        <path d="M338 145l25-17 52 1-24 16z" fill="#ffe5a5"/>
+        <path d="M363 128v65m-25-25h53" fill="none" stroke="#fff0c5" stroke-width="4"/>
+        <path d="M375 163h48v39h-48z" fill="url(#vmBoxPurple)" stroke="#5420a2"/>
+        <path d="M375 163l18-13 48 1-18 12z" fill="#d2aaff" stroke="#5420a2"/>
+        <path d="M399 151v51m-24-18h48" fill="none" stroke="#f6dfff" stroke-width="4"/>
+        <path d="M320 178h38v34h-38z" fill="url(#vmBoxGold)"/>
+        <path d="M320 178l15-11 38 1-15 10z" fill="#ffe5a5"/>
+        <path d="M338 168v44" fill="none" stroke="#fff0c5" stroke-width="3"/>
+      </g>
+      <!-- delivery van -->
+      <g stroke-linejoin="round">
+        <path d="M35 81q0-13 14-13h205q14 0 14 14v102H35z" fill="url(#vmTruckBody)" stroke="#42118d" stroke-width="4"/>
+        <path d="M49 83h204v91H49z" fill="#fff" opacity=".11"/>
+        <path d="M268 111h62q13 0 22 12l35 42v19H268z" fill="url(#vmTruckCab)" stroke="#b87500" stroke-width="4"/>
+        <path d="M293 120h34q8 0 13 8l23 28h-77z" fill="#eaf7ff" stroke="#fff" stroke-width="4"/>
+        <path d="M287 116v48" stroke="#b87500" stroke-width="3"/>
+        <path d="M30 182h360" stroke="#4b2379" stroke-width="6" stroke-linecap="round"/>
+        <rect x="65" y="91" width="158" height="63" rx="4" fill="#fff" opacity=".1"/>
+        <text x="144" y="120" fill="#fff" font-size="27" font-weight="900" text-anchor="middle">Vibemart</text>
+        <text x="144" y="139" fill="#ffe08a" font-size="9" font-weight="900" letter-spacing="2" text-anchor="middle">YOUR VIBE, YOUR CHOICE</text>
+        <path d="M55 159h180" stroke="#d9b9ff" stroke-width="3" opacity=".6"/>
+        <circle cx="103" cy="185" r="24" fill="#28163e"/><circle cx="103" cy="185" r="11" fill="#e8e2f1" stroke="#fff" stroke-width="3"/>
+        <circle cx="329" cy="185" r="24" fill="#28163e"/><circle cx="329" cy="185" r="11" fill="#e8e2f1" stroke="#fff" stroke-width="3"/>
+      </g>
+      <g fill="#f7c948"><path d="m25 46 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path d="m396 68 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
     </svg>
     <span class="vm-truck-spark vm-spark-a" aria-hidden="true">✦</span><span class="vm-truck-spark vm-spark-b" aria-hidden="true">✧</span>
   </div>
@@ -9496,5 +9533,38 @@ html body.vm-store-view main > .vm-benefits-reference > div {
 @media(max-width:390px){#trackingPanel .vm-tracking-step strong{font-size:9px}#trackingPanel .vm-step-icon{width:42px;height:42px}#trackingPanel .vm-tracking-steps:before{top:24px}}
 </style>
 
-</body>
+
+<style id="vm-tracking-city-scene">
+/* Reference-matched tracking illustration: soft city skyline, road and parcel scene. */
+#trackingPanel .vm-tracking-progress-card{
+  position:relative!important;
+  isolation:isolate!important;
+  background:
+    radial-gradient(ellipse at 86% 45%,rgba(255,255,255,.96) 0,rgba(255,255,255,.28) 27%,transparent 48%),
+    linear-gradient(180deg,#f1e6ff 0%,#fbf7ff 62%,#eee2ff 100%)!important;
+}
+#trackingPanel .vm-tracking-progress-card:before{
+  content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:42%;
+  opacity:.42;pointer-events:none;
+  background:
+    linear-gradient(180deg,transparent 0 45%,#d9c5f3 45% 100%),
+    repeating-linear-gradient(90deg,transparent 0 28px,#cbb5e9 28px 52px,transparent 52px 68px);
+  clip-path:polygon(0 42%,5% 42%,5% 10%,11% 10%,11% 48%,17% 48%,17% 0,23% 0,23% 38%,30% 38%,30% 18%,36% 18%,36% 55%,43% 55%,43% 5%,50% 5%,50% 46%,57% 46%,57% 22%,63% 22%,63% 50%,70% 50%,70% 12%,77% 12%,77% 45%,84% 45%,84% 0,91% 0,91% 42%,100% 42%,100% 100%,0 100%);
+}
+#trackingPanel .vm-delivery-truck{
+  width:100%!important;max-width:430px!important;max-height:230px!important;
+  align-self:end!important;object-fit:contain!important;z-index:2!important;
+  filter:drop-shadow(0 13px 10px rgba(53,24,92,.2))!important;
+}
+#trackingPanel .vm-tracking-progress-card{grid-template-columns:minmax(185px,.82fr) minmax(330px,1.35fr) minmax(260px,1.08fr)!important}
+@media(max-width:980px){
+ #trackingPanel .vm-tracking-progress-card{grid-template-columns:minmax(170px,.8fr) minmax(290px,1.2fr)!important}
+ #trackingPanel .vm-delivery-truck{grid-column:1/-1!important;width:min(78%,430px)!important;justify-self:end!important}
+}
+@media(max-width:760px){
+ #trackingPanel .vm-tracking-progress-card{grid-template-columns:minmax(0,1fr)!important}
+ #trackingPanel .vm-delivery-truck{grid-column:auto!important;width:min(100%,430px)!important;justify-self:center!important}
+}
+</style>
+\n</body>
 </html>
