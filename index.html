@@ -4641,6 +4641,7 @@ $("vmGoogleSignInBtn").addEventListener("click",async event=>{
   await authPersistenceReady;
   vmGoogleProvider.setCustomParameters({prompt:"select_account"});
   await signInWithPopup(auth,vmGoogleProvider);
+  try{localStorage.removeItem("vmRequireGoogleAfterLogout")}catch{}
   m.textContent="Login successful! VibeMart load ho raha hai...";
  }catch(e){
   console.error("VibeMart Google sign-in failed:",e);
@@ -4740,7 +4741,10 @@ $("resetSettingsBtn").onclick=()=>{fillSettingsForm(DEFAULT_STORE_SETTINGS);mess
 loadStoreSettings();
 onAuthStateChanged(auth,async u=>{
  isOwner=!!u&&u.uid===OWNER_UID;
- const gateEl=$("vmGoogleLoginGate");if(gateEl)gateEl.hidden=true;
+ const gateEl=$("vmGoogleLoginGate");
+ const requireGoogleAfterLogout=(()=>{try{return localStorage.getItem("vmRequireGoogleAfterLogout")==="1"}catch{return false}})();
+ if(u){try{localStorage.removeItem("vmRequireGoogleAfterLogout")}catch{};if(gateEl)gateEl.hidden=true;}
+ else if(gateEl){gateEl.hidden=!requireGoogleAfterLogout;}
  document.body.style.overflow="";
  if(u){setTimeout(()=>window.vmRefreshCartSpinStatus?.(),150);}
  // Public visitors can browse without signing in. Owner tools stay protected.
@@ -4751,7 +4755,17 @@ onAuthStateChanged(auth,async u=>{
  if(!isOwner){$("dashboard").classList.add("hidden");$("storeSettings").classList.add("hidden");}
  await loadProducts();if(isOwner){await loadCoupons();openDashboard();}
 });
-$("logoutBtn").onclick=async()=>{try{await signOut(auth);$("dashboard").classList.add("hidden");message("status","Logout successful.")}catch(e){message("status",friendlyError(e),true)}};
+$("logoutBtn").onclick=async()=>{
+ try{
+  try{localStorage.setItem("vmRequireGoogleAfterLogout","1")}catch{}
+  await signOut(auth);
+  $("dashboard").classList.add("hidden");
+  $("storeSettings").classList.add("hidden");
+  const gate=$("vmGoogleLoginGate");if(gate)gate.hidden=false;
+  document.body.style.overflow="hidden";
+  message("status","Logout successful.");
+ }catch(e){try{localStorage.removeItem("vmRequireGoogleAfterLogout")}catch{};message("status",friendlyError(e),true)}
+};
 
 async function loadProducts(){
  message("status","Products load ho rahe hain...");
@@ -9601,110 +9615,64 @@ html body.vm-store-view main > .vm-benefits-reference > div {
 @media(max-width:760px){#trackingPanel img.vm-delivery-truck{grid-column:auto!important;width:min(100%,430px)!important;justify-self:center!important;max-height:220px!important}}
 </style>
 
-</body>
-</html>
 
-<!-- FINAL HEADER HIT-AREA + CUSTOMER LOGOUT / GOOGLE LOGIN REPAIR -->
-<style id="vm-header-exact-button-hitareas-final">
-  /* The header artwork/background is decorative. Only actual button surfaces respond. */
-  html body > header.vm-header {
-    pointer-events: none !important;
-  }
-  html body > header.vm-header * {
-    pointer-events: none !important;
-  }
-  html body > header.vm-header button {
-    pointer-events: auto !important;
-    cursor: pointer !important;
-  }
-  /* Brand/logo must never act as a link or receive a click. */
-  html body > header.vm-header .vm-brand,
-  html body > header.vm-header .vm-brand * {
-    pointer-events: none !important;
-    cursor: default !important;
-  }
-  /* Keep the header's real button hit boxes aligned with their existing artwork. */
-  html body > header.vm-header .vm-nav button,
-  html body > header.vm-header .vm-head-tools button,
-  html body > header.vm-header #vmHeaderSpinArtworkHitArea {
-    pointer-events: auto !important;
-  }
+<style id="vm-final-header-navigation-and-auth-repair-20261217">
+/* Keep the original Vibemart header design, but make only real buttons interactive. */
+html body header.vm-header{
+  position:relative!important;isolation:isolate!important;z-index:100!important;
+  display:grid!important;
+  grid-template-columns:minmax(205px,270px) minmax(205px,250px) minmax(230px,1fr) max-content!important;
+  grid-template-rows:auto!important;
+  grid-template-areas:"brand spin nav tools"!important;
+  align-items:center!important;justify-content:stretch!important;
+  column-gap:clamp(7px,1vw,15px)!important;row-gap:7px!important;
+  width:100%!important;min-height:82px!important;height:auto!important;
+  box-sizing:border-box!important;padding:9px clamp(12px,2vw,28px)!important;
+  overflow:visible!important;pointer-events:none!important;
+}
+html body header.vm-header>.vm-brand{grid-area:brand!important;pointer-events:none!important;cursor:default!important;text-decoration:none!important;}
+html body header.vm-header>.vm-header-spin-cta,
+html body header.vm-header>#openSpinPage{grid-area:spin!important;display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;inset:auto!important;z-index:2!important;justify-self:stretch!important;align-self:center!important;width:100%!important;min-width:0!important;max-width:250px!important;min-height:42px!important;margin:0!important;cursor:pointer!important;}
+html body header.vm-header>.vm-nav{grid-area:nav!important;display:flex!important;pointer-events:none!important;min-width:0!important;width:100%!important;flex:initial!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important;}
+html body header.vm-header>.vm-nav>button{pointer-events:auto!important;position:relative!important;z-index:2!important;flex:0 0 auto!important;min-width:max-content!important;min-height:38px!important;padding:9px 10px!important;white-space:nowrap!important;cursor:pointer!important;}
+html body header.vm-header>.vm-head-tools{grid-area:tools!important;display:flex!important;pointer-events:none!important;min-width:0!important;width:auto!important;flex:initial!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;margin:0!important;padding:0!important;overflow:visible!important;}
+html body header.vm-header>.vm-head-tools>button{pointer-events:auto!important;position:relative!important;z-index:2!important;flex:0 0 auto!important;margin:0!important;cursor:pointer!important;}
+/* The logo and blank header surfaces must never behave like links/buttons. */
+html body header.vm-header>.vm-brand *{pointer-events:none!important;cursor:default!important;}
+html body header.vm-header #vmHeaderSpinArtworkHitArea{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+html body header.vm-header #openSpinPage{box-shadow:0 4px 0 #3a155e,0 7px 16px #6421ce24!important;}
+html body header.vm-header button:focus-visible{outline:3px solid #c9a8ff!important;outline-offset:3px!important;}
+@media(max-width:1200px){
+ html body header.vm-header{grid-template-columns:minmax(190px,1fr) minmax(190px,250px)!important;grid-template-rows:auto auto!important;grid-template-areas:"brand spin" "nav tools"!important;column-gap:12px!important;row-gap:8px!important;}
+ html body header.vm-header>.vm-header-spin-cta,html body header.vm-header>#openSpinPage{justify-self:end!important;width:min(100%,250px)!important;}
+ html body header.vm-header>.vm-nav{justify-content:flex-start!important;}
+ html body header.vm-header>.vm-head-tools{justify-self:end!important;max-width:100%!important;gap:5px!important;}
+}
+@media(max-width:760px){
+ html body header.vm-header{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;grid-template-areas:"brand" "spin" "nav" "tools"!important;row-gap:8px!important;padding:9px 11px!important;}
+ html body header.vm-header>.vm-brand{justify-self:start!important;}
+ html body header.vm-header>.vm-header-spin-cta,html body header.vm-header>#openSpinPage{justify-self:stretch!important;width:100%!important;max-width:none!important;}
+ html body header.vm-header>.vm-nav{justify-content:flex-start!important;}
+ html body header.vm-header>.vm-head-tools{justify-self:start!important;width:100%!important;justify-content:flex-start!important;flex-wrap:wrap!important;}
+}
 </style>
-<script type="module" id="vm-header-auth-final-repair">
-  import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-
-  const cfg = {
-    apiKey: "AIzaSyCs86shMXrGiru8mFpzbhv1TkdUhf8es1Y",
-    authDomain: "vibemart-store-a8fc7.firebaseapp.com",
-    projectId: "vibemart-store-a8fc7",
-    storageBucket: "vibemart-store-a8fc7.firebasestorage.app",
-    messagingSenderId: "171774556689",
-    appId: "1:171774556689:web:effbc2ddc6e05449c90fb0"
-  };
-  const app = getApps().length ? getApps()[0] : initializeApp(cfg);
-  const auth = getAuth(app);
-  const OWNER_UID = "ABfPBFg01PY6RPBVo5kIDNtc8X82";
-  const gate = document.getElementById("vmGoogleLoginGate");
-  const loginBtn = document.getElementById("loginBtn");
-  const profileBtn = document.getElementById("customerProfileBtn");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const LOGOUT_GATE_KEY = "vmCustomerRequiresGoogleLogin";
-
-  // Mark customer logout before the existing signOut handler changes auth state.
-  // Owner logout keeps the original owner email/password login behavior.
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
-      const user = auth.currentUser;
-      const isGoogleCustomer = !!user && user.uid !== OWNER_UID &&
-        Array.isArray(user.providerData) &&
-        user.providerData.some(p => p.providerId === "google.com");
-      if (isGoogleCustomer) {
-        try { localStorage.setItem(LOGOUT_GATE_KEY, "1"); } catch (_) {}
-      }
-      const profileModal = document.getElementById("vmCustomerProfileModal");
-      if (profileModal) {
-        profileModal.classList.remove("vm-open");
-        profileModal.setAttribute("aria-hidden", "true");
-      }
-    }, true);
+<script id="vm-final-header-navigation-and-auth-repair-script-20261217">
+(function(){
+  function repairHeader(){
+    const header=document.querySelector('header.vm-header');
+    if(!header)return;
+    const brand=header.querySelector('.vm-brand');
+    if(brand){brand.removeAttribute('href');brand.removeAttribute('tabindex');brand.setAttribute('aria-disabled','true');brand.setAttribute('role','img');}
+    const proxy=document.getElementById('vmHeaderSpinArtworkHitArea');
+    if(proxy){proxy.disabled=true;proxy.setAttribute('aria-hidden','true');}
+    const gate=document.getElementById('vmGoogleLoginGate');
+    let requireGate=false;try{requireGate=localStorage.getItem('vmRequireGoogleAfterLogout')==='1'}catch{}
+    if(gate&&!window.__vmAuthHasActiveUser&&requireGate){gate.hidden=false;document.body.style.overflow='hidden';}
   }
-
-  onAuthStateChanged(auth, user => {
-    const isOwner = !!user && user.uid === OWNER_UID;
-    const isGoogleCustomer = !!user && !isOwner &&
-      Array.isArray(user.providerData) &&
-      user.providerData.some(p => p.providerId === "google.com");
-
-    // Show the Google gate only after a customer has explicitly logged out.
-    // First-time public visitors can still browse the storefront normally.
-    let requireGoogle = false;
-    try { requireGoogle = localStorage.getItem(LOGOUT_GATE_KEY) === "1"; } catch (_) {}
-    if (user) {
-      try { localStorage.removeItem(LOGOUT_GATE_KEY); } catch (_) {}
-      if (gate) gate.hidden = true;
-    } else if (gate) {
-      gate.hidden = !requireGoogle;
-    }
-
-    // Owner login and customer profile are mutually exclusive header actions.
-    if (loginBtn) loginBtn.classList.toggle("hidden", !!user);
-    if (profileBtn) profileBtn.hidden = !isGoogleCustomer;
-    if (logoutBtn) logoutBtn.classList.toggle("hidden", !user);
-    const dashboardBtn = document.getElementById("dashboardBtn");
-    if (dashboardBtn) dashboardBtn.classList.toggle("hidden", !isOwner);
-  });
-
-  // Closing the profile only closes the modal; it must not trigger the owner login.
-  const profileModal = document.getElementById("vmCustomerProfileModal");
-  const profileClose = document.getElementById("vcpClose");
-  if (profileClose && profileModal) {
-    profileClose.addEventListener("click", event => {
-      event.preventDefault();
-      event.stopPropagation();
-      profileModal.classList.remove("vm-open");
-      profileModal.setAttribute("aria-hidden", "true");
-    }, true);
-  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',repairHeader,{once:true});else repairHeader();
+  window.addEventListener('pageshow',repairHeader);
+})();
 </script>
 
+</body>
+</html>
