@@ -9603,3 +9603,108 @@ html body.vm-store-view main > .vm-benefits-reference > div {
 
 </body>
 </html>
+
+<!-- FINAL HEADER HIT-AREA + CUSTOMER LOGOUT / GOOGLE LOGIN REPAIR -->
+<style id="vm-header-exact-button-hitareas-final">
+  /* The header artwork/background is decorative. Only actual button surfaces respond. */
+  html body > header.vm-header {
+    pointer-events: none !important;
+  }
+  html body > header.vm-header * {
+    pointer-events: none !important;
+  }
+  html body > header.vm-header button {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+  /* Brand/logo must never act as a link or receive a click. */
+  html body > header.vm-header .vm-brand,
+  html body > header.vm-header .vm-brand * {
+    pointer-events: none !important;
+    cursor: default !important;
+  }
+  /* Keep the header's real button hit boxes aligned with their existing artwork. */
+  html body > header.vm-header .vm-nav button,
+  html body > header.vm-header .vm-head-tools button,
+  html body > header.vm-header #vmHeaderSpinArtworkHitArea {
+    pointer-events: auto !important;
+  }
+</style>
+<script type="module" id="vm-header-auth-final-repair">
+  import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+
+  const cfg = {
+    apiKey: "AIzaSyCs86shMXrGiru8mFpzbhv1TkdUhf8es1Y",
+    authDomain: "vibemart-store-a8fc7.firebaseapp.com",
+    projectId: "vibemart-store-a8fc7",
+    storageBucket: "vibemart-store-a8fc7.firebasestorage.app",
+    messagingSenderId: "171774556689",
+    appId: "1:171774556689:web:effbc2ddc6e05449c90fb0"
+  };
+  const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+  const auth = getAuth(app);
+  const OWNER_UID = "ABfPBFg01PY6RPBVo5kIDNtc8X82";
+  const gate = document.getElementById("vmGoogleLoginGate");
+  const loginBtn = document.getElementById("loginBtn");
+  const profileBtn = document.getElementById("customerProfileBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const LOGOUT_GATE_KEY = "vmCustomerRequiresGoogleLogin";
+
+  // Mark customer logout before the existing signOut handler changes auth state.
+  // Owner logout keeps the original owner email/password login behavior.
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      const user = auth.currentUser;
+      const isGoogleCustomer = !!user && user.uid !== OWNER_UID &&
+        Array.isArray(user.providerData) &&
+        user.providerData.some(p => p.providerId === "google.com");
+      if (isGoogleCustomer) {
+        try { localStorage.setItem(LOGOUT_GATE_KEY, "1"); } catch (_) {}
+      }
+      const profileModal = document.getElementById("vmCustomerProfileModal");
+      if (profileModal) {
+        profileModal.classList.remove("vm-open");
+        profileModal.setAttribute("aria-hidden", "true");
+      }
+    }, true);
+  }
+
+  onAuthStateChanged(auth, user => {
+    const isOwner = !!user && user.uid === OWNER_UID;
+    const isGoogleCustomer = !!user && !isOwner &&
+      Array.isArray(user.providerData) &&
+      user.providerData.some(p => p.providerId === "google.com");
+
+    // Show the Google gate only after a customer has explicitly logged out.
+    // First-time public visitors can still browse the storefront normally.
+    let requireGoogle = false;
+    try { requireGoogle = localStorage.getItem(LOGOUT_GATE_KEY) === "1"; } catch (_) {}
+    if (user) {
+      try { localStorage.removeItem(LOGOUT_GATE_KEY); } catch (_) {}
+      if (gate) gate.hidden = true;
+    } else if (gate) {
+      gate.hidden = !requireGoogle;
+    }
+
+    // Owner login and customer profile are mutually exclusive header actions.
+    if (loginBtn) loginBtn.classList.toggle("hidden", !!user);
+    if (profileBtn) profileBtn.hidden = !isGoogleCustomer;
+    if (logoutBtn) logoutBtn.classList.toggle("hidden", !user);
+    const dashboardBtn = document.getElementById("dashboardBtn");
+    if (dashboardBtn) dashboardBtn.classList.toggle("hidden", !isOwner);
+  });
+
+  // Closing the profile only closes the modal; it must not trigger the owner login.
+  const profileModal = document.getElementById("vmCustomerProfileModal");
+  const profileClose = document.getElementById("vcpClose");
+  if (profileClose && profileModal) {
+    profileClose.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      profileModal.classList.remove("vm-open");
+      profileModal.setAttribute("aria-hidden", "true");
+    }, true);
+  }
+</script>
+
