@@ -635,6 +635,23 @@ main{max-width:1600px;padding:16px 20px 45px}
 @media(max-width:760px){.vm-header{gap:9px;padding:10px}.vm-brand{min-width:0;flex:1}.vm-brand-mark{width:44px;height:44px;font-size:26px}.vm-brand .logo{font-size:21px}.vm-nav{order:3;overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap}.vm-nav button{font-size:12px;padding:9px}.vm-head-tools{gap:6px}.vm-head-search{width:42px;border:0;background:transparent}.vm-head-search input{display:none}.vm-head-search button{width:42px;height:42px}.vm-cart,.vm-profile{width:42px;height:42px}.vm-hero{height:260px}.vm-hero-copy{left:29%;top:20%;width:42%}.vm-hero-speech{left:18%;top:5%;font-size:10px;padding:8px}.vm-hero-deal{font-size:11px;padding:9px}.vm-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vm-benefits .benefit:last-child{grid-column:1/-1}.vm-benefits .benefit{min-height:65px}.vm-store-layout{grid-template-columns:1fr}.vm-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vm-category-head{grid-column:1/-1;border-radius:13px}.categories.categories{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;border-radius:12px}.categories button{font-size:11px!important;padding:9px!important}.products#products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#shop .sectionhead h2{font-size:21px}}
 @media(max-width:420px){main{padding:10px}.vm-hero{height:210px}.vm-hero-title{font-size:17px}.vm-hero-price{font-size:16px;padding:4px 10px}.vm-hero-price b{font-size:39px}.vm-hero-cta{padding:8px 10px;font-size:10px}.vm-hero-speech{left:15%;font-size:8px}.vm-hero-deal{font-size:9px;right:0}.vm-benefits .benefit{padding:8px 6px;gap:4px}.vm-benefits .benefit-icon{font-size:22px;flex-basis:30px;width:30px}.vm-benefits .benefit strong{font-size:11px}.vm-benefits .benefit small{font-size:9px}.vm-sidebar{grid-template-columns:1fr}.vm-category-head{grid-column:1}.products#products{grid-template-columns:repeat(2,minmax(0,1fr))}#products .productbody{padding:8px!important}#products .productbody h3{font-size:13px!important}#products .productbody .price{font-size:18px!important}#products .productbody .productbuttons button{font-size:9px!important;padding:8px 3px!important}#products .productbody .productbuttons button:nth-child(2){flex-basis:34px!important;width:34px!important}}
 
+
+/* Per-order progress controls */
+.vm-order-progress-card{padding:18px!important;margin:14px 0!important;border:1px solid #e6d5ff!important;border-radius:18px!important;background:linear-gradient(145deg,#fff,#faf5ff)!important}
+.vm-admin-order-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 12px}
+.vm-admin-order-step{min-height:54px;padding:10px 8px;border:1px solid #d9c6f8;border-radius:13px;background:#fff;color:#4b237d;font-weight:800;cursor:pointer;transition:background .18s,transform .18s,border-color .18s}
+.vm-admin-order-step:hover{transform:translateY(-1px);border-color:#8b3df0}
+.vm-admin-order-step.is-done{background:linear-gradient(135deg,#7c22e8,#4d0ebd);border-color:#5b16c5;color:#fff;box-shadow:0 4px 0 #3e0b87}
+.vm-admin-order-step.is-current{outline:3px solid #e7d5ff;outline-offset:1px}
+.vm-order-eta-panel{margin:12px 0;padding:15px;border:1px solid #decaff;border-radius:14px;background:#f8f1ff}
+.vm-order-eta-panel[hidden]{display:none!important}
+.vm-order-eta-label{display:block;margin-bottom:8px;color:#421477;font-weight:800}
+.vm-order-eta-date{display:block;width:100%;max-width:320px;padding:11px;border:1px solid #cdb3f5;border-radius:10px;background:white;color:#32105f;font:inherit}
+.vm-order-eta-toggle{display:flex;align-items:center;gap:9px;margin:12px 0;color:#4a2677;font-size:13px;font-weight:650}
+.vm-order-eta-toggle input{width:18px;height:18px;accent-color:#7626df}
+.vm-customer-delivery-estimate{display:flex;flex-direction:column;gap:5px;margin:12px 0;padding:13px 16px;border:1px solid #d9c2ff;border-radius:13px;background:linear-gradient(110deg,#f0e5ff,#fff);color:#401278}
+.vm-customer-delivery-estimate strong{font-size:15px}.vm-customer-delivery-estimate span{font-size:13px;color:#70469d}
+@media(max-width:620px){.vm-admin-order-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.vm-admin-order-step{font-size:12px}}
 </style>
 <style id="vm-winter-desktop-design-8">
 /* Windows/laptop Winter Welcome #8. Separate desktop artwork: mobile artwork and layout stay unchanged. */
@@ -5140,7 +5157,7 @@ $("trackNewOrderBtn").onclick = () => {
 };
 
 /* ORDER TRACKING — customer display mirrors the exact status saved by the owner. */
-function renderTrackingProgress(status,id){
+function renderTrackingProgress(status,id,trackingData={}){
  const result=$("trackingResult"),steps=[...document.querySelectorAll("#vmTrackingSteps .vm-tracking-step")];
  const headline=$("vmTrackingHeadline"),subline=$("vmTrackingSubline");
  result.replaceChildren();
@@ -5150,6 +5167,14 @@ function renderTrackingProgress(status,id){
  const statusValue=document.createElement("strong");statusValue.className="vm-tracking-status-value";statusValue.textContent=statusText;
  const orderLine=document.createElement("small");orderLine.textContent="Order ID: "+id;
  statusCard.append(statusTitle,statusValue,orderLine);result.append(statusCard);
+ if(trackingData.expectedDeliveryDate){
+  const eta=document.createElement("div");eta.className="vm-customer-delivery-estimate";
+  const date=new Date(trackingData.expectedDeliveryDate+"T00:00:00");
+  const dateText=Number.isNaN(date.getTime())?String(trackingData.expectedDeliveryDate):date.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+  const strong=document.createElement("strong");strong.textContent="Expected delivery: "+dateText;eta.append(strong);
+  if(trackingData.deliveryDateFlexible===true){const note=document.createElement("span");note.textContent="Delivery may be earlier or later.";eta.append(note)}
+  result.append(eta);
+ }
  const stageMap={Pending:0,Confirmed:0,Processing:1,Shipped:2,Delivered:3};
  const isCancelled=statusText.toLowerCase()==="cancelled";
  const active=Object.prototype.hasOwnProperty.call(stageMap,statusText)?stageMap[statusText]:-1;
@@ -5176,7 +5201,7 @@ async function trackOrder(){
   if(!s.exists()){out.textContent="Order nahi mila. Order ID dobara check karo.";return}
   const data=s.data()||{};
   // Do not translate or replace the owner's status: customer sees the same saved value.
-  renderTrackingProgress(data.status||"Pending",id);
+  renderTrackingProgress(data.status||"Pending",id,data);
  }catch(e){out.replaceChildren();out.textContent="Tracking fail hui: "+friendlyError(e)}
 }
 $("trackOrderBtn").onclick=trackOrder;
@@ -5296,40 +5321,62 @@ function renderManageProducts(){
  });
 }
 
-/* OWNER ORDER MANAGEMENT */
+/* OWNER ORDER MANAGEMENT — per-order progress and delivery estimate */
 $("loadOrders").onclick=loadOrders;
 async function loadOrders(){
  if(!isOwner||auth.currentUser?.uid!==OWNER_UID){message("status","Sirf owner orders dekh sakta hai.",true);return}
  const box=$("orders");box.textContent="Orders load ho rahe hain...";
  try{
-  let s;try{s=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc")))}catch{s=await getDocs(collection(db,"orders"))}
-  box.replaceChildren();if(s.empty){box.textContent="Abhi orders nahi hain.";return}
-  s.docs.slice().sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0)).forEach(d=>{
-   const o=d.data(),current=o.status||"Pending",card=document.createElement("div");card.className="order";
+  let snap;try{snap=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc")))}catch{snap=await getDocs(collection(db,"orders"))}
+  box.replaceChildren();if(snap.empty){box.textContent="Abhi orders nahi hain.";return}
+  const docs=snap.docs.slice().sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));
+  for(const d of docs){
+   const o=d.data(),current=o.status||"Pending",card=document.createElement("div");card.className="order vm-order-progress-card";
    const title=document.createElement("strong");title.textContent=safeText(o.name)+" — "+money(o.total);
    const st=document.createElement("p");st.className="order-status";st.textContent="Status: "+(labels[current]||current);
    const details=document.createElement("p");details.style.whiteSpace="pre-line";details.textContent="Phone: "+safeText(o.phone)+"\nAddress: "+safeText(o.address);
    const items=document.createElement("p");items.textContent="Items: "+(Array.isArray(o.items)?o.items.map(i=>safeText(i.name)+" × "+safeText(i.qty)).join(", "):"Unavailable");
    const price=document.createElement("p");price.textContent="Subtotal: "+money(o.subtotal??o.total)+" | Discount: "+money(o.discount||0)+" | Coupon: "+safeText(o.couponCode||"None")+" | Payable: "+money(o.total);
    const id=document.createElement("p");id.className="small";id.textContent="Order ID: "+d.id;
-   const sel=document.createElement("select");
-   ["Pending","Confirmed","Processing","Shipped","Delivered","Cancelled"].forEach(x=>{const op=document.createElement("option");op.value=x;op.textContent=labels[x];sel.append(op)});
-   sel.value=labels[current]?current:"Pending";
-   const save=document.createElement("button");save.className="primary";save.textContent="Save Status";
-   save.onclick=async()=>{
-    save.disabled=true;
-    try{const b=writeBatch(db);b.update(doc(db,"orders",d.id),{status:sel.value});b.set(doc(db,"tracking",d.id),{status:sel.value,createdAt:o.createdAt||serverTimestamp()},{merge:true});await b.commit();message("status","Order status update ho gaya.");await loadOrders()}
-    catch(e){message("status","Status update nahi hua: "+friendlyError(e),true);save.disabled=false}
+   const progress=document.createElement("div");progress.className="vm-admin-order-steps";
+   const stages=[{label:"Order Placed",status:"Confirmed"},{label:"Processing",status:"Processing"},{label:"Out for Delivery",status:"Shipped"},{label:"Delivered",status:"Delivered"}];
+   const stageMap={Pending:0,Confirmed:0,Processing:1,Shipped:2,Delivered:3};
+   let active=Object.prototype.hasOwnProperty.call(stageMap,current)?stageMap[current]:-1;
+   const datePanel=document.createElement("div");datePanel.className="vm-order-eta-panel";datePanel.hidden=true;
+   const dateLabel=document.createElement("label");dateLabel.textContent="Expected delivery date";dateLabel.className="vm-order-eta-label";
+   const dateInput=document.createElement("input");dateInput.type="date";dateInput.className="vm-order-eta-date";dateInput.value=o.expectedDeliveryDate||"";{const now=new Date();dateInput.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+   const toggleRow=document.createElement("label");toggleRow.className="vm-order-eta-toggle";
+   const flexible=document.createElement("input");flexible.type="checkbox";flexible.checked=o.deliveryDateFlexible===true;
+   const toggleText=document.createElement("span");toggleText.textContent="Customer ko batayein: delivery early ya late ho sakti hai";toggleRow.append(flexible,toggleText);
+   const saveEta=document.createElement("button");saveEta.type="button";saveEta.className="primary";saveEta.textContent="Save Delivery Estimate";
+   saveEta.onclick=async()=>{
+    if(!dateInput.value){message("status","Pehle expected delivery date select karo.",true);return}
+    saveEta.disabled=true;
+    try{const payload={status:stages[Math.max(0,active)]?.status||current,expectedDeliveryDate:dateInput.value,deliveryDateFlexible:flexible.checked,updatedAt:serverTimestamp()};const b=writeBatch(db);b.update(doc(db,"orders",d.id),{expectedDeliveryDate:dateInput.value,deliveryDateFlexible:flexible.checked});b.set(doc(db,"tracking",d.id),payload,{merge:true});await b.commit();message("status","Delivery estimate customer tracking mein update ho gaya.");await loadOrders()}
+    catch(e){message("status","Date save nahi hui: "+friendlyError(e),true);saveEta.disabled=false}
    };
-   const cancel=document.createElement("button");cancel.className="danger";cancel.textContent="Cancel Order";
-   cancel.onclick=async()=>{
-    if(!confirm("Order cancel karna hai?"))return;
-    try{const b=writeBatch(db);b.update(doc(db,"orders",d.id),{status:"Cancelled"});b.set(doc(db,"tracking",d.id),{status:"Cancelled",createdAt:o.createdAt||serverTimestamp()},{merge:true});await b.commit();await loadOrders();message("status","Order cancel ho gaya.")}
-    catch(e){message("status","Cancel nahi hua: "+friendlyError(e),true)}
-   };
-   const controls=document.createElement("div");controls.className="rowbtn";controls.append(save,cancel);
-   card.append(title,st,details,items,price,id,sel,controls);box.append(card);
-  });
+   datePanel.append(dateLabel,dateInput,toggleRow,saveEta);
+   const stepButtons=[];
+   stages.forEach((stage,index)=>{
+    const btn=document.createElement("button");btn.type="button";btn.className="vm-admin-order-step";btn.textContent=(active>=index?"✓ ":"○ ")+stage.label;btn.setAttribute("aria-pressed",String(active===index));
+    if(active>=index)btn.classList.add("is-done");if(active===index)btn.classList.add("is-current");
+    btn.onclick=async()=>{
+     if(index===2){datePanel.hidden=!datePanel.hidden;dateInput.focus?.();}
+     const nextStatus=stage.status;
+     if(current===nextStatus){stepButtons.forEach((b,i)=>{b.classList.toggle("is-done",i<=index);b.classList.toggle("is-current",i===index)});return}
+     btn.disabled=true;
+     try{const b=writeBatch(db);b.update(doc(db,"orders",d.id),{status:nextStatus});b.set(doc(db,"tracking",d.id),{status:nextStatus,createdAt:o.createdAt||serverTimestamp()},{merge:true});await b.commit();message("status",stage.label+" status customer ke liye update ho gaya.");await loadOrders()}
+     catch(e){message("status","Status update nahi hua: "+friendlyError(e),true);btn.disabled=false}
+    };
+    stepButtons.push(btn);progress.append(btn);
+   });
+   if(current==="Shipped"){datePanel.hidden=false}
+   if(o.expectedDeliveryDate)datePanel.hidden=false;
+   const cancel=document.createElement("button");cancel.className="danger";cancel.type="button";cancel.textContent="Cancel Order";
+   cancel.onclick=async()=>{if(!confirm("Order cancel karna hai?"))return;try{const b=writeBatch(db);b.update(doc(db,"orders",d.id),{status:"Cancelled"});b.set(doc(db,"tracking",d.id),{status:"Cancelled",createdAt:o.createdAt||serverTimestamp()},{merge:true});await b.commit();await loadOrders();message("status","Order cancel ho gaya.")}catch(e){message("status","Cancel nahi hua: "+friendlyError(e),true)}};
+   const controls=document.createElement("div");controls.className="rowbtn";controls.append(cancel);
+   card.append(title,st,details,items,price,id,progress,datePanel,controls);box.append(card);
+  }
  }catch(e){box.textContent="Orders load nahi hue: "+friendlyError(e)}
 }
 
