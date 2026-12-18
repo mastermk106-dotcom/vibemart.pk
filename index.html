@@ -3873,26 +3873,59 @@ html body.vm-store-view .vm-store-hero-banner #vmWinterWelcomeCopy {
 }
 </style>
 
+
+
+
 </head>
 <body class="vm-store-view">
 <div aria-labelledby="vmGoogleLoginTitle" aria-modal="true" hidden="True" id="vmGoogleLoginGate" role="dialog"><div class="vm-google-login-card"><div aria-hidden="true" class="vm-google-login-logo">🛍️</div><h1 id="vmGoogleLoginTitle">Welcome to VibeMart</h1><p>Apni shopping shuru karne ke liye Google account se secure sign in karein.</p><button id="vmGoogleSignInBtn" type="button"><svg aria-hidden="true" viewbox="0 0 48 48"><path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" fill="#EA4335"></path><path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.4 37.94 46.98 31.91 46.98 24.55z" fill="#4285F4"></path><path d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z" fill="#FBBC05"></path><path d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" fill="#34A853"></path></svg>Continue with Google</button><div aria-live="polite" id="vmGoogleLoginMessage" role="status"></div><button id="vmOwnerLoginLink" type="button">Store owner? Owner login</button><p class="vm-google-login-foot">VibeMart never receives your Google password. Your sign-in stays connected across visits.</p></div></div>
-<div class="announcement-bar"><span class="announce-dot"></span> Smart finds, friendly prices <span class="announce-sep">•</span> Cash on Delivery available <span class="announce-sep">•</span> Shop your vibe</div>
-<header class="vm-header">
-<a aria-label="Vibemart home" class="vm-brand" href="#"><span class="vm-brand-mark">🛍️</span><span><b class="logo">Vibemart.pk</b><small class="tag">Your Vibe, Your Choice!</small></span></a>
-<button aria-label="Spin now and get discount" class="vm-header-spin-cta" id="openSpinPage" type="button">🎁 <span>SPIN NOW &amp; GET DISCOUNT</span></button>
-<nav aria-label="Main navigation" class="vm-nav">
-<button class="vm-nav-active" id="vmHomeBtn" type="button">⌂ <span>Home</span></button>
-<button id="vmStoreBtn" type="button">♧ <span>Store</span></button>
-<button id="wishlistBtn" type="button">♡ <span>Wishlist</span> <i id="wishlistCount">0</i></button>
-</nav>
-<div class="vm-head-tools">
-<button aria-label="Cart" class="vm-cart" id="cartBtn" title="Cart" type="button"><span aria-hidden="true">🛒</span><i id="cartCount">0</i></button>
-<button aria-label="Owner Login" class="vm-profile" id="loginBtn" title="Owner Login" type="button">👦</button>
-<button aria-label="My Customer Profile" class="vm-profile" hidden="" id="customerProfileBtn" title="My Profile" type="button">👤</button>
-<button aria-label="Owner Dashboard" class="vm-dashboard-nav hidden" id="dashboardBtn" title="Owner Dashboard" type="button"><span aria-hidden="true">▦</span><span>Dashboard</span></button> <button aria-label="Track Order" class="vm-track-nav" id="trackBtn" title="Track Order" type="button"><span aria-hidden="true" class="vm-header-action-icon">📦</span><span>Track Order</span></button><button aria-label="Logout" class="vm-logout-nav hidden" id="logoutBtn" title="Logout" type="button"><span aria-hidden="true" class="vm-header-action-icon">↪</span><span>Logout</span></button>
+
+<div class="announcement-bar vm-benefit-ribbon" aria-label="Vibemart shopping benefits">
+  <div class="vm-ribbon-item"><span class="vm-ribbon-icon" aria-hidden="true">🏷️</span><span><strong>Free Delivery</strong><small>On Orders Above 2999</small></span></div>
+  <div class="vm-ribbon-item"><span class="vm-ribbon-icon" aria-hidden="true">💵</span><span><strong>Cash on Delivery</strong><small>Pay When It Arrives</small></span></div>
+  <div class="vm-ribbon-item"><span class="vm-ribbon-icon" aria-hidden="true">🛡️</span><span><strong>Secure Payments</strong><small>Shop With Confidence</small></span></div>
+  <div class="vm-ribbon-item"><span class="vm-ribbon-icon" aria-hidden="true">🎧</span><span><strong>24/7 Support</strong><small>We're Always Here</small></span></div>
+  <div class="vm-ribbon-item"><span class="vm-ribbon-icon" aria-hidden="true">🎁</span><span><strong>Exciting Rewards</strong><small>Spin &amp; Win More!</small></span></div>
 </div>
-<button aria-label="Spin now and get discount" id="vmHeaderSpinArtworkHitArea" title="Spin now and get discount" type="button"></button>
+
+<header class="vm-header vm-approved-header" aria-label="Vibemart main header">
+  <div class="vm-brand" aria-label="Vibemart.pk — Your Vibe, Your Choice!" role="img">
+    <span class="vm-brand-mark" aria-hidden="true"><span class="vm-bag-handle"></span>🛍️</span>
+    <span class="vm-brand-copy"><b class="logo">vibemart.pk</b><small class="tag">Your Vibe, Your Choice!</small></span>
+  </div>
+
+  <nav aria-label="Main navigation" class="vm-nav vm-approved-nav">
+    <button class="vm-nav-active" id="vmHomeBtn" type="button" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
+    </button>
+    <button id="vmStoreBtn" type="button" aria-label="Store">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Store</span>
+    </button>
+    <button id="wishlistBtn" type="button" aria-label="Wishlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg><span>Wishlist</span><i id="wishlistCount">0</i>
+    </button>
+    <button aria-label="Cart" class="vm-cart" id="cartBtn" title="Cart" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><i id="cartCount">0</i>
+    </button>
+    <button aria-label="Track Order" class="vm-track-nav" id="trackBtn" title="Track Order" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11v15H4zM15 9h3l3 3v7h-6"/><path d="M18 9v4h3"/><circle cx="8" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/></svg><span>Track Order</span>
+    </button>
+    <button aria-label="Logout" class="vm-logout-nav hidden" id="logoutBtn" title="Logout" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 16l5-4-5-4M20 12H9"/></svg><span>Logout</span>
+    </button>
+  </nav>
+
+  <div class="vm-head-tools vm-approved-profile">
+    <button aria-label="Owner Login" class="vm-profile" id="loginBtn" title="Owner Login" type="button">👦</button>
+    <button aria-label="My Customer Profile" class="vm-profile" hidden id="customerProfileBtn" title="My Profile" type="button">👤</button>
+    <button aria-label="Owner Dashboard" class="vm-dashboard-nav hidden vm-profile" id="dashboardBtn" title="Owner Dashboard" type="button">👦</button>
+  </div>
+
+  <!-- Kept hidden so existing Spin & Win JavaScript references remain valid. -->
+  <button aria-label="Spin now and get discount" class="vm-header-spin-cta" id="openSpinPage" type="button" hidden tabindex="-1">🎁 <span>SPIN NOW &amp; GET DISCOUNT</span></button>
+  <button aria-hidden="true" id="vmHeaderSpinArtworkHitArea" type="button" hidden tabindex="-1"></button>
 </header>
+
 <main>
 <section aria-label="Vibemart quick navigation" class="vm-mega-menu vm-home-only" id="vmMegaMenu">
 <div class="vm-mega-heading">
@@ -9674,5 +9707,237 @@ html body header.vm-header button:focus-visible{outline:3px solid #c9a8ff!import
 })();
 </script>
 
+<style id="vm-approved-header-exact-reference-20261218">
+/* Approved Vibemart header — CSS-built controls, not a flattened screenshot. */
+html body .announcement-bar.vm-benefit-ribbon{
+  position:relative!important;isolation:isolate!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:center!important;gap:0!important;
+  width:calc(100% - 44px)!important;max-width:1980px!important;
+  min-height:78px!important;margin:16px auto 0!important;
+  padding:9px 22px!important;overflow:hidden!important;
+  border:1px solid #a66bff!important;border-radius:28px!important;
+  background:linear-gradient(105deg,#5714ce 0%,#7624ed 48%,#5c17d5 100%)!important;
+  color:#fff!important;text-align:left!important;
+  box-shadow:0 9px 24px rgba(88,35,180,.22),inset 0 1px 0 #ffffff70!important;
+  font-size:initial!important;letter-spacing:normal!important;
+}
+html body .announcement-bar.vm-benefit-ribbon:before,
+html body .announcement-bar.vm-benefit-ribbon:after{
+  content:"❄";position:absolute;z-index:-1;top:-19px;
+  color:#fff;font-size:66px;line-height:1;opacity:.9;
+  text-shadow:0 3px 10px #fff8;pointer-events:none;
+}
+html body .announcement-bar.vm-benefit-ribbon:before{left:8px}
+html body .announcement-bar.vm-benefit-ribbon:after{right:8px}
+html body .vm-benefit-ribbon .vm-ribbon-item{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;min-width:0!important;min-height:48px!important;
+  padding:4px 12px!important;border-right:1px solid #ffffff75!important;
+  color:#fff!important;pointer-events:none!important;
+}
+html body .vm-benefit-ribbon .vm-ribbon-item:last-child{border-right:0!important}
+html body .vm-benefit-ribbon .vm-ribbon-icon{
+  display:inline-grid!important;place-items:center!important;flex:0 0 auto!important;
+  width:38px!important;height:38px!important;font-size:26px!important;
+  filter:drop-shadow(0 2px 2px #26005c55)!important;
+}
+html body .vm-benefit-ribbon .vm-ribbon-item strong{
+  display:block!important;color:#fff!important;font-size:clamp(12px,1.05vw,19px)!important;
+  font-weight:850!important;line-height:1.15!important;white-space:nowrap!important;
+}
+html body .vm-benefit-ribbon .vm-ribbon-item small{
+  display:block!important;margin-top:3px!important;color:#f4eaff!important;
+  font-size:clamp(10px,.82vw,14px)!important;line-height:1.2!important;white-space:nowrap!important;
+}
+html body header.vm-header.vm-approved-header{
+  position:relative!important;top:auto!important;z-index:1100!important;
+  display:grid!important;grid-template-columns:minmax(250px, .95fr) minmax(0,2.8fr) auto!important;
+  grid-template-areas:"brand nav profile"!important;
+  align-items:center!important;justify-content:stretch!important;
+  gap:clamp(10px,1.25vw,24px)!important;
+  width:calc(100% - 44px)!important;max-width:1980px!important;
+  min-height:138px!important;height:auto!important;margin:0 auto 20px!important;
+  padding:18px clamp(18px,2.4vw,48px)!important;
+  border:1px solid #e7d8ff!important;border-top:0!important;
+  border-radius:0 0 32px 32px!important;
+  background:linear-gradient(180deg,#fff 0%,#fbf8ff 100%)!important;
+  box-shadow:0 12px 28px rgba(79,35,140,.16)!important;
+  overflow:visible!important;flex-wrap:nowrap!important;
+  pointer-events:none!important;
+}
+html body header.vm-header.vm-approved-header:before,
+html body header.vm-header.vm-approved-header:after{display:none!important;content:none!important}
+html body header.vm-header.vm-approved-header>.vm-brand{
+  grid-area:brand!important;position:relative!important;inset:auto!important;
+  display:flex!important;align-items:center!important;justify-self:start!important;
+  width:auto!important;height:auto!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;padding:0!important;opacity:1!important;visibility:visible!important;
+  gap:14px!important;text-decoration:none!important;cursor:default!important;
+  pointer-events:none!important;z-index:1!important;
+}
+html body header.vm-header.vm-approved-header .vm-brand *{
+  pointer-events:none!important;cursor:default!important;
+}
+html body header.vm-header.vm-approved-header .vm-brand-mark{
+  position:relative!important;display:grid!important;place-items:center!important;
+  flex:0 0 auto!important;width:76px!important;height:76px!important;
+  border-radius:22px!important;background:linear-gradient(145deg,#8d3cff,#5b12d5)!important;
+  border:2px solid #c8a7ff!important;color:#fff!important;font-size:43px!important;
+  box-shadow:0 7px 16px #6d28d945,inset 0 2px 0 #ffffff75!important;
+}
+html body header.vm-header.vm-approved-header .vm-brand-copy{display:block!important;min-width:0!important}
+html body header.vm-header.vm-approved-header .vm-brand .logo{
+  display:block!important;margin:0!important;color:#4f12c6!important;
+  font-size:clamp(25px,2.2vw,42px)!important;font-weight:950!important;
+  letter-spacing:-1.6px!important;line-height:1.05!important;white-space:nowrap!important;
+}
+html body header.vm-header.vm-approved-header .vm-brand .tag{
+  display:block!important;margin:5px 0 0!important;color:#54249a!important;
+  font-size:clamp(11px,.95vw,17px)!important;font-weight:800!important;
+  text-align:center!important;white-space:nowrap!important;
+}
+html body header.vm-header.vm-approved-header>.vm-nav{
+  grid-area:nav!important;position:relative!important;inset:auto!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  justify-self:stretch!important;flex:1 1 auto!important;min-width:0!important;
+  width:auto!important;height:auto!important;margin:0!important;padding:0!important;
+  gap:clamp(5px,.55vw,12px)!important;overflow:visible!important;flex-wrap:nowrap!important;
+  order:initial!important;pointer-events:none!important;z-index:2!important;
+}
+html body header.vm-header.vm-approved-header>.vm-nav>button{
+  position:relative!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;flex:0 1 auto!important;min-width:0!important;
+  min-height:58px!important;height:58px!important;width:auto!important;
+  margin:0!important;padding:0 clamp(11px,1.05vw,21px)!important;
+  border:1px solid #e4d5ff!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#fff 0%,#f7f1ff 100%)!important;
+  color:#341078!important;font-size:clamp(12px,.98vw,18px)!important;
+  font-weight:850!important;line-height:1.1!important;white-space:nowrap!important;
+  box-shadow:0 4px 0 #d9c5f7,0 7px 15px rgba(78,35,140,.12)!important;
+  transform:none!important;cursor:pointer!important;pointer-events:auto!important;
+  transition:background .16s ease,box-shadow .16s ease,transform .16s ease!important;
+}
+html body header.vm-header.vm-approved-header>.vm-nav>button:hover{
+  background:linear-gradient(180deg,#7f2df0,#5b16d4)!important;color:#fff!important;
+  border-color:#8f4bf0!important;box-shadow:0 4px 0 #3f0b99,0 9px 18px #6d28d94a!important;
+  transform:translateY(-2px)!important;
+}
+html body header.vm-header.vm-approved-header>.vm-nav>button.vm-nav-active{
+  background:linear-gradient(135deg,#7c2df0,#5711cf)!important;color:#fff!important;
+  border-color:#8c4cf1!important;box-shadow:0 5px 0 #3f0b99,0 9px 18px #6d28d94a!important;
+}
+html body header.vm-header.vm-approved-header>.vm-nav>button svg{
+  display:block!important;flex:0 0 auto!important;width:23px!important;height:23px!important;
+  margin-right:7px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:2.1!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body header.vm-header.vm-approved-header>.vm-nav>button#vmHomeBtn svg{
+  fill:currentColor!important;stroke:currentColor!important;stroke-width:1.2!important;
+}
+html body header.vm-header.vm-approved-header>.vm-nav>button i,
+html body header.vm-header.vm-approved-header>.vm-nav>button#cartBtn i{
+  position:absolute!important;top:-7px!important;right:-5px!important;
+  display:inline-grid!important;place-items:center!important;min-width:20px!important;
+  height:20px!important;padding:0 5px!important;border:2px solid #fff!important;
+  border-radius:50%!important;background:#f12636!important;color:#fff!important;
+  font-size:11px!important;font-style:normal!important;font-weight:900!important;
+}
+html body header.vm-header.vm-approved-header>.vm-nav>button#cartBtn{
+  width:68px!important;min-width:68px!important;padding:0!important;
+}
+html body header.vm-header.vm-approved-header>.vm-nav>button#cartBtn svg{margin:0!important;width:26px!important;height:26px!important}
+html body header.vm-header.vm-approved-header>.vm-nav>button.hidden,
+html body header.vm-header.vm-approved-header>.vm-nav>button[hidden]{display:none!important}
+html body header.vm-header.vm-approved-header>.vm-head-tools{
+  grid-area:profile!important;position:relative!important;inset:auto!important;
+  display:flex!important;align-items:center!important;justify-self:end!important;
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;gap:7px!important;order:initial!important;
+  pointer-events:none!important;z-index:2!important;
+}
+html body header.vm-header.vm-approved-header>.vm-head-tools>button{
+  pointer-events:auto!important;cursor:pointer!important;
+}
+html body header.vm-header.vm-approved-header .vm-profile{
+  display:inline-grid!important;place-items:center!important;position:relative!important;
+  width:66px!important;height:66px!important;min-width:66px!important;
+  margin:0!important;padding:0!important;border:3px solid #9a61ed!important;
+  border-radius:50%!important;background:linear-gradient(145deg,#fff,#eee3ff)!important;
+  color:#391080!important;font-size:34px!important;
+  box-shadow:0 5px 13px #6d28d930!important;transform:none!important;
+}
+html body header.vm-header.vm-approved-header .vm-profile.hidden,
+html body header.vm-header.vm-approved-header .vm-head-tools>button[hidden]{display:none!important}
+html body header.vm-header.vm-approved-header #dashboardBtn{display:inline-grid!important}
+html body header.vm-header.vm-approved-header #dashboardBtn.hidden{display:none!important}
+html body header.vm-header.vm-approved-header .vm-profile:hover{
+  background:#f0e5ff!important;box-shadow:0 0 0 4px #eadbff,0 7px 16px #6d28d933!important;
+  transform:translateY(-1px)!important;
+}
+html body header.vm-header.vm-approved-header #openSpinPage,
+html body header.vm-header.vm-approved-header #vmHeaderSpinArtworkHitArea{
+  display:none!important;visibility:hidden!important;opacity:0!important;
+  pointer-events:none!important;position:absolute!important;left:-99999px!important;
+}
+html body header.vm-header.vm-approved-header>.vm-brand,
+html body header.vm-header.vm-approved-header>.vm-nav,
+html body header.vm-header.vm-approved-header>.vm-head-tools{z-index:3!important}
+html body header.vm-header.vm-approved-header .vm-nav button:focus-visible,
+html body header.vm-header.vm-approved-header .vm-profile:focus-visible{
+  outline:3px solid #b78aff!important;outline-offset:3px!important;
+}
+html body header.vm-header.vm-approved-header .vm-nav button:active,
+html body header.vm-header.vm-approved-header .vm-profile:active{
+  transform:translateY(1px)!important;box-shadow:0 2px 0 #4a159e!important;
+}
+/* Do not let the old benefit-card row duplicate the new top ribbon. */
+html body.vm-store-view main .vm-benefits-reference,
+html body.vm-home-view main .vm-benefits-reference{display:none!important}
+@media(max-width:1250px){
+  html body header.vm-header.vm-approved-header{
+    grid-template-columns:minmax(215px,.8fr) minmax(0,2.6fr) auto!important;
+    gap:9px!important;padding:14px 16px!important;min-height:112px!important;
+  }
+  html body header.vm-header.vm-approved-header .vm-brand-mark{width:60px!important;height:60px!important;font-size:34px!important}
+  html body header.vm-header.vm-approved-header .vm-brand .logo{font-size:clamp(22px,2vw,30px)!important}
+  html body header.vm-header.vm-approved-header>.vm-nav{gap:5px!important}
+  html body header.vm-header.vm-approved-header>.vm-nav>button{min-height:50px!important;height:50px!important;padding:0 9px!important;font-size:12px!important}
+  html body header.vm-header.vm-approved-header>.vm-nav>button svg{width:19px!important;height:19px!important;margin-right:5px!important}
+  html body header.vm-header.vm-approved-header .vm-profile{width:52px!important;height:52px!important;min-width:52px!important;font-size:28px!important}
+}
+@media(max-width:980px){
+  html body header.vm-header.vm-approved-header{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand profile" "nav nav"!important;
+    min-height:0!important;padding:13px 16px!important;row-gap:12px!important;
+  }
+  html body header.vm-header.vm-approved-header>.vm-nav{grid-column:1/-1!important;justify-content:flex-start!important;overflow-x:auto!important;padding:3px 2px 8px!important;scrollbar-width:thin!important}
+  html body header.vm-header.vm-approved-header>.vm-nav>button{flex:0 0 auto!important}
+}
+@media(max-width:760px){
+  html body .announcement-bar.vm-benefit-ribbon{
+    width:calc(100% - 20px)!important;min-height:0!important;margin:8px auto 0!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:8px!important;border-radius:17px!important;
+  }
+  html body .vm-benefit-ribbon .vm-ribbon-item{justify-content:flex-start!important;padding:7px 8px!important;min-height:45px!important}
+  html body .vm-benefit-ribbon .vm-ribbon-item:nth-child(2n){border-right:0!important}
+  html body .vm-benefit-ribbon .vm-ribbon-item:last-child{grid-column:1/-1!important;border-top:1px solid #ffffff55!important}
+  html body .vm-benefit-ribbon .vm-ribbon-icon{width:30px!important;height:30px!important;font-size:21px!important}
+  html body .vm-benefit-ribbon .vm-ribbon-item strong{font-size:12px!important}
+  html body .vm-benefit-ribbon .vm-ribbon-item small{font-size:10px!important}
+  html body header.vm-header.vm-approved-header{
+    width:calc(100% - 20px)!important;margin-bottom:12px!important;
+    grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand profile" "nav nav"!important;
+    padding:12px!important;border-radius:0 0 20px 20px!important;
+  }
+  html body header.vm-header.vm-approved-header .vm-brand-mark{width:48px!important;height:48px!important;font-size:27px!important;border-radius:14px!important}
+  html body header.vm-header.vm-approved-header .vm-brand .logo{font-size:22px!important}
+  html body header.vm-header.vm-approved-header .vm-brand .tag{font-size:10px!important}
+  html body header.vm-header.vm-approved-header .vm-nav button{min-height:43px!important;height:43px!important;padding:0 11px!important;font-size:11px!important}
+  html body header.vm-header.vm-approved-header .vm-nav button svg{width:17px!important;height:17px!important}
+  html body header.vm-header.vm-approved-header .vm-profile{width:44px!important;height:44px!important;min-width:44px!important;font-size:24px!important}
+}
+</style>
 </body>
 </html>
