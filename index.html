@@ -3703,86 +3703,184 @@ header.vm-header #logoutBtn{padding-left:12px!important;padding-right:12px!impor
  header.vm-header .vm-nav button,header.vm-header .vm-head-tools button{min-height:32px!important;padding:6px 8px!important;font-size:10px!important}
 }
 </style>
-<style id="vm-snow-event-visual-skin-only">
-/* STEP 1 — visual theme only. Layout/positioning is intentionally left for the next step. */
-html body > header.vm-header {
-  background:linear-gradient(180deg,#e8f7ff 0%,#fff 23%,#f5efff 100%)!important;
-  background-image:none!important;
-  border:2px solid #b8dcff!important;
-  border-radius:24px!important;
-  box-shadow:0 7px 22px #5d31a52b,inset 0 3px 0 #fff!important;
-  color:#40118d!important;
+<style id="vm-snow-wonderland-installed">
+/* Snow Wonderland: genuine HTML controls with a CSS winter skin. */
+html body .announcement-bar {
+  display:block!important; min-height:38px!important; padding:8px 14px!important;
+  text-align:center!important; color:#fff!important; font:800 12px/1.4 Arial,sans-serif!important;
+  background:linear-gradient(100deg,#27006f 0%,#6b20d5 48%,#26006c 100%)!important;
+  border-bottom:2px solid #9ee7ff!important; box-shadow:0 3px 12px #4e1aa733!important;
 }
-html body > header.vm-header:before {
-  content:"❄  ✦  ❄  ✦  ❄  ✦  ❄"!important;
-  color:#78cfff!important;
-  text-shadow:0 1px 3px #fff!important;
-  pointer-events:none!important;
+html body .announcement-bar:before {content:"❄  ";color:#a9edff;font-size:15px}
+html body .announcement-bar:after {content:"  ❄";color:#a9edff;font-size:15px}
+html body > header.vm-header.vm-snow-wonderland-header {
+  box-sizing:border-box!important; position:relative!important; top:auto!important; z-index:100!important;
+  display:grid!important; grid-template-columns:minmax(0,1fr)!important; grid-template-rows:auto auto!important;
+  gap:0!important; width:100%!important; min-height:0!important; height:auto!important;
+  margin:0!important; padding:13px clamp(14px,2.2vw,34px) 12px!important;
+  overflow:visible!important; border:1px solid #b8dcff!important; border-top:3px solid #dff8ff!important;
+  border-radius:0 0 24px 24px!important;
+  background:linear-gradient(180deg,#dff5ff 0%,#f7fbff 13%,#fff 28%,#f4edff 100%)!important;
+  box-shadow:0 9px 24px #5422a52b,inset 0 3px 0 #fff!important;
 }
-html body > header.vm-header .vm-brand-mark {
-  background:linear-gradient(145deg,#fff,#dff2ff)!important;
-  border:2px solid #cbbaff!important;
-  box-shadow:0 4px 12px #9b80d44d!important;
+html body > header.vm-header.vm-snow-wonderland-header:before {
+  content:"❄     ✦      ❄      ✧      ❄      ✦      ❄"!important;
+  position:absolute!important; top:1px!important; left:0!important; right:0!important;
+  height:18px!important; overflow:hidden!important; text-align:center!important;
+  color:#72cfff!important; font-size:13px!important; letter-spacing:clamp(3px,1.4vw,18px)!important;
+  pointer-events:none!important; z-index:0!important;
 }
-html body > header.vm-header .vm-brand .logo {
-  color:#5415b8!important;
-  text-shadow:0 1px 0 #fff!important;
+html body > header.vm-header.vm-snow-wonderland-header .vm-snow-toprow {
+  position:relative!important; z-index:1!important; display:grid!important;
+  grid-template-columns:minmax(215px,270px) minmax(220px,1fr) auto!important;
+  align-items:center!important; gap:14px!important; width:100%!important; min-width:0!important;
+  padding:9px 0 12px!important; border-bottom:1px solid #c7e2ff!important;
 }
-html body > header.vm-header .vm-brand .tag {
-  color:#493078!important;
+html body > header.vm-header.vm-snow-wonderland-header .vm-brand {
+  display:flex!important; visibility:visible!important; opacity:1!important;
+  align-items:center!important; justify-self:start!important; gap:10px!important;
+  min-width:0!important; width:auto!important; margin:0!important; padding:0!important;
+  text-decoration:none!important; position:relative!important; z-index:2!important;
 }
-html body > header.vm-header #openSpinPage {
-  display:inline-flex!important;
-  visibility:visible!important;
-  opacity:1!important;
-  pointer-events:auto!important;
-  background:linear-gradient(110deg,#4b0ca8,#8726e8,#4b0ca8)!important;
-  border:2px solid #ffd76a!important;
-  color:#fff!important;
-  text-shadow:0 1px 2px #32056c!important;
-  box-shadow:0 4px 0 #d69e2b,0 7px 13px #5b1aa63b!important;
+html body > header.vm-header.vm-snow-wonderland-header .vm-brand-mark {
+  display:grid!important; place-items:center!important; flex:0 0 58px!important;
+  width:58px!important; height:58px!important; border-radius:18px!important;
+  border:2px solid #cbbaff!important; background:linear-gradient(145deg,#fff,#d9f1ff)!important;
+  box-shadow:0 4px 12px #6f42c54a!important; font-size:33px!important;
+}
+html body > header.vm-header.vm-snow-wonderland-header .vm-brand .logo {
+  display:block!important; color:#5512b9!important; font-size:clamp(22px,2vw,30px)!important;
+  line-height:1.05!important; letter-spacing:-1px!important; white-space:nowrap!important;
+}
+html body > header.vm-header.vm-snow-wonderland-header .vm-brand .tag {
+  display:block!important; margin-top:4px!important; color:#50347f!important;
+  font-size:11px!important; font-weight:850!important; text-align:center!important;
+}
+html body > header.vm-header.vm-snow-wonderland-header .vm-wonderland-search {
+  display:flex!important; align-items:center!important; min-width:0!important; width:100%!important;
+  height:54px!important; box-sizing:border-box!important; padding:4px 5px 4px 14px!important;
+  border:2px solid #c9b5ff!important; border-radius:999px!important;
+  background:linear-gradient(180deg,#fff,#f1eaff)!important;
+  box-shadow:inset 0 2px 5px #d9c9f3,0 4px 10px #7544bd24!important;
+}
+html body > header.vm-header.vm-snow-wonderland-header .vm-wonderland-search-icon {
+  flex:0 0 auto!important; color:#5817b7!important; font-size:31px!important; line-height:1!important;
+  padding:0 9px 4px 2px!important;
+}
+html body > header.vm-header.vm-snow-wonderland-header .vm-wonderland-search input {
+  flex:1 1 auto!important; width:100%!important; min-width:0!important; height:100%!important;
+  margin:0!important; padding:0 8px!important; border:0!important; outline:0!important;
+  background:transparent!important; color:#321078!important; font:700 14px Arial,sans-serif!important;
+  box-shadow:none!important;
+}
+html body > header.vm-header.vm-snow-wonderland-header .vm-wonderland-search button {
+  flex:0 0 auto!important; height:43px!important; min-width:104px!important; padding:0 21px!important;
+  border:1px solid #8e61e6!important; border-radius:999px!important;
+  background:linear-gradient(135deg,#8626e8,#4a0cac)!important; color:#fff!important;
+  font-size:14px!important; font-weight:900!important; box-shadow:0 4px 9px #5923a64d!important;
   cursor:pointer!important;
 }
-html body > header.vm-header .vm-nav button,
-html body > header.vm-header .vm-head-tools button {
-  background:linear-gradient(180deg,#fff,#eee6ff)!important;
-  border:1px solid #d2c0ff!important;
-  color:#40118d!important;
-  box-shadow:0 3px 8px #5824a526!important;
-  text-shadow:none!important;
+html body > header.vm-header.vm-snow-wonderland-header .vm-head-tools {
+  display:flex!important; visibility:visible!important; opacity:1!important;
+  align-items:center!important; justify-content:flex-end!important; flex-wrap:nowrap!important;
+  gap:7px!important; min-width:0!important; margin:0!important; padding:0!important;
 }
-html body > header.vm-header .vm-nav button.vm-nav-active {
-  background:linear-gradient(135deg,#922de9,#4b0cac)!important;
-  border-color:#7a32d4!important;
-  color:#fff!important;
-  box-shadow:0 4px 11px #6c23b94d!important;
+html body > header.vm-header.vm-snow-wonderland-header .vm-head-tools > button {
+  display:inline-flex!important; visibility:visible!important; opacity:1!important;
+  align-items:center!important; justify-content:center!important; gap:5px!important;
+  flex:0 0 auto!important; min-width:43px!important; min-height:44px!important; height:44px!important;
+  margin:0!important; padding:7px 11px!important; border:1px solid #cdbaff!important;
+  border-radius:16px!important; background:linear-gradient(180deg,#fff,#eee7ff)!important;
+  color:#42118f!important; font:850 12px Arial,sans-serif!important;
+  box-shadow:0 3px 8px #5b2ca52b!important; white-space:nowrap!important; cursor:pointer!important;
 }
-html body > header.vm-header .vm-head-tools .vm-cart,
-html body > header.vm-header .vm-head-tools .vm-profile {
-  background:linear-gradient(145deg,#fff,#e9f4ff)!important;
-  border:1px solid #c9baff!important;
-  color:#40118d!important;
-  box-shadow:0 3px 9px #5824a52e!important;
+html body > header.vm-header.vm-snow-wonderland-header .vm-head-tools .vm-cart {
+  width:46px!important; min-width:46px!important; padding:5px!important; font-size:19px!important;
 }
-html body > header.vm-header .vm-head-tools .vm-track-nav,
-html body > header.vm-header .vm-head-tools .vm-logout-nav,
-html body > header.vm-header .vm-head-tools .vm-dashboard-nav {
-  background:linear-gradient(180deg,#fff,#eee6ff)!important;
-  border:1px solid #d2c0ff!important;
-  color:#40118d!important;
+html body > header.vm-header.vm-snow-wonderland-header .vm-head-tools .vm-profile {
+  width:44px!important; min-width:44px!important; padding:4px!important; border-radius:50%!important; font-size:20px!important;
 }
-html body .announcement-bar {
-  background:linear-gradient(100deg,#21005f,#5513b9 52%,#21005f)!important;
-  color:#fff!important;
-  border-bottom:2px solid #a5e2ff!important;
-  text-shadow:0 1px 2px #21005f!important;
+html body > header.vm-header.vm-snow-wonderland-header .vm-head-tools button[hidden],
+html body > header.vm-header.vm-snow-wonderland-header .vm-head-tools button.hidden {display:none!important}
+html body > header.vm-header.vm-snow-wonderland-header .vm-nav {
+  display:flex!important; visibility:visible!important; opacity:1!important;
+  align-items:center!important; justify-content:flex-start!important; flex-wrap:nowrap!important;
+  gap:9px!important; width:100%!important; min-width:0!important; margin:0!important;
+  padding:12px 0 0!important; overflow:visible!important; border:0!important;
+  background:transparent!important; box-shadow:none!important; position:relative!important; z-index:1!important;
 }
-html body .vm-header-benefits,
-html body .vm-benefits-reference .benefit {
-  border-color:#d6c1ff!important;
-  box-shadow:0 4px 10px #6b39a51c!important;
+html body > header.vm-header.vm-snow-wonderland-header .vm-nav > button {
+  display:inline-flex!important; visibility:visible!important; opacity:1!important;
+  align-items:center!important; justify-content:center!important; gap:6px!important;
+  flex:0 0 auto!important; min-width:108px!important; min-height:43px!important; height:43px!important;
+  margin:0!important; padding:8px 17px!important; border:1px solid #d1bfff!important;
+  border-radius:999px!important; background:linear-gradient(180deg,#fff,#eee6ff)!important;
+  color:#42118f!important; font:900 13px Arial,sans-serif!important;
+  box-shadow:0 3px 8px #5b2ca526!important; white-space:nowrap!important; cursor:pointer!important;
+}
+html body > header.vm-header.vm-snow-wonderland-header .vm-nav > button.vm-nav-active {
+  color:#fff!important; border-color:#7728d7!important;
+  background:linear-gradient(135deg,#982de9,#4b0cae)!important;
+  box-shadow:0 4px 10px #6323ad4d!important;
+}
+html body > header.vm-header.vm-snow-wonderland-header .vm-nav > #openSpinPage {
+  min-width:235px!important; margin-left:auto!important; padding:8px 20px!important;
+  border:2px solid #ffd86b!important; color:#fff!important;
+  background:linear-gradient(110deg,#4b0ca8,#8626e8,#4b0ca8)!important;
+  box-shadow:0 4px 0 #d69d2b,0 7px 12px #6322a63d!important;
+  font-weight:950!important; letter-spacing:.1px!important;
+}
+html body > header.vm-header.vm-snow-wonderland-header .vm-nav > #openSpinPage:before {content:"🎡  "}
+html body > header.vm-header.vm-snow-wonderland-header button:focus-visible,
+html body > header.vm-header.vm-snow-wonderland-header input:focus-visible {
+  outline:3px solid #6bcfff!important; outline-offset:3px!important;
+}
+@media(max-width:1120px) {
+ html body > header.vm-header.vm-snow-wonderland-header .vm-snow-toprow {
+  grid-template-columns:minmax(190px,250px) minmax(190px,1fr)!important;
+  grid-template-areas:"brand tools" "search search"!important;
+ }
+ html body > header.vm-header.vm-snow-wonderland-header .vm-brand {grid-area:brand!important}
+ html body > header.vm-header.vm-snow-wonderland-header .vm-head-tools {grid-area:tools!important}
+ html body > header.vm-header.vm-snow-wonderland-header .vm-wonderland-search {grid-area:search!important}
+ html body > header.vm-header.vm-snow-wonderland-header .vm-nav {overflow-x:auto!important; scrollbar-width:thin!important}
+}
+@media(max-width:650px) {
+ html body > header.vm-header.vm-snow-wonderland-header {padding:12px 10px!important}
+ html body > header.vm-header.vm-snow-wonderland-header .vm-snow-toprow {
+  grid-template-columns:minmax(0,1fr)!important; grid-template-areas:"brand" "search" "tools"!important; gap:9px!important;
+ }
+ html body > header.vm-header.vm-snow-wonderland-header .vm-brand {justify-self:center!important}
+ html body > header.vm-header.vm-snow-wonderland-header .vm-head-tools {justify-content:center!important;flex-wrap:wrap!important}
+ html body > header.vm-header.vm-snow-wonderland-header .vm-nav {overflow-x:auto!important; padding-bottom:5px!important; gap:6px!important}
+ html body > header.vm-header.vm-snow-wonderland-header .vm-nav > #openSpinPage {margin-left:0!important;min-width:205px!important}
 }
 </style>
+<script id="vm-wonderland-header-search-bridge">
+(function(){
+  function bindWonderlandSearch(){
+    var field=document.getElementById('vmWonderlandHeaderSearch');
+    var button=document.getElementById('vmWonderlandHeaderSearchBtn');
+    var originalField=document.getElementById('vmWinterHeroSearchInput');
+    var originalButton=document.getElementById('vmWinterHeroSearchGo');
+    if(!field||!button||!originalField||!originalButton)return false;
+    if(button.dataset.vmBound==='1')return true;
+    function submit(){
+      var value=field.value.trim();
+      if(!value){field.focus();return;}
+      originalField.value=value;
+      originalField.dispatchEvent(new Event('input',{bubbles:true}));
+      originalButton.click();
+    }
+    button.addEventListener('click',submit);
+    field.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit();}});
+    button.dataset.vmBound='1';
+    return true;
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindWonderlandSearch);
+  else bindWonderlandSearch();
+})();
+</script>
 
 </head>
 <body class="vm-store-view">
@@ -3799,20 +3897,29 @@ html body .vm-benefits-reference .benefit {
 <i aria-hidden="true"></i>
 <span>🎁 Exciting Rewards</span>
 <span aria-hidden="true" class="vm-header-snow-end">❄️</span>
-</div><header class="vm-header">
-<a aria-label="Vibemart home" class="vm-brand" href="#"><span class="vm-brand-mark">🛍️</span><span><b class="logo">Vibemart.pk</b><small class="tag">Your Vibe, Your Choice!</small></span></a>
-<button aria-label="Spin now and get discount" class="vm-header-spin-cta" id="openSpinPage" type="button">🎁 <span>SPIN NOW &amp; GET DISCOUNT</span></button>
-<nav aria-label="Main navigation" class="vm-nav">
-<button class="vm-nav-active" id="vmHomeBtn" type="button">⌂ <span>Home</span></button>
-<button id="vmStoreBtn" type="button">♧ <span>Store</span></button>
-<button id="wishlistBtn" type="button">♡ <span>Wishlist</span> <i id="wishlistCount">0</i></button>
-</nav>
-<div class="vm-head-tools">
-<button aria-label="Cart" class="vm-cart" id="cartBtn" title="Cart" type="button"><span aria-hidden="true">🛒</span><i id="cartCount">0</i></button>
-<button aria-label="Owner Login" class="vm-profile" id="loginBtn" title="Owner Login" type="button">👦</button>
-<button aria-label="My Customer Profile" class="vm-profile" hidden="" id="customerProfileBtn" title="My Profile" type="button">👤</button>
-<button aria-label="Owner Dashboard" class="vm-dashboard-nav hidden" id="dashboardBtn" title="Owner Dashboard" type="button"><span aria-hidden="true">▦</span><span>Dashboard</span></button> <button aria-label="Track Order" class="vm-track-nav" id="trackBtn" title="Track Order" type="button"><span aria-hidden="true" class="vm-header-action-icon">📦</span><span>Track Order</span></button><button aria-label="Logout" class="vm-logout-nav hidden" id="logoutBtn" title="Logout" type="button"><span aria-hidden="true" class="vm-header-action-icon">↪</span><span>Logout</span></button>
-</div>
+</div><header class="vm-header vm-snow-wonderland-header" aria-label="Vibemart Snow Event header">
+  <div class="vm-snow-toprow">
+    <a aria-label="Vibemart home" class="vm-brand" href="#"><span class="vm-brand-mark">🛍️</span><span><b class="logo">Vibemart.pk</b><small class="tag">Your Vibe, Your Choice!</small></span></a>
+    <form class="vm-wonderland-search" role="search" aria-label="Search Vibemart products" onsubmit="return false;">
+      <span class="vm-wonderland-search-icon" aria-hidden="true">⌕</span>
+      <input id="vmWonderlandHeaderSearch" type="search" placeholder="Search for products..." aria-label="Search for products" autocomplete="off">
+      <button id="vmWonderlandHeaderSearchBtn" type="button">Search</button>
+    </form>
+    <div class="vm-head-tools">
+      <button aria-label="Cart" class="vm-cart" id="cartBtn" title="Cart" type="button"><span aria-hidden="true">🛒</span><i id="cartCount">0</i></button>
+      <button aria-label="Owner Login" class="vm-profile" id="loginBtn" title="Owner Login" type="button">👦</button>
+      <button aria-label="My Customer Profile" class="vm-profile" hidden="" id="customerProfileBtn" title="My Profile" type="button">👤</button>
+      <button aria-label="Owner Dashboard" class="vm-dashboard-nav hidden" id="dashboardBtn" title="Owner Dashboard" type="button"><span aria-hidden="true">▦</span><span>Dashboard</span></button>
+      <button aria-label="Track Order" class="vm-track-nav" id="trackBtn" title="Track Order" type="button"><span aria-hidden="true" class="vm-header-action-icon">📦</span><span>Track Order</span></button>
+      <button aria-label="Logout" class="vm-logout-nav hidden" id="logoutBtn" title="Logout" type="button"><span aria-hidden="true" class="vm-header-action-icon">↪</span><span>Logout</span></button>
+    </div>
+  </div>
+  <nav aria-label="Main navigation" class="vm-nav vm-wonderland-nav">
+    <button class="vm-nav-active" id="vmHomeBtn" type="button">⌂ <span>Home</span></button>
+    <button id="vmStoreBtn" type="button">♧ <span>Store</span></button>
+    <button id="wishlistBtn" type="button">♡ <span>Wishlist</span> <i id="wishlistCount">0</i></button>
+    <button aria-label="Spin now and get discount" class="vm-header-spin-cta" id="openSpinPage" type="button">🎁 <span>SPIN NOW &amp; GET DISCOUNT</span></button>
+  </nav>
 </header>
 <main>
 <section aria-label="Vibemart quick navigation" class="vm-mega-menu vm-home-only" id="vmMegaMenu">
