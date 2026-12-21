@@ -3702,145 +3702,7 @@ header.vm-header #logoutBtn{padding-left:12px!important;padding-right:12px!impor
  header.vm-header .vm-head-tools{order:3!important;justify-content:center!important}
  header.vm-header .vm-nav button,header.vm-header .vm-head-tools button{min-height:32px!important;padding:6px 8px!important;font-size:10px!important}
 }
-</style>
-<style id="vm-snow-event-header-final-match">
-/* Snow Event header — full-width, compact, all existing controls retained. */
-html body header.vm-header{
-  display:grid!important; visibility:visible!important; opacity:1!important;
-  position:relative!important; z-index:1200!important; isolation:isolate!important;
-  grid-template-columns:minmax(205px,270px) minmax(220px,1fr) auto!important;
-  grid-template-areas:"brand search tools" "nav nav nav"!important;
-  align-items:center!important; gap:10px 16px!important;
-  width:calc(100% - 28px)!important; max-width:1600px!important;
-  min-height:0!important; height:auto!important; margin:9px auto 12px!important;
-  padding:13px 16px 12px!important; box-sizing:border-box!important;
-  overflow:visible!important; border:2px solid #b8dfff!important;
-  border-radius:25px!important;
-  background:linear-gradient(180deg,#eaf8ff 0%,#fff 18%,#f4edff 100%)!important;
-  box-shadow:0 8px 22px #5b2bb72e,inset 0 3px 0 #fff!important;
-}
-html body header.vm-header:before{
-  content:"❄  ✦  ❄  ✦  ❄  ✦  ❄"!important;
-  position:absolute!important; z-index:0!important; top:-10px!important;
-  left:0!important; right:0!important; height:16px!important;
-  text-align:center!important; letter-spacing:16px!important;
-  color:#73caff!important; font-size:14px!important; pointer-events:none!important;
-}
-html body header.vm-header .vm-brand{
-  grid-area:brand!important; display:flex!important; visibility:visible!important;
-  align-items:center!important; gap:10px!important; min-width:0!important;
-  padding:0!important; margin:0!important; border:0!important;
-  text-decoration:none!important; position:relative!important; z-index:1!important;
-}
-html body header.vm-header .vm-brand-mark{
-  display:grid!important; place-items:center!important; flex:0 0 58px!important;
-  width:58px!important; height:58px!important; border:2px solid #c8b5ff!important;
-  border-radius:18px!important; background:linear-gradient(145deg,#fff,#dceeff)!important;
-  box-shadow:0 4px 12px #bca4f2!important; font-size:34px!important;
-}
-html body header.vm-header .vm-brand .logo{
-  display:block!important; color:#4c13b6!important;
-  font-size:clamp(22px,2vw,31px)!important; line-height:1.05!important;
-  white-space:nowrap!important;
-}
-html body header.vm-header .vm-brand .tag{
-  display:block!important; color:#4b3180!important; font-size:12px!important;
-  font-weight:800!important; margin-top:4px!important;
-}
-html body header.vm-header .vm-snow-head-search{
-  grid-area:search!important; display:flex!important; visibility:visible!important;
-  align-items:center!important; min-width:0!important; width:100%!important;
-  height:54px!important; box-sizing:border-box!important; padding:4px!important;
-  border:2px solid #cdbbff!important; border-radius:999px!important;
-  background:linear-gradient(180deg,#fff,#f3edff)!important;
-  box-shadow:inset 0 2px 5px #e6dcf5,0 3px 8px #cbb9ef!important;
-}
-html body header.vm-header .vm-snow-head-search:before{
-  content:"🔎"!important; display:block!important; flex:0 0 auto!important;
-  font-size:20px!important; padding:0 10px!important;
-}
-html body header.vm-header .vm-snow-head-search input{
-  display:block!important; flex:1 1 auto!important; width:100%!important;
-  min-width:0!important; height:100%!important; margin:0!important;
-  padding:0 10px!important; border:0!important; outline:0!important;
-  background:transparent!important; color:#321078!important;
-  font:700 14px system-ui,sans-serif!important; box-shadow:none!important;
-}
-html body header.vm-header .vm-snow-head-search button{
-  display:flex!important; flex:0 0 auto!important; align-items:center!important;
-  justify-content:center!important; height:42px!important; padding:0 20px!important;
-  border:1px solid #8d65e5!important; border-radius:999px!important;
-  background:linear-gradient(135deg,#7824e4,#3e0a9e)!important;
-  color:#fff!important; font-weight:900!important; cursor:pointer!important;
-}
-html body header.vm-header .vm-head-tools{
-  grid-area:tools!important; display:flex!important; visibility:visible!important;
-  align-items:center!important; justify-content:flex-end!important;
-  gap:7px!important; flex-wrap:nowrap!important; min-width:0!important;
-}
-html body header.vm-header .vm-head-tools button{
-  display:inline-flex!important; visibility:visible!important;
-  align-items:center!important; justify-content:center!important;
-  min-height:43px!important; padding:8px 12px!important;
-  border:1px solid #cdbbff!important; border-radius:16px!important;
-  background:linear-gradient(180deg,#fff,#eee5ff)!important;
-  color:#40118e!important; font:850 12px system-ui,sans-serif!important;
-  box-shadow:0 3px 7px #592ca426!important; white-space:nowrap!important;
-}
-html body header.vm-header .vm-head-tools .hidden,
-html body header.vm-header .vm-head-tools [hidden]{display:none!important}
-html body header.vm-header .vm-head-tools .vm-cart{min-width:48px!important;font-size:18px!important}
-html body header.vm-header .vm-head-tools .vm-profile{width:44px!important;min-width:44px!important;height:44px!important;border-radius:50%!important}
-html body header.vm-header .vm-nav{
-  grid-area:nav!important; display:flex!important; visibility:visible!important;
-  align-items:center!important; justify-content:flex-start!important;
-  gap:9px!important; flex-wrap:nowrap!important; width:100%!important;
-  min-width:0!important; margin:0!important; padding:10px 0 0!important;
-  border-top:1px solid #c9ddff!important; overflow:visible!important;
-}
-html body header.vm-header .vm-nav button{
-  display:inline-flex!important; visibility:visible!important;
-  align-items:center!important; justify-content:center!important;
-  flex:0 0 auto!important; min-height:44px!important; padding:8px 17px!important;
-  border:1px solid #d7c4ff!important; border-radius:999px!important;
-  background:linear-gradient(180deg,#fff,#eee5ff)!important;
-  color:#40118e!important; font:850 13px system-ui,sans-serif!important;
-  box-shadow:0 3px 7px #592ca426!important; white-space:nowrap!important;
-}
-html body header.vm-header .vm-nav button.vm-nav-active{
-  color:#fff!important; border-color:#7d39dd!important;
-  background:linear-gradient(135deg,#a13af0,#5411bd)!important;
-  box-shadow:0 4px 10px #c5a5f0!important;
-}
-html body header.vm-header .vm-nav #openSpinPage{
-  margin-left:auto!important; color:#fff!important;
-  border:1px solid #ffd45c!important;
-  background:linear-gradient(110deg,#4b0db1,#8724e8,#4b0db1)!important;
-  box-shadow:0 4px 10px #6627b14d,0 3px 0 #e8b52e!important;
-}
-html body .announcement-bar{
-  display:flex!important; align-items:center!important; justify-content:center!important;
-  gap:9px!important; min-height:39px!important; padding:7px 16px!important;
-  color:#fff!important; font:850 13px/1.2 system-ui,sans-serif!important;
-  background:linear-gradient(100deg,#21005f,#4b0db6 52%,#21005f)!important;
-  border-bottom:2px solid #9adfff!important; box-shadow:0 4px 13px #5b31a633!important;
-}
-html body .announcement-bar:before,html body .announcement-bar:after{content:"❄️"!important;color:#bceaff!important}
-@media(max-width:1050px){
- html body header.vm-header{grid-template-columns:minmax(180px,1fr) auto!important;grid-template-areas:"brand tools" "search search" "nav nav"!important}
- html body header.vm-header .vm-snow-head-search{height:48px!important}
- html body header.vm-header .vm-nav{overflow-x:auto!important}
-}
-@media(max-width:650px){
- html body header.vm-header{width:calc(100% - 12px)!important;padding:10px!important;grid-template-columns:1fr!important;grid-template-areas:"brand" "search" "tools" "nav"!important;gap:9px!important}
- html body header.vm-header .vm-brand{justify-content:center!important}
- html body header.vm-header .vm-head-tools{justify-content:center!important;flex-wrap:wrap!important}
- html body header.vm-header .vm-nav{justify-content:flex-start!important;overflow-x:auto!important;padding-bottom:4px!important;gap:6px!important}
- html body header.vm-header .vm-nav button{padding:7px 12px!important}
-}
-</style>
-
-</head>
+</style></head>
 <body class="vm-store-view">
 <div aria-labelledby="vmGoogleLoginTitle" aria-modal="true" hidden="True" id="vmGoogleLoginGate" role="dialog"><div class="vm-google-login-card"><div aria-hidden="true" class="vm-google-login-logo">🛍️</div><h1 id="vmGoogleLoginTitle">Welcome to VibeMart</h1><p>Apni shopping shuru karne ke liye Google account se secure sign in karein.</p><button id="vmGoogleSignInBtn" type="button"><svg aria-hidden="true" viewbox="0 0 48 48"><path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" fill="#EA4335"></path><path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.4 37.94 46.98 31.91 46.98 24.55z" fill="#4285F4"></path><path d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z" fill="#FBBC05"></path><path d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" fill="#34A853"></path></svg>Continue with Google</button><div aria-live="polite" id="vmGoogleLoginMessage" role="status"></div><button id="vmOwnerLoginLink" type="button">Store owner? Owner login</button><p class="vm-google-login-foot">VibeMart never receives your Google password. Your sign-in stays connected across visits.</p></div></div>
 <div class="announcement-bar"><span class="announce-dot"></span> Smart finds, friendly prices <span class="announce-sep">•</span> Cash on Delivery available <span class="announce-sep">•</span> Shop your vibe</div>
@@ -3857,7 +3719,7 @@ html body .announcement-bar:before,html body .announcement-bar:after{content:"�
 <span aria-hidden="true" class="vm-header-snow-end">❄️</span>
 </div><header class="vm-header">
 <a aria-label="Vibemart home" class="vm-brand" href="#"><span class="vm-brand-mark">🛍️</span><span><b class="logo">Vibemart.pk</b><small class="tag">Your Vibe, Your Choice!</small></span></a>
-<button aria-label="Spin now and get discount" class="vm-header-spin-cta vm-reference-hide-spin-cta" id="openSpinPage" type="button">🎁 <span>SPIN NOW &amp; GET DISCOUNT</span></button>
+<button aria-label="Spin now and get discount" class="vm-header-spin-cta" id="openSpinPage" type="button">🎁 <span>SPIN NOW &amp; GET DISCOUNT</span></button>
 <nav aria-label="Main navigation" class="vm-nav">
 <button class="vm-nav-active" id="vmHomeBtn" type="button">⌂ <span>Home</span></button>
 <button id="vmStoreBtn" type="button">♧ <span>Store</span></button>
@@ -3869,7 +3731,6 @@ html body .announcement-bar:before,html body .announcement-bar:after{content:"�
 <button aria-label="My Customer Profile" class="vm-profile" hidden="" id="customerProfileBtn" title="My Profile" type="button">👤</button>
 <button aria-label="Owner Dashboard" class="vm-dashboard-nav hidden" id="dashboardBtn" title="Owner Dashboard" type="button"><span aria-hidden="true">▦</span><span>Dashboard</span></button> <button aria-label="Track Order" class="vm-track-nav" id="trackBtn" title="Track Order" type="button"><span aria-hidden="true" class="vm-header-action-icon">📦</span><span>Track Order</span></button><button aria-label="Logout" class="vm-logout-nav hidden" id="logoutBtn" title="Logout" type="button"><span aria-hidden="true" class="vm-header-action-icon">↪</span><span>Logout</span></button>
 </div>
-<button aria-label="Spin now and get discount" id="vmHeaderSpinArtworkHitArea" title="Spin now and get discount" type="button"></button>
 </header>
 <main>
 <section aria-label="Vibemart quick navigation" class="vm-mega-menu vm-home-only" id="vmMegaMenu">
@@ -9368,5 +9229,184 @@ html body.vm-store-view main > .vm-benefits-reference > div {
   }
 }
 </style>
+
+<style id="vm-snow-event-real-header">
+/* REAL HTML HEADER: no image background and no invisible image-hitbox overlay. */
+html body > header.vm-header,
+html body.vm-home-view > header.vm-header,
+html body.vm-store-view > header.vm-header {
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  inset:auto!important;
+  z-index:1000!important;
+  isolation:isolate!important;
+  box-sizing:border-box!important;
+  width:calc(100% - 28px)!important;
+  max-width:1500px!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:10px auto 14px!important;
+  padding:15px 18px 12px!important;
+  grid-template-columns:minmax(220px,260px) minmax(190px,235px) minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  grid-template-areas:"brand spin tools" "nav nav nav"!important;
+  align-items:center!important;
+  gap:12px 14px!important;
+  overflow:visible!important;
+  transform:none!important;
+  background:linear-gradient(180deg,#e8f7ff 0%,#fff 20%,#f5edff 100%)!important;
+  background-image:none!important;
+  border:2px solid #b9dcff!important;
+  border-radius:25px!important;
+  box-shadow:0 8px 22px #6734b52b,inset 0 3px 0 #fff!important;
+}
+html body > header.vm-header:before {
+  content:"❄  ✦  ❄  ✦  ❄  ✦  ❄"!important;
+  position:absolute!important;z-index:0!important;top:-10px!important;
+  left:0!important;right:0!important;height:17px!important;
+  text-align:center!important;letter-spacing:15px!important;
+  color:#75caff!important;font-size:14px!important;pointer-events:none!important;
+}
+html body > header.vm-header:after {
+  content:""!important;position:absolute!important;left:0!important;right:0!important;
+  top:0!important;height:8px!important;border-radius:24px 24px 0 0!important;
+  background:linear-gradient(90deg,#c9f0ff,#fff,#c9f0ff)!important;
+  pointer-events:none!important;
+}
+html body > header.vm-header > .vm-brand {
+  grid-area:brand!important;display:flex!important;visibility:visible!important;
+  opacity:1!important;position:relative!important;inset:auto!important;
+  transform:none!important;z-index:2!important;width:auto!important;
+  max-width:100%!important;min-width:0!important;height:auto!important;
+  margin:0!important;padding:0!important;gap:10px!important;
+  align-items:center!important;text-decoration:none!important;
+}
+html body > header.vm-header > .vm-brand .vm-brand-mark {
+  display:grid!important;place-items:center!important;flex:0 0 58px!important;
+  width:58px!important;height:58px!important;border-radius:18px!important;
+  border:2px solid #c9b8ff!important;
+  background:linear-gradient(145deg,#fff,#d9edff)!important;
+  box-shadow:0 4px 12px #a98be866!important;font-size:34px!important;
+}
+html body > header.vm-header > .vm-brand .logo {
+  display:block!important;opacity:1!important;visibility:visible!important;
+  color:#5315b9!important;font-size:clamp(22px,2.1vw,30px)!important;
+  line-height:1.05!important;letter-spacing:-1px!important;white-space:nowrap!important;
+}
+html body > header.vm-header > .vm-brand .tag {
+  display:block!important;opacity:1!important;visibility:visible!important;
+  margin-top:4px!important;color:#4c3281!important;font-size:11px!important;
+  text-align:center!important;font-weight:850!important;
+}
+html body > header.vm-header > #openSpinPage {
+  grid-area:spin!important;display:inline-flex!important;visibility:visible!important;
+  opacity:1!important;pointer-events:auto!important;position:relative!important;
+  inset:auto!important;z-index:3!important;transform:none!important;
+  width:100%!important;height:58px!important;min-height:58px!important;
+  margin:0!important;padding:8px 12px!important;align-items:center!important;
+  justify-content:center!important;gap:7px!important;
+  border:2px solid #ffd66a!important;border-radius:20px!important;
+  background:linear-gradient(115deg,#4a0ca8,#8626e9,#4a0ca8)!important;
+  color:#fff!important;font-size:clamp(11px,1.05vw,14px)!important;
+  line-height:1.15!important;font-weight:950!important;
+  box-shadow:0 5px 0 #d49a27,0 8px 14px #6725b33b!important;
+  white-space:normal!important;cursor:pointer!important;
+}
+html body > header.vm-header > #openSpinPage span {display:inline!important;visibility:visible!important;opacity:1!important}
+html body > header.vm-header > .vm-nav {
+  grid-area:nav!important;display:flex!important;visibility:visible!important;
+  opacity:1!important;position:relative!important;inset:auto!important;
+  transform:none!important;z-index:2!important;width:100%!important;height:auto!important;
+  min-width:0!important;margin:0!important;padding:10px 0 0!important;
+  align-items:center!important;justify-content:flex-start!important;gap:9px!important;
+  flex-wrap:nowrap!important;overflow:visible!important;
+  border:0!important;border-top:1px solid #c6dcff!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body > header.vm-header > .vm-nav > button {
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;
+  pointer-events:auto!important;position:relative!important;inset:auto!important;
+  transform:none!important;flex:0 0 auto!important;width:auto!important;
+  height:44px!important;min-width:108px!important;min-height:44px!important;
+  margin:0!important;padding:8px 18px!important;align-items:center!important;
+  justify-content:center!important;gap:6px!important;
+  border:1px solid #d4c1ff!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#fff,#eee5ff)!important;
+  color:#42128f!important;font-size:14px!important;font-weight:900!important;
+  box-shadow:0 3px 8px #5525a52a!important;white-space:nowrap!important;
+}
+html body > header.vm-header > .vm-nav > button.vm-nav-active {
+  color:#fff!important;border-color:#7428d5!important;
+  background:linear-gradient(135deg,#922de9,#4b0cac)!important;
+  box-shadow:0 4px 10px #7622c74d!important;
+}
+html body > header.vm-header > .vm-nav > button i,
+html body > header.vm-header > .vm-head-tools button i {
+  display:inline-grid!important;place-items:center!important;
+}
+html body > header.vm-header > .vm-head-tools {
+  grid-area:tools!important;display:flex!important;visibility:visible!important;
+  opacity:1!important;position:relative!important;inset:auto!important;
+  transform:none!important;z-index:3!important;width:auto!important;height:auto!important;
+  min-width:0!important;margin:0!important;padding:0!important;
+  align-items:center!important;justify-content:flex-end!important;
+  flex-wrap:nowrap!important;gap:7px!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+html body > header.vm-header > .vm-head-tools > button {
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;
+  pointer-events:auto!important;position:relative!important;inset:auto!important;
+  transform:none!important;flex:0 0 auto!important;width:auto!important;
+  min-width:42px!important;height:44px!important;min-height:44px!important;
+  margin:0!important;padding:7px 11px!important;align-items:center!important;
+  justify-content:center!important;gap:5px!important;
+  border:1px solid #d0bcff!important;border-radius:15px!important;
+  background:linear-gradient(180deg,#fff,#eee6ff)!important;
+  color:#42128f!important;font-size:12px!important;font-weight:850!important;
+  box-shadow:0 3px 8px #5525a526!important;white-space:nowrap!important;
+}
+html body > header.vm-header > .vm-head-tools > .vm-cart {
+  width:48px!important;min-width:48px!important;padding:5px!important;font-size:19px!important;
+}
+html body > header.vm-header > .vm-head-tools > .vm-profile {
+  width:44px!important;min-width:44px!important;padding:4px!important;
+  border-radius:50%!important;font-size:20px!important;
+}
+html body > header.vm-header > .vm-head-tools > .vm-track-nav,
+html body > header.vm-header > .vm-head-tools > .vm-logout-nav {
+  padding:8px 11px!important;
+}
+html body > header.vm-header > .vm-head-tools > .hidden,
+html body > header.vm-header > .vm-head-tools > [hidden] {display:none!important}
+html body > header.vm-header #vmHeaderSpinArtworkHitArea {display:none!important}
+html body .announcement-bar {
+  display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:36px!important;padding:8px 14px!important;text-align:center!important;
+  color:#fff!important;font-weight:850!important;
+  background:linear-gradient(100deg,#21005f,#5513b9 52%,#21005f)!important;
+  border-bottom:2px solid #a5e2ff!important;
+}
+@media(max-width:1100px) {
+ html body > header.vm-header {
+  grid-template-columns:minmax(190px,1fr) minmax(180px,220px)!important;
+  grid-template-areas:"brand spin" "tools tools" "nav nav"!important;
+ }
+ html body > header.vm-header > .vm-head-tools {justify-content:center!important}
+}
+@media(max-width:650px) {
+ html body > header.vm-header {
+  width:calc(100% - 12px)!important;padding:12px 10px!important;
+  grid-template-columns:1fr!important;grid-template-areas:"brand" "spin" "tools" "nav"!important;
+  gap:9px!important;
+ }
+ html body > header.vm-header > .vm-brand {justify-self:center!important}
+ html body > header.vm-header > .vm-head-tools {justify-content:center!important;flex-wrap:wrap!important}
+ html body > header.vm-header > .vm-nav {overflow-x:auto!important;padding-bottom:4px!important}
+ html body > header.vm-header > .vm-nav > button {min-width:95px!important}
+}
+</style>
+
 </body>
 </html>
