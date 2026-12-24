@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -9375,5 +9376,34 @@ html body.vm-store-view main > .vm-benefits-reference > div {
   }
 }
 </style>
+
+<style id="vm-clean-top-final">
+/* The artwork already contains both announcement strips. */
+body > .announcement-bar, body > #vm-reference-announcement {display:none!important}
+html body > header.vm-snow-image-header {
+ display:block!important;position:relative!important;top:auto!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ aspect-ratio:2048 / 520!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;overflow:hidden!important;
+}
+html body > header.vm-snow-image-header > .vm-snow-header-art {
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:fill!important;object-position:center!important;
+}
+html body > header.vm-snow-image-header .vm-snow-search {
+ left:32%!important;top:43%!important;width:37%!important;height:22%!important;
+ padding:0!important;gap:0!important;
+}
+html body > header.vm-snow-image-header .vm-snow-search input {
+ background:transparent!important;color:#321078!important;box-shadow:none!important;
+}
+html body > header.vm-snow-image-header .vm-snow-search input::placeholder {color:transparent!important;opacity:0!important}
+html body > header.vm-snow-image-header .vm-snow-search input:focus,
+html body > header.vm-snow-image-header .vm-snow-search input:not(:placeholder-shown) {
+ background:#f4edff!important;border-radius:999px 0 0 999px!important;
+}
+html body > header.vm-snow-image-header .vm-snow-search button {color:transparent!important;font-size:0!important;background:transparent!important}
+</style>
+
 </body>
 </html>
