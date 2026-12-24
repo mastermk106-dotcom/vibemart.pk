@@ -9087,57 +9087,8 @@ body.vm-home-view>main>.vm-benefits-reference,body.vm-store-view>main>.vm-benefi
   else connect();
 })();
 </script>
-<style id="vm-final-single-spin-button-css">
-/* Hide the extra HTML CTA everywhere. The CTA printed in the header artwork stays visible. */
-html body header.vm-header #openSpinPage {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-/* Transparent click target precisely overlays the CTA drawn in the header artwork. */
-html body header.vm-header {
-  position: relative !important;
-}
-html body header.vm-header #vmHeaderSpinArtworkHitArea {
-  display: block !important;
-  position: absolute !important;
-  left: 25.2% !important;
-  top: 14% !important;
-  width: 22.4% !important;
-  height: 70% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  background: transparent !important;
-  color: transparent !important;
-  box-shadow: none !important;
-  opacity: 0 !important;
-  z-index: 999999 !important;
-  cursor: pointer !important;
-}
-</style>
-<script id="vm-final-single-spin-button-script">
-(function () {
-  function bindArtworkSpinButton() {
-    var proxy = document.getElementById("vmHeaderSpinArtworkHitArea");
-    if (!proxy || proxy.dataset.bound === "1") return;
-    proxy.dataset.bound = "1";
-    proxy.addEventListener("click", function () {
-      var original = document.getElementById("openSpinPage");
-      if (original) original.click();
-    });
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bindArtworkSpinButton, { once: true });
-  } else {
-    bindArtworkSpinButton();
-  }
-})();
-</script>
+
+
 <style id="vm-winter-search-box-on-wooden-sign">
 /* Put the real, working search control inside the empty wooden sign area. */
 html body.vm-home-view > main > .vm-hero .vm-winter-search-overlay {
@@ -9437,5 +9388,38 @@ html body > header.vm-snow-image-header .vm-snow-search button {color:transparen
 <div id="vmAccessPrompt" hidden role="dialog" aria-modal="true" aria-labelledby="vmAccessTitle"><div class="vm-access-card"><h2 id="vmAccessTitle">Please log in</h2><p>Is feature ko use karne ke liye pehle apne account se login karein.</p><div class="vm-access-actions"><button id="vmAccessCustomer" class="vm-access-primary" type="button">Customer Login</button><button id="vmAccessOwner" type="button">Owner Login</button><button id="vmAccessCancel" type="button">Cancel</button></div></div></div>
 <div id="vmAccountChoices" hidden><button id="vmAccountCustomer" type="button">Customer Login</button><button id="vmAccountOwner" type="button">Owner Login</button><button id="vmAccountProfile" type="button">My Account</button></div>
 <script>document.addEventListener('click',function(e){const b=e.target.closest('#loginBtn,#customerProfileBtn');if(!b)return;const m=document.getElementById('vmAccountChoices'),r=b.getBoundingClientRect();m.style.left=Math.max(4,Math.min(r.left,innerWidth-195))+'px';m.style.top=Math.min(r.bottom+4,innerHeight-155)+'px';},true);</script>
+
+<style id="vm-artwork-spin-repair">
+html body > header.vm-snow-image-header > button#openSpinPage.vm-hit-spin {
+ display:block!important;visibility:visible!important;position:absolute!important;
+ left:71.5%!important;top:41.5%!important;width:23.5%!important;height:24%!important;
+ min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+ opacity:0!important;pointer-events:auto!important;z-index:30!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;
+}
+html body > header.vm-snow-image-header > button#openSpinPage:focus-visible {
+ opacity:1!important;outline:3px solid #fff!important;outline-offset:-3px!important;
+}
+</style>
+<script id="vm-artwork-spin-repair-script">
+(function(){
+ function bind(){
+  var b=document.querySelector('header.vm-snow-image-header #openSpinPage');
+  if(!b || b.dataset.artworkSpinBound) return;
+  b.dataset.artworkSpinBound='1';
+  b.addEventListener('click',function(e){
+   e.preventDefault();e.stopImmediatePropagation();
+   var panel=document.getElementById('dailySpinPanel');
+   if(panel) panel.dataset.returnTo='store';
+   if(typeof window.vmOpenSpinPage==='function') window.vmOpenSpinPage('store');
+   else if(typeof window.vmRequestSpin==='function') window.vmRequestSpin();
+   else console.error('VibeMart Spin & Win is not initialized.');
+  },true);
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind,{once:true});
+ else bind();
+})();
+</script>
+
 </body>
 </html>
