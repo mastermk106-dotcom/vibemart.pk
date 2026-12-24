@@ -9436,5 +9436,21 @@ html body > header.vm-snow-image-header .vm-snow-search button {color:transparen
 <div id="vmAccessPrompt" hidden role="dialog" aria-modal="true" aria-labelledby="vmAccessTitle"><div class="vm-access-card"><h2 id="vmAccessTitle">Please log in</h2><p>Is feature ko use karne ke liye pehle apne account se login karein.</p><div class="vm-access-actions"><button id="vmAccessCustomer" class="vm-access-primary" type="button">Customer Login</button><button id="vmAccessOwner" type="button">Owner Login</button><button id="vmAccessCancel" type="button">Cancel</button></div></div></div>
 <div id="vmAccountChoices" hidden><button id="vmAccountCustomer" type="button">Customer Login</button><button id="vmAccountOwner" type="button">Owner Login</button><button id="vmAccountProfile" type="button">My Account</button></div>
 <script>document.addEventListener('click',function(e){const b=e.target.closest('#loginBtn,#customerProfileBtn');if(!b)return;const m=document.getElementById('vmAccountChoices'),r=b.getBoundingClientRect();m.style.left=Math.max(4,Math.min(r.left,innerWidth-195))+'px';m.style.top=Math.min(r.bottom+4,innerHeight-155)+'px';},true);</script>
+
+<!-- Repair: the artwork uses the existing openSpinPage button, not the missing proxy. -->
+<style id="vm-repair-spin-artwork-click">
+html body > header.vm-snow-image-header > button#openSpinPage.vm-hit-spin {
+ display:block!important; visibility:visible!important; pointer-events:auto!important;
+ position:absolute!important; left:71.5%!important; top:41.5%!important;
+ width:23.5%!important; height:24%!important; min-width:0!important; min-height:0!important;
+ max-width:none!important; margin:0!important; padding:0!important; border:0!important;
+ opacity:0!important; z-index:20!important; background:transparent!important;
+ box-shadow:none!important; transform:none!important; cursor:pointer!important;
+}
+html body > header.vm-snow-image-header > button#openSpinPage:focus-visible {
+ opacity:1!important; outline:3px solid #fff!important; outline-offset:-3px!important;
+}
+</style>
+
 </body>
 </html>
