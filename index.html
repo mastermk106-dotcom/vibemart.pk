@@ -4245,6 +4245,19 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$
 const authPersistenceReady=setPersistence(auth,browserLocalPersistence);
 authPersistenceReady.catch(error=>console.error("Firebase local auth persistence could not be enabled:",error));
 
+// Browse publicly; request sign-in only for protected actions.
+let vmPendingAction=null;
+function vmSignedIn(){const u=auth.currentUser;return !!u&&(u.uid===OWNER_UID||u.providerData.some(p=>p.providerId==="google.com"));}
+function vmRequireAccount(action){
+ if(vmSignedIn()){action();return;}
+ vmPendingAction=action;
+ const m=document.getElementById("vmAccessPrompt");m.hidden=false;
+ document.getElementById("vmAccessCustomer").focus();
+}
+function vmCloseAccess(clear=true){document.getElementById("vmAccessPrompt").hidden=true;if(clear)vmPendingAction=null;}
+function vmAccountMenu(){const m=document.getElementById("vmAccountChoices");m.hidden=!m.hidden;document.getElementById("loginBtn").setAttribute("aria-expanded",String(!m.hidden));}
+window.vmRequestSpin=()=>window.vmOpenSpinPage?.("store");
+window.vmIsSignedIn=vmSignedIn;
 let isOwner=false,allProducts=[],cart=[],activeCategory="All",searchText="",busy=false,lastOrderId="",appliedCoupon=null,wishlist=[],activeReviewProduct=null,reviewCache={};
 let spinPrize=null,spinClaimId="";
 const SPIN_PRIZES=[
@@ -4392,7 +4405,6 @@ function vmCartSpinRender(mode,claim=null){
   button.addEventListener("click",async()=>{
    $("cartModal").classList.add("hidden");
    $("openSpinPage").click();
-   await window.vmCheckTodaySpinStatus?.();
   });
   host.append(status,button);return;
  }
@@ -4411,6 +4423,7 @@ async function vmCartSpinShowClaim(claim,claimId){
  vmCartSpinRender("claimed",claim);
 }
 async function vmCartSpinRefresh(){
+ if(!vmSignedIn()){vmCartSpinRender("unknown");const b=$("vmCartSpinCheckBtn");if(b)b.onclick=()=>vmRequireAccount(()=>window.vmOpenSpinPage("store"));return;}
  const button=$("vmCartSpinCheckBtn");
  if(button){button.disabled=true;button.textContent="CHECKING...";}
  try{
@@ -4544,6 +4557,7 @@ if($("vmHomeTrack"))$("vmHomeTrack").onclick=openTrackingPanel;
 function updateVmSaleClock(){const now=new Date(),end=new Date(now);end.setHours(24,0,0,0);let left=Math.max(0,end-now);const h=String(Math.floor(left/3600000)).padStart(2,"0"),m=String(Math.floor(left%3600000/60000)).padStart(2,"0"),sec=String(Math.floor(left%60000/1000)).padStart(2,"0");if($("vmSaleCountdown"))$("vmSaleCountdown").textContent=`${h} : ${m} : ${sec}`}
 updateVmSaleClock();setInterval(updateVmSaleClock,1000);
 function openTrackingPanel(){
+ if(!vmSignedIn()){vmRequireAccount(openTrackingPanel);return;}
  const panel=$("trackingPanel");
  document.body.classList.add("vm-tracking-view");
  panel.style.display="block";
@@ -4557,7 +4571,7 @@ function closeTrackingPanel(){
 }
 $("closeTrackingBtn").onclick=closeTrackingPanel;
 $("trackBtn").onclick=openTrackingPanel;
-$("loginBtn").onclick=()=>isOwner?openDashboard():showAuth();
+$("loginBtn").onclick=vmAccountMenu;
 $("dashboardBtn").onclick=openDashboard;
 $("hideDashboard").onclick=()=>{$("dashboard").classList.add("hidden");$("storeSettings").classList.add("hidden")};
 $("openSettingsPage").onclick=()=>{if(!isOwner)return;fillSettingsForm(window.currentStoreSettings||DEFAULT_STORE_SETTINGS);$("storeSettings").classList.remove("hidden")};
@@ -4606,6 +4620,16 @@ $("vmGoogleSignInBtn").addEventListener("click",async event=>{
  }finally{b.dataset.signing="0";b.disabled=false;}
 });
 $("vmOwnerLoginLink").onclick=()=>showAuth();
+$("vmAccessCustomer").onclick=()=>{vmCloseAccess(false);$("vmGoogleSignInBtn").click();};
+$("vmAccessOwner").onclick=()=>{vmCloseAccess(false);showAuth();};
+$("vmAccessCancel").onclick=()=>vmCloseAccess();
+$("vmAccountCustomer").onclick=()=>{$("vmAccountChoices").hidden=true;$("loginBtn").setAttribute("aria-expanded","false");vmPendingAction=null;$("vmGoogleSignInBtn").click();};
+$("vmAccountOwner").onclick=()=>{$("vmAccountChoices").hidden=true;$("loginBtn").setAttribute("aria-expanded","false");vmPendingAction=null;showAuth();};
+$("customerProfileBtn").addEventListener("click",e=>{e.stopImmediatePropagation();vmAccountMenu();},true);
+$("vmAccountProfile").onclick=()=>{$("vmAccountChoices").hidden=true;$("loginBtn").setAttribute("aria-expanded","false");if(isOwner)openDashboard();else if(vmSignedIn())$("customerProfileBtn").click();};
+$("vmAccountChoices").hidden=true;
+document.addEventListener("click",e=>{if(!e.target.closest("#vmAccountChoices,#loginBtn,#customerProfileBtn")){$("vmAccountChoices").hidden=true;$("loginBtn").setAttribute("aria-expanded","false");}});
+
 
 /* STORE SETTINGS — saved in Firestore and displayed on the public storefront */
 const DEFAULT_STORE_SETTINGS={
@@ -4700,7 +4724,9 @@ onAuthStateChanged(auth,async u=>{
  isOwner=!!u&&u.uid===OWNER_UID;
  const gateEl=$("vmGoogleLoginGate");if(gateEl)gateEl.hidden=true;
  document.body.style.overflow="";
- if(u){setTimeout(()=>window.vmRefreshCartSpinStatus?.(),150);}
+ if(u){setTimeout(()=>window.vmRefreshCartSpinStatus?.(),150);
+  if(vmSignedIn()&&vmPendingAction){const action=vmPendingAction;vmPendingAction=null;vmCloseAccess(false);setTimeout(action,0);}
+ }
  // Public visitors can browse without signing in. Owner tools stay protected.
  $("loginBtn").classList.toggle("hidden",isOwner);
  $("dashboardBtn").classList.toggle("hidden",!isOwner);
@@ -4755,6 +4781,7 @@ function closeVmProductDetail(){
  vmSelectedDetailProduct=null; vmDetailQuantity=1;vmDetailActiveImage=0;
 }
 function openVmProductDetail(productId){
+ if(!vmSignedIn()){vmRequireAccount(()=>openVmProductDetail(productId));return;}
  const p=allProducts.find(x=>x.id===productId); if(!p)return;
  vmSelectedDetailProduct=p; vmDetailQuantity=1;vmDetailActiveImage=0;
  const images=productGalleryImages(p);
@@ -5386,7 +5413,7 @@ async function loadOrders(){
  }
  window.vmOpenSpinPage=function(returnTo){
   const target=returnTo==="dashboard"?"dashboard":"store";
-  if(!auth.currentUser){showAuth();return;}
+  if(!vmSignedIn()){vmRequireAccount(()=>window.vmOpenSpinPage(target));return;}
   try{currentSpinUser();}catch(error){message("status",error.message,true);return;}
   const panel=document.getElementById("dailySpinPanel");
   if(!panel){console.error("VibeMart Spin panel #dailySpinPanel is missing.");return;}
@@ -5416,11 +5443,10 @@ async function loadOrders(){
  const addProductControl=$id("addProductBtn");if(addProductControl)addProductControl.onclick=()=>{if(!isOwner)return;resetProductForm();$id("formTitle").textContent="Add New Product";$id("saveProductBtn").textContent="Save Product";openPage("addProduct");$id("pName").focus({preventScroll:true})};
  const hideDashboardControl=$id("hideDashboard");if(hideDashboardControl)hideDashboardControl.onclick=()=>{dashboard.classList.add("hidden");closeAll()};
  const dashboardButton=$id("dashboardBtn");if(dashboardButton)dashboardButton.onclick=()=>{closeAll();dashboard.classList.remove("hidden")};
- const loginButton=$id("loginBtn");if(loginButton)loginButton.onclick=()=>isOwner?($id("dashboard").classList.remove("hidden")):showAuth();
+ const loginButton=$id("loginBtn");if(loginButton)loginButton.onclick=vmAccountMenu;
  const openSpinButton=$id("openSpinPage");if(openSpinButton)openSpinButton.onclick=()=>{
-  if(!auth.currentUser){showAuth();return;}
-  try{currentSpinUser();}catch(error){message("status",error.message,true);return;}
-  openPage("spin","store");
+  if(!vmSignedIn()){vmRequireAccount(()=>window.vmOpenSpinPage("store"));return;}
+  window.vmOpenSpinPage("store");
  };
  const openSpinDashboardButton=$id("openSpinFromDashboard");if(openSpinDashboardButton)openSpinDashboardButton.onclick=()=>{
   if(!isOwner||auth.currentUser?.uid!==OWNER_UID){showAuth();return;}
@@ -8751,7 +8777,7 @@ body header.vm-header>#openSpinPage:hover{filter:brightness(1.07)!important;tran
   button.disabled=true;
   button.textContent="CHECKING...";
   if(status)status.textContent="Aapka aaj ka Spin & Win status check ho raha hai...";
-  const check=window.vmRefreshCartSpinStatus;
+  const check=window.vmIsSignedIn?.()?window.vmRefreshCartSpinStatus:window.vmRequestSpin;
   if(typeof check==="function"){
    Promise.resolve().then(()=>check()).catch(function(error){
     console.error("Cart spin status click failed:",error);
@@ -9399,5 +9425,17 @@ html body > header.vm-snow-image-header .vm-snow-search input:not(:placeholder-s
 html body > header.vm-snow-image-header .vm-snow-search button {color:transparent!important;font-size:0!important;background:transparent!important}
 </style>
 
+<style id="vm-access-ui-style">
+#vmAccessPrompt[hidden],#vmAccountChoices[hidden]{display:none!important}
+#vmAccessPrompt{position:fixed;inset:0;z-index:100010;display:grid;place-items:center;background:#18072c99;padding:16px}
+#vmAccessPrompt .vm-access-card{background:white;color:#32115e;border:2px solid #d4b7fa;border-radius:20px;padding:24px;width:min(390px,100%);box-shadow:0 15px 55px #25074755;text-align:center}
+#vmAccessPrompt button,#vmAccountChoices button{border:1px solid #d9c3f5;border-radius:12px;padding:12px 16px;background:#f5efff;color:#431681;font-weight:700;cursor:pointer}
+#vmAccessPrompt .vm-access-primary{background:#6419c5;color:white}#vmAccessPrompt .vm-access-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#vmAccountChoices{position:fixed;z-index:10000;min-width:185px;padding:8px;background:white;border:1px solid #d9c3f5;border-radius:14px;box-shadow:0 8px 24px #2b0b4b40}
+#vmAccountChoices button{display:block;width:100%;text-align:left;margin:3px 0}
+</style>
+<div id="vmAccessPrompt" hidden role="dialog" aria-modal="true" aria-labelledby="vmAccessTitle"><div class="vm-access-card"><h2 id="vmAccessTitle">Please log in</h2><p>Is feature ko use karne ke liye pehle apne account se login karein.</p><div class="vm-access-actions"><button id="vmAccessCustomer" class="vm-access-primary" type="button">Customer Login</button><button id="vmAccessOwner" type="button">Owner Login</button><button id="vmAccessCancel" type="button">Cancel</button></div></div></div>
+<div id="vmAccountChoices" hidden><button id="vmAccountCustomer" type="button">Customer Login</button><button id="vmAccountOwner" type="button">Owner Login</button><button id="vmAccountProfile" type="button">My Account</button></div>
+<script>document.addEventListener('click',function(e){const b=e.target.closest('#loginBtn,#customerProfileBtn');if(!b)return;const m=document.getElementById('vmAccountChoices'),r=b.getBoundingClientRect();m.style.left=Math.max(4,Math.min(r.left,innerWidth-195))+'px';m.style.top=Math.min(r.bottom+4,innerHeight-155)+'px';},true);</script>
 </body>
 </html>
