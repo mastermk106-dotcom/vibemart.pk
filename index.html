@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -3779,67 +3778,69 @@ html body > header.vm-snow-image-header .hidden{display:none!important}
 </script>
 
 
-<style id="vm-final-snow-header-alignment">
-/* Keep the artwork at its native proportions so every transparent control
-   sits directly over its matching illustrated button. */
-.vm-snow-image-header{
-  display:block!important;
-  position:relative!important;
-  width:100%!important;
-  max-width:none!important;
-  height:auto!important;
-  aspect-ratio:2048 / 520!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:hidden!important;
-  border:0!important;
-  border-radius:0!important;
+<style id="vm-google-ai-layout-merged-safe">
+/* Merged layout: preserve Vibemart's original header artwork and real app handlers. */
+html body > header.vm-snow-image-header{
+  display:block!important;position:relative!important;isolation:isolate!important;
+  width:100%!important;max-width:1440px!important;height:auto!important;
+  aspect-ratio:2048/650!important;min-height:0!important;margin:0 auto!important;
+  padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
 }
-.vm-snow-image-header .vm-snow-header-art{
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  object-fit:fill!important;
-  pointer-events:none!important;
-  user-select:none!important;
+html body > header.vm-snow-image-header > .vm-snow-header-art{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;object-fit:fill!important;
+  max-width:none!important;pointer-events:none!important;user-select:none!important;
 }
-/* The logo is part of the picture, not a button. */
-.vm-snow-image-header .vm-hit-logo{display:none!important;pointer-events:none!important}
-/* Search field and each button remain separate, precisely positioned hit areas. */
-.vm-snow-image-header .vm-snow-search{
-  left:31%!important;top:42%!important;width:39%!important;height:13%!important;
+/* Logo is artwork only; no invisible clickable logo area. */
+html body > header.vm-snow-image-header .vm-hit-logo{display:none!important;pointer-events:none!important}
+/* Search position follows the supplied merged-header layout; keep original search form ID/JS. */
+html body > header.vm-snow-image-header .vm-snow-search{
+  display:flex!important;position:absolute!important;z-index:8!important;
+  left:31.3%!important;top:46.5%!important;width:39.2%!important;height:15.5%!important;
+  margin:0!important;padding:0!important;gap:0!important;align-items:center!important;
+  border:0!important;border-radius:999px!important;background:transparent!important;
+  box-sizing:border-box!important;
 }
-.vm-snow-image-header .vm-hit-spin{left:71%!important;top:39%!important;width:26%!important;height:22%!important}
-.vm-snow-image-header .vm-hit-home{left:1.8%!important;top:73%!important;width:13%!important;height:18%!important}
-.vm-snow-image-header .vm-hit-store{left:15.2%!important;top:73%!important;width:13%!important;height:18%!important}
-.vm-snow-image-header .vm-hit-wishlist{left:29.2%!important;top:73%!important;width:13.5%!important;height:18%!important}
-.vm-snow-image-header .vm-hit-cart{left:44%!important;top:73%!important;width:11.5%!important;height:18%!important}
-.vm-snow-image-header .vm-hit-customer,
-.vm-snow-image-header .vm-hit-dashboard{left:57.2%!important;top:73%!important;width:14%!important;height:18%!important}
-.vm-snow-image-header .vm-hit-track{left:72.7%!important;top:73%!important;width:15%!important;height:18%!important}
-.vm-snow-image-header .vm-hit-logout{left:88.3%!important;top:73%!important;width:10%!important;height:18%!important}
-.vm-snow-image-header .vm-snow-hit{
-  z-index:8!important;
-  border:0!important;
-  padding:0!important;
-  margin:0!important;
-  opacity:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  border-radius:18px!important;
-  cursor:pointer!important;
+html body > header.vm-snow-image-header .vm-snow-search input{
+  display:block!important;flex:1 1 auto!important;min-width:0!important;width:69%!important;height:100%!important;
+  margin:0!important;padding:0 10px 0 16%!important;border:0!important;outline:0!important;
+  background:transparent!important;color:#321078!important;
+  font:700 clamp(10px,1.1vw,16px) system-ui,sans-serif!important;box-sizing:border-box!important;
 }
-.vm-snow-image-header .vm-snow-hit:focus-visible{
-  opacity:1!important;
-  outline:3px solid #fff!important;
-  outline-offset:2px!important;
+html body > header.vm-snow-image-header .vm-snow-search button{
+  display:block!important;flex:0 0 31%!important;width:31%!important;height:86%!important;
+  margin:0 1% 0 0!important;padding:0!important;border:0!important;border-radius:999px!important;
+  background:transparent!important;color:transparent!important;cursor:pointer!important;font-size:0!important;
 }
-@media(max-width:600px){
-  .vm-snow-image-header{aspect-ratio:2048 / 520!important}
-  .vm-snow-image-header .vm-snow-search{left:31%!important;top:42%!important;width:39%!important;height:13%!important}
+/* Spin artwork hotspot remains connected to the existing openSpinPage handler. */
+html body > header.vm-snow-image-header .vm-hit-spin{
+  left:71.5%!important;top:41.5%!important;width:23.5%!important;height:24%!important;
+}
+/* Seven navigation buttons: match the supplied grid layout, but retain existing IDs and handlers. */
+html body > header.vm-snow-image-header .vm-hit-home{left:1.8%!important;top:69.5%!important;width:12.7%!important;height:16.5%!important}
+html body > header.vm-snow-image-header .vm-hit-store{left:15.6%!important;top:69.5%!important;width:13.4%!important;height:16.5%!important}
+html body > header.vm-snow-image-header .vm-hit-wishlist{left:30.1%!important;top:69.5%!important;width:14.3%!important;height:16.5%!important}
+html body > header.vm-snow-image-header .vm-hit-cart{left:45.5%!important;top:69.5%!important;width:12.2%!important;height:16.5%!important}
+html body > header.vm-snow-image-header .vm-hit-login,
+html body > header.vm-snow-image-header .vm-hit-customer,
+html body > header.vm-snow-image-header .vm-hit-dashboard{left:58.8%!important;top:69.5%!important;width:13.9%!important;height:16.5%!important}
+html body > header.vm-snow-image-header .vm-hit-track{left:73.8%!important;top:69.5%!important;width:15.2%!important;height:16.5%!important}
+html body > header.vm-snow-image-header .vm-hit-logout{left:90.1%!important;top:69.5%!important;width:8.1%!important;height:16.5%!important}
+html body > header.vm-snow-image-header .vm-snow-hit{
+  z-index:10!important;opacity:0!important;border:0!important;border-radius:999px!important;
+  background:transparent!important;color:transparent!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;min-width:0!important;min-height:0!important;
+  cursor:pointer!important;transform:none!important;
+}
+html body > header.vm-snow-image-header .vm-snow-hit:focus-visible{
+  opacity:1!important;outline:3px solid #fff!important;outline-offset:2px!important;
+}
+html body > header.vm-snow-image-header [hidden],
+html body > header.vm-snow-image-header .hidden{display:none!important}
+@media(max-width:700px){
+ html body > header.vm-snow-image-header{aspect-ratio:2048/650!important}
+ html body > header.vm-snow-image-header > .vm-snow-header-art{object-fit:fill!important}
+ html body > header.vm-snow-image-header .vm-snow-search{left:31.3%!important;top:46.5%!important;width:39.2%!important;height:15.5%!important}
 }
 </style>
 </head>
