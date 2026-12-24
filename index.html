@@ -9452,5 +9452,36 @@ html body > header.vm-snow-image-header > button#openSpinPage:focus-visible {
 }
 </style>
 
+
+<!-- VibeMart: shared storefront Spin & Win entry points -->
+<style>
+#vmCartOpenSpin {display:block; margin:10px 0; padding:12px 18px; border:0; border-radius:12px; background:#6324a8; color:white; font-weight:700; cursor:pointer;}
+#dailySpinPanel.spin-page:not(.hidden){display:flex!important;}
+</style>
+<script id="vm-shared-spin-entry">
+(function(){
+ function startSpin(){
+  if(typeof window.vmOpenSpinPage!=="function"){
+   alert("Spin & Win abhi load nahi hua. Page refresh karke dobara try karein.");
+   return;
+  }
+  var cart=document.getElementById("cartModal");
+  if(cart)cart.classList.add("hidden");
+  window.vmOpenSpinPage("store");
+ }
+ document.addEventListener("click",function(e){
+  var t=e.target.closest && e.target.closest("#openSpinPage,#vmCartOpenSpin,#promoSpinBtn,#vmStoreSpinShortcut");
+  if(!t)return;
+  e.preventDefault();e.stopImmediatePropagation();startSpin();
+ },true);
+ function addCartEntry(){
+  var card=document.getElementById("vmCartSpinCard");
+  if(!card || document.getElementById("vmCartOpenSpin"))return;
+  var b=document.createElement("button");b.type="button";b.id="vmCartOpenSpin";b.textContent="Spin & Win";card.appendChild(b);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addCartEntry,{once:true});else addCartEntry();
+})();
+</script>
+
 </body>
 </html>
