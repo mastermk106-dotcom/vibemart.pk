@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -4651,37 +4650,37 @@ function readSettingsForm(){
 }
 function fillSettingsForm(v={}){
  const x={...DEFAULT_STORE_SETTINGS,...v};
- $("settingStoreName").value=x.storeName;
- $("settingTagline").value=x.tagline;
- $("settingAnnouncement").value=x.announcement;
- $("settingPhone").value=x.phone;
- $("settingEmail").value=x.email;
- $("settingTikTok").value=x.tiktok;
+ if($("settingStoreName")) $("settingStoreName").value=x.storeName;
+ if($("settingTagline")) $("settingTagline").value=x.tagline;
+ if($("settingAnnouncement")) $("settingAnnouncement").value=x.announcement;
+ if($("settingPhone")) $("settingPhone").value=x.phone;
+ if($("settingEmail")) $("settingEmail").value=x.email;
+ if($("settingTikTok")) $("settingTikTok").value=x.tiktok;
 }
 function applyStoreSettings(v={}){
  const x={...DEFAULT_STORE_SETTINGS,...v};
- document.querySelector("header .logo").textContent="💜 "+x.storeName;
- document.querySelector("header .tag").textContent=x.tagline;
+ const logo=document.querySelector("header .logo"); if(logo) logo.textContent="💜 "+x.storeName;
+ const tag=document.querySelector("header .tag"); if(tag) tag.textContent=x.tagline;
  const bar=document.querySelector(".announcement-bar");
- bar.textContent=x.announcement;
+ if(bar) bar.textContent=x.announcement;
  const footer=document.querySelector("footer");
- footer.replaceChildren();
+ if(footer) footer.replaceChildren();
  const copyright=document.createElement("div");
  copyright.textContent="© "+new Date().getFullYear()+" "+x.storeName+" · "+x.tagline;
- footer.append(copyright);
+ if(footer) footer.append(copyright);
  const contact=document.createElement("div");
  contact.style.marginTop="8px";
  const parts=[];
  if(x.phone)parts.push("Phone: "+x.phone);
  if(x.email)parts.push("Email: "+x.email);
  if(parts.length)contact.textContent=parts.join(" · ");
- if(parts.length)footer.append(contact);
+ if(parts.length && footer)footer.append(contact);
  if(x.tiktok){
   const link=document.createElement("a");
   link.href=x.tiktok;link.target="_blank";link.rel="noopener noreferrer";
   link.textContent="Visit our TikTok";
   link.style.cssText="display:inline-block;margin-top:9px;color:#ffe19a;font-weight:800";
-  footer.append(link);
+  if(footer) footer.append(link);
  }
  document.title=x.storeName+" — "+x.tagline;
 }
@@ -4889,8 +4888,8 @@ function closeSearchResults(){
  document.body.classList.add("vm-store-view");
  window.scrollTo({top:0,behavior:"instant"});
 }
-$("searchBtn").onclick=openSearchResults;
-$("search").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();openSearchResults()}};
+if($("searchBtn")) $("searchBtn").onclick=openSearchResults;
+if($("search")) $("search").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();openSearchResults()}};
 $("vmSearchClose")?.addEventListener("click",closeSearchResults);
 $("sortProducts").onchange=renderProducts;
 $("inStockOnly").onchange=renderProducts;
