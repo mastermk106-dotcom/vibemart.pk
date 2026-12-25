@@ -3873,6 +3873,29 @@ body > header.vm-snow-image-header { margin-top:0 !important; top:auto !importan
 #vmRewardBoard .vm-reward-controls small{color:#623d83!important;font-weight:600!important;}
 @media(max-width:480px){#vmRewardBoard .vm-reward-kicker{padding:2px 5px;letter-spacing:0;}#dailySpinPanel #vmRewardBoard #spinButton{min-height:25px!important;padding:4px!important;}#dailySpinPanel #vmRewardBoard .vm-reward-controls{gap:3px!important;border-width:1px!important;}}
 </style>
+<style id="vm-track-journey-style">
+#trackingPanel .vm-tracking-heading h2{color:#351080}
+#trackingPanel .vm-tracking-heading{align-items:center}
+#trackingPanel .notice{background:#eee4ff;color:#402080;border-radius:14px}
+#trackingPanel .searchrow{display:flex;gap:10px}
+#trackingPanel .searchrow input{flex:1;min-width:0;border:1px solid #d4bdf9;border-radius:12px;padding:14px}
+#trackingPanel .searchrow button{background:linear-gradient(135deg,#8426f4,#5212cb);color:white;border-radius:12px;padding:14px 24px}
+#trackingPanel .vm-track-journey{display:grid;grid-template-columns:1.05fr 2fr 1.15fr;align-items:center;gap:16px;margin-top:18px;padding:22px;border:1px solid #ddcafa;border-radius:20px;background:linear-gradient(115deg,#f3eaff,#f9f5ff 55%,#e5d6ff);color:#341078;overflow:hidden}
+#trackingPanel .vm-journey-copy{display:grid;gap:8px}
+#trackingPanel .vm-journey-copy strong{font-size:clamp(18px,2vw,26px);line-height:1.12}
+#trackingPanel .vm-journey-copy span{font-size:13px;line-height:1.4}
+#trackingPanel .vm-journey-copy small{font-weight:700;color:#6922c4}
+#trackingPanel .vm-journey-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;gap:4px;text-align:center}
+#trackingPanel .vm-journey-steps:before{content:"";position:absolute;top:23px;left:12%;right:12%;height:3px;background:#c5a5f3}
+#trackingPanel .vm-journey-steps>div{position:relative;display:flex;align-items:center;flex-direction:column;gap:4px}
+#trackingPanel .vm-journey-steps i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#a99ac7;border:3px solid white;color:white;font-style:normal;font-size:19px;box-shadow:0 2px 6px #6735a433}
+#trackingPanel .vm-journey-steps>div:nth-child(3) i{background:#7520ef}
+#trackingPanel .vm-journey-steps b{font-size:12px;line-height:1.2}
+#trackingPanel .vm-journey-steps small{font-size:10px;color:#67518d}
+#trackingPanel .vm-journey-truck svg{width:100%;height:auto;display:block}
+@media(max-width:800px){#trackingPanel .vm-track-journey{grid-template-columns:1fr 1fr}#trackingPanel .vm-journey-steps{grid-column:1/-1;grid-row:2}}
+@media(max-width:480px){#trackingPanel .vm-track-journey{padding:14px;gap:8px}#trackingPanel .vm-journey-steps i{width:34px;height:34px;font-size:15px}#trackingPanel .vm-journey-steps:before{top:17px}#trackingPanel .searchrow{flex-wrap:wrap}#trackingPanel .searchrow input{flex-basis:100%}}
+</style>
 </head>
 <body class="vm-store-view">
 <div aria-labelledby="vmGoogleLoginTitle" aria-modal="true" hidden="True" id="vmGoogleLoginGate" role="dialog"><div class="vm-google-login-card"><div aria-hidden="true" class="vm-google-login-logo">🛍️</div><h1 id="vmGoogleLoginTitle">Welcome to VibeMart</h1><p>Apni shopping shuru karne ke liye Google account se secure sign in karein.</p><button id="vmGoogleSignInBtn" type="button"><svg aria-hidden="true" viewbox="0 0 48 48"><path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" fill="#EA4335"></path><path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.4 37.94 46.98 31.91 46.98 24.55z" fill="#4285F4"></path><path d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z" fill="#FBBC05"></path><path d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" fill="#34A853"></path></svg>Continue with Google</button><div aria-live="polite" id="vmGoogleLoginMessage" role="status"></div><button id="vmOwnerLoginLink" type="button">Store owner? Owner login</button><p class="vm-google-login-foot">VibeMart never receives your Google password. Your sign-in stays connected across visits.</p></div></div>
@@ -3973,9 +3996,14 @@ body > header.vm-snow-image-header { margin-top:0 !important; top:auto !importan
 <p class="notice">Apna Order ID enter karo aur delivery status check karo.</p>
 <div class="searchrow"><input autocomplete="off" id="trackingId" placeholder="Order ID yahan paste karo"/><button class="primary" id="trackOrderBtn">Track Order</button></div>
 <div aria-live="polite" id="trackingResult"></div>
-<div aria-label="Vibemart delivery truck illustration" class="vm-tracking-visual">
-<div class="vm-tracking-copy"><strong>Your order is on its way!</strong><span>Track it every step of the journey.</span></div>
-<svg aria-label="Purple Vibemart delivery truck" class="vm-delivery-truck" role="img" viewbox="0 0 360 150">
+<div class="vm-track-journey" aria-label="Illustration of delivery stages">
+<div class="vm-journey-copy"><strong>Your order is on its way!</strong><span>Track every step of the journey, from our store to your doorstep.</span><small>✦ Fast &amp; Reliable Delivery</small></div>
+<div class="vm-journey-steps" aria-label="Typical delivery stages">
+<div><i>🛒</i><b>Order Placed</b><small>Received</small></div>
+<div><i>◇</i><b>Processing</b><small>Getting ready</small></div>
+<div><i>🚚</i><b>Out for Delivery</b><small>On the way</small></div>
+<div><i>✓</i><b>Delivered</b><small>At your door</small></div>
+</div><div class="vm-journey-truck"><svg aria-label="Purple Vibemart delivery truck" class="vm-delivery-truck" role="img" viewbox="0 0 360 150">
 <defs><lineargradient id="vmTruckBody" x1="0" x2="1"><stop stop-color="#8b42ee"></stop><stop offset="1" stop-color="#5520b5"></stop></lineargradient><lineargradient id="vmTruckCab" x1="0" x2="1"><stop stop-color="#ffd86b"></stop><stop offset="1" stop-color="#f2a900"></stop></lineargradient></defs>
 <ellipse cx="177" cy="132" fill="#29134f" opacity=".13" rx="150" ry="10"></ellipse>
 <path d="M28 39 Q28 29 40 29 H224 Q235 29 235 40 V111 H28Z" fill="url(#vmTruckBody)" stroke="#42118d" stroke-width="3"></path>
@@ -3986,9 +4014,7 @@ body > header.vm-snow-image-header { margin-top:0 !important; top:auto !importan
 <path d="M235 111 H330" stroke="#4b2379" stroke-linecap="round" stroke-width="5"></path>
 <circle cx="86" cy="113" fill="#28163e" r="20"></circle><circle cx="86" cy="113" fill="#e8e2f1" r="9"></circle><circle cx="282" cy="113" fill="#28163e" r="20"></circle><circle cx="282" cy="113" fill="#e8e2f1" r="9"></circle>
 <path d="M22 118 H338" opacity=".7" stroke="#a78bfa" stroke-linecap="round" stroke-width="3"></path>
-</svg>
-<span class="vm-truck-spark vm-spark-a">✦</span><span class="vm-truck-spark vm-spark-b">✧</span>
-</div>
+</svg></div></div>
 </section>
 <section aria-label="VibeMart Spin and Win" class="spin-panel hidden" id="dailySpinPanel">
 <section aria-label="Daily spin status" class="vm-spin-gate" id="spinGate">
