@@ -9495,10 +9495,17 @@ html body > header.vm-snow-image-header > button#openSpinPage:focus-visible {
 </script>
 
 <style id="vm-spin-no-backdrop">
+/* Remove the full-screen tinted surround; keep the reward artwork intact. */
 #dailySpinPanel.spin-page {
   background: transparent !important;
+  background-image: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+#dailySpinPanel .spin-page-inner.vm-spin-design2.vm-spin2-artboard {
+  box-shadow: none !important;
 }
 </style>
 </body>
